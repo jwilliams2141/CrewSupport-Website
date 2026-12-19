@@ -41,6 +41,21 @@ footer{padding:1.5rem 2.5rem;display:flex;align-items:center;justify-content:spa
 .footer-links{display:flex;gap:2rem;list-style:none;}
 .footer-links a{font-size:10px;color:rgba(242,236,226,0.25);text-decoration:none;letter-spacing:0.1em;text-transform:uppercase;}
 .footer-links a:hover{color:var(--fog);}
+
+.section-title{font-weight:400;}
+.section strong{color:var(--fog);font-weight:500;}
+.section a{color:var(--gold);text-decoration:none;border-bottom:0.5px solid var(--gold-line);}
+.section a:hover{color:var(--fog);}
+.section ul{list-style:none;margin:0 0 1rem;padding:0;}
+.section li{position:relative;padding-left:1.25rem;font-size:14px;color:var(--fog-dim);line-height:1.85;margin-bottom:0.6rem;}
+.section li::before{content:'';position:absolute;left:0;top:0.8em;width:5px;height:5px;background:var(--gold);opacity:0.7;}
+.table-wrap{overflow-x:auto;margin:0 0 1rem;border:0.5px solid var(--fog-line);}
+.section table{width:100%;border-collapse:collapse;font-size:13px;}
+.section th{text-align:left;font-weight:500;color:var(--gold);letter-spacing:0.06em;text-transform:uppercase;font-size:10px;padding:0.75rem 1rem;background:var(--gold-dim);border-bottom:0.5px solid var(--gold-line);}
+.section td{vertical-align:top;color:var(--fog-dim);padding:0.75rem 1rem;border-bottom:0.5px solid var(--fog-line);line-height:1.7;}
+.section td:first-child{color:var(--fog);width:36%;}
+.section tr:last-child td{border-bottom:none;}
+@media (max-width:600px){nav,.page-header,.content,footer{padding-left:1.25rem;padding-right:1.25rem;}}
 </style>
 </head>
 <body>
@@ -53,144 +68,223 @@ footer{padding:1.5rem 2.5rem;display:flex;align-items:center;justify-content:spa
 <div class="page-header">
   <div class="page-eye">Legal</div>
   <h1 class="page-title">Terms of Use</h1>
-  <div class="page-date">Crew Support LLC — Last Updated: February 06, 2026</div>
+  <div class="page-date">Crew Support LLC — Last Updated: December 18, 2026</div>
 </div>
 
 <div class="content">
 
-  <div class="section">
-    <div class="section-title">1. Agreement to Terms</div>
-    <p>These Terms of Use ("Terms") constitute a legally binding agreement between you and Crew Support LLC, doing business as Crew Support ("Crew Support," "we," "us," or "our"), concerning your access to and use of the Crew Support mobile application, website, and related services (the "App"). By accessing or using the App, you agree to be bound by these Terms. If you do not agree, discontinue use immediately. Supplemental policies may be updated periodically; continued use constitutes acceptance.</p>
+  <div class="section" id="s0">
+    <h2 class="section-title">1. Agreement to Terms</h2>
+    <p>These Terms of Use ("Terms") constitute a legally binding agreement between you and Crew Support LLC, doing business as Crew Support ("Crew Support," "we," "us," or "our"), concerning your access to and use of the Crew Support mobile application, website, administrative and payment features, and related services (collectively, the "App").</p>
+    <p>You accept these Terms by creating an account, by checking a box or clicking a button indicating your agreement, or by otherwise accessing or using the App. If you do not agree, do not create an account and discontinue use immediately. Our Privacy Policy and Website Disclaimer are incorporated into these Terms by reference.</p>
+    <p><strong>Section 26 contains a binding arbitration agreement and a class action waiver that affect how disputes with Crew Support are resolved. Please read it carefully.</strong></p>
   </div>
 
-  <div class="section">
-    <div class="section-title">2. Definitions</div>
-    <p>"Aviation Professional" includes pilots, flight attendants, and aviation personnel. "Operator" includes aircraft owners, flight departments, management companies, charter operators, and similar entities. "User" means any person or entity accessing the App.</p>
+  <div class="section" id="s1">
+    <h2 class="section-title">2. Eligibility and Accounts</h2>
+    <p>You must be at least 18 years old and legally able to enter into binding contracts to use the App. If you use the App on behalf of a company or other entity, you represent that you are authorized to bind that entity to these Terms, and "you" includes that entity.</p>
+    <p>You are responsible for keeping your login credentials confidential and for all activity under your account. Notify us promptly at <a href="mailto:support@crewsupport.net">support@crewsupport.net</a> of any unauthorized use.</p>
+    <p>Every account must be reviewed and approved by Crew Support, or by personnel Crew Support authorizes, before the User can send messages, connect with other Users, use crew search for trips, or be found by other Users. Crew Support may ask Operators for information about their operation, such as company details and the aircraft types they operate, for internal review only. Crew Support may decline, suspend, or remove any account at its discretion.</p>
   </div>
 
-  <div class="section">
-    <div class="section-title">3. Platform Role; Operational Non-Control</div>
-    <p>Crew Support is strictly a technology platform facilitating connections. Crew Support does not operate aircraft, supervise flight operations, provide air transportation, or make safety or regulatory decisions. All operational responsibility remains with Users.</p>
+  <div class="section" id="s2">
+    <h2 class="section-title">3. Definitions</h2>
+    <p>"Aviation Professional" or "Contractor" includes pilots, flight attendants, flight instructors, and other aviation personnel offering services through the App. "Vendor" means a provider of related services (such as catering or culinary services) listed on the App. "Operator" includes aircraft owners, flight departments, management companies, charter operators, and similar entities. "User" means any person or entity accessing the App. "Content" means any information, text, messages, recommendations, images, documents, files, rates, or other material submitted to or transmitted through the App. "Credentials Vault" has the meaning given in Section 8.</p>
   </div>
 
-  <div class="section">
-    <div class="section-title">4. Platform Matching and Proximity Features</div>
-    <p>The App may include proprietary matching, filtering, or proximity-based tools, including but not limited to the CrewSync Proximity Network, designed to assist Users in identifying potential connections based on factors such as location, availability, preferences, or other data. Users acknowledge that such tools are automated and informational in nature; Crew Support does not guarantee suitability, safety, availability, or performance of any User suggested or displayed. Inclusion or ranking within any proximity or matching system does not constitute endorsement, certification, or recommendation by Crew Support. All engagement decisions remain solely the responsibility of Users.</p>
+  <div class="section" id="s3">
+    <h2 class="section-title">4. Platform Role; Operational Non-Control</h2>
+    <p>Crew Support is strictly a technology platform facilitating connections. Crew Support does not operate aircraft, supervise flight operations, provide air transportation, employ or assign crew, or make safety, operational-control, or regulatory decisions. All operational responsibility remains with Users.</p>
   </div>
 
-  <div class="section">
-    <div class="section-title">5. Independent Contractor Status</div>
-    <p>Nothing herein creates employment, partnership, agency, or joint venture relationships. Users operate independently and control compensation, schedules, and performance.</p>
+  <div class="section" id="s4">
+    <h2 class="section-title">5. Platform Matching and Proximity Features</h2>
+    <p>The App may include proprietary matching, filtering, or proximity-based tools, including but not limited to the CrewSync Proximity Network, designed to assist Users in identifying potential connections based on factors such as location, availability, qualifications, preferences, or platform activity. Proximity features show other Users only a distance in miles and when a User's location was last updated (distances based on a device's last known location are rounded up to the next 5 miles); they never show exact coordinates, map position or direction of travel. How location is collected, kept and deleted is described in the Privacy Policy. Users acknowledge that such tools are automated and informational in nature; Crew Support does not guarantee suitability, safety, availability, or performance of any User suggested or displayed. Inclusion or ranking within any proximity or matching system does not constitute endorsement, certification, or recommendation by Crew Support. All engagement decisions remain solely the responsibility of Users.</p>
   </div>
 
-  <div class="section">
-    <div class="section-title">6. Intellectual Property Rights</div>
-    <p>All App content, trademarks, and software are owned or licensed by Crew Support and protected by applicable intellectual property laws. Limited license granted for permitted use only.</p>
+  <div class="section" id="s5">
+    <h2 class="section-title">5A. Recommendations and Placements by Crew Support</h2>
+    <p>From time to time Crew Support personnel may, at an Operator's request or on their own initiative, recommend a Contractor, add a Contractor to an Operator's favorites or network, or propose or place a Contractor on a pending trip. Any such recommendation or placement is offered as a convenience only. It is not an endorsement, certification, guarantee of qualification, availability, safety or performance, or an assignment of work. The Operator remains solely responsible for deciding whether to engage the Contractor, for verifying the Contractor's certificates, ratings, medical status, currency, insurance and suitability, and for operational control of the flight. Crew Support is not liable for any loss arising from a recommendation or placement, to the maximum extent permitted by law.</p>
   </div>
 
-  <div class="section">
-    <div class="section-title">7. User Representations</div>
-    <p>Users warrant accuracy of submitted information, legal eligibility, and compliance with applicable laws and aviation regulations.</p>
+  <div class="section" id="s6">
+    <h2 class="section-title">5B. Recommendations by Users</h2>
+    <p>The App may let a Contractor or Vendor recommend another User. A recommendation, and the name of the User who gave it, may be shown to Operators on the recommended User's profile. A recommendation is only the personal opinion of the User who gave it. It is not a review, endorsement, certification, verification or guarantee by Crew Support, and Crew Support does not check whether it is accurate. Users may recommend only people they know professionally, must give recommendations honestly, and must not offer or accept anything of value in exchange for one. Crew Support may remove any recommendation at its discretion. Operators remain responsible for their own due diligence as described in Section 7.</p>
   </div>
 
-  <div class="section">
-    <div class="section-title">8. Aviation-Specific User Obligations</div>
-    <p>Operators retain full responsibility for operational control, safety management, insurance, regulatory compliance, and crew suitability. Aviation Professionals are responsible for maintaining valid credentials, currency, and legal authority to perform services.</p>
+  <div class="section" id="s7">
+    <h2 class="section-title">6. Independent Contractor Status</h2>
+    <p>Nothing in these Terms creates an employment, partnership, agency, or joint venture relationship between Crew Support and any User. Contractors and Vendors operate independently and control their own rates, schedules, and performance. Any employment or staffing relationship (for example, through a third-party staffing company) exists solely between the parties to that relationship and not with Crew Support. Each Contractor and Vendor is responsible for their own taxes, insurance, and workers' compensation coverage, as applicable.</p>
   </div>
 
-  <div class="section">
-    <div class="section-title">9. Prohibited Activities</div>
-    <p>Users may not scrape data, bypass security, impersonate others, upload malicious content, or misuse the App in violation of law or these Terms.</p>
+  <div class="section" id="s8">
+    <h2 class="section-title">7. Profile Review and Verification Limitations</h2>
+    <p>Crew Support reviews every account before approval. Any such review is a point-in-time administrative check only. It is not a background check, credential verification, safety assessment, or certification, and approval of an account, or any badge or label displayed on a profile, does not mean Crew Support has verified the User's identity, certificates, ratings, medical status, experience, insurance, or fitness for any engagement. Operators must conduct their own independent due diligence before engaging any User.</p>
   </div>
 
-  <div class="section">
-    <div class="section-title">10. User Generated Contributions</div>
-    <p>Users may submit content ("Contributions") and warrant they possess necessary rights and permissions.</p>
+  <div class="section" id="s9">
+    <h2 class="section-title">8. Credentials Vault</h2>
+    <p>The App may offer a "Credentials Vault" in which Contractors can store documents such as pilot certificates, medical certificates, type ratings, training records, passports, insurance certificates, and similar records ("Vault Documents"). Use of the Credentials Vault is optional; Contractors are not required to upload any Vault Documents.</p>
+    <ul>
+      <li><strong>Private by default.</strong> Vault Documents are not visible to other Users unless the Contractor grants access.</li>
+      <li><strong>Access by request.</strong> An Operator may request access to a Contractor's Vault Documents. Access is granted only if the Contractor approves the request. Contractors decide which Operators receive access.</li>
+      <li><strong>Downloads.</strong> Once access is granted, the Operator may view and download the Vault Documents for its own recordkeeping and compliance purposes. A Contractor may revoke an Operator's access at any time, but revocation only prevents future access through the App; it does not retrieve or delete copies an Operator has already downloaded.</li>
+      <li><strong>Operator responsibilities.</strong> Operators that download Vault Documents are solely responsible for safeguarding them, using them only for evaluating, engaging, and maintaining records for the Contractor, and complying with all laws applicable to their storage, use, and disposal. Crew Support is not responsible for how an Operator stores, uses, or discloses Vault Documents after download.</li>
+      <li><strong>Contractor responsibilities.</strong> Contractors represent that every Vault Document they upload is genuine, unaltered, their own, and current, and agree to remove or replace documents that expire or become invalid. Uploading forged, altered, expired-as-current, or another person's documents is grounds for immediate termination and may be reported to appropriate authorities.</li>
+      <li><strong>No verification.</strong> CREW SUPPORT DOES NOT VERIFY, AUTHENTICATE, OR VALIDATE VAULT DOCUMENTS. The Credentials Vault is provided solely for ease of access. Operators are solely responsible for verifying that Vault Documents are true, accurate, current, and valid (for example, through the FAA or the issuing authority) before relying on them.</li>
+    </ul>
   </div>
 
-  <div class="section">
-    <div class="section-title">11. Contribution License</div>
-    <p>Users grant Crew Support a worldwide, royalty-free license to use Contributions to operate and improve the App.</p>
+  <div class="section" id="s10">
+    <h2 class="section-title">9. Monitoring, Access, and Moderation</h2>
+    <p>You acknowledge and agree that Crew Support and its authorized personnel and service providers have access to all Content and activity on the App, including through administrative tools, and may access, review, store, and analyze it. This includes, without limitation, account and profile information, credentials and Vault Documents, trip information (such as origin, destination, dates, and aircraft type), rates and availability, location information and location history, platform activity and relationships (such as connections, invitations, and favorites), messages, transaction information, and any other information submitted, created, or generated through the App, including through features added in the future. The Privacy Policy describes these categories in more detail. Crew Support uses this access only for the purposes of operating and supporting the App, reviewing accounts, preventing fraud and abuse, enforcing these Terms (including Section 12), resolving disputes, complying with law, protecting the safety and rights of Users and others, and improving the App. <strong>Features described as private, such as favorites and Vault Documents, are private from other Users, not from Crew Support. You should not expect messages or other Content sent through the App to be private from Crew Support.</strong> Crew Support treats trip details as confidential, as described in the Privacy Policy.</p>
+    <p>Crew Support may, but has no obligation to, monitor, review, edit, or remove Content, and may suspend or remove Users, at its discretion. Our ability to review Content does not create any duty to do so, and Crew Support is not responsible for Content posted or sent by Users.</p>
+    <p>Crew Support personnel, some of whom may themselves be active Aviation Professionals, are prohibited from using non-public User data obtained through administrative tools for personal benefit, including to compete for engagements, solicit Operators, or set their own rates.</p>
   </div>
 
-  <div class="section">
-    <div class="section-title">12. Qualification and Verification Limitations</div>
-    <p>Any verification processes are limited in scope and do not guarantee safety, certification, or suitability. Users must conduct independent due diligence.</p>
+  <div class="section" id="s11">
+    <h2 class="section-title">10. Crew Support's Use of Platform Data</h2>
+    <p>Crew Support may create aggregated or de-identified data from platform activity (for example, demand by airport, aircraft type, or type rating, and market rate trends) and may use, publish, license, or sell such data. Aggregated or de-identified data will not identify any individual User, any individual User's rates, or any individual Operator's trips. Crew Support does not sell personal information about any individual User.</p>
   </div>
 
-  <div class="section">
-    <div class="section-title">13. Transactions Between Users</div>
-    <p>Crew Support is not a party to agreements between Users unless explicitly stated. Performance obligations remain between Users.</p>
+  <div class="section" id="s12">
+    <h2 class="section-title">11. Fees and Payments</h2>
+    <p>The App does not process payments today; rates are agreed and paid directly between Users. When in-app payment features are introduced, the terms in this Section will apply.</p>
+    <p>Creating an account and searching the App may be free. Crew Support may charge fees to Operators for bookings or other features, as disclosed in the App at or before the time of booking or purchase. Unless otherwise stated in the App, Contractors are not charged fees for use of the App. Crew Support may change its fees on notice; changes do not apply to bookings already confirmed.</p>
+    <p>Where in-app payments are available, payments are processed by third-party payment processors, and you agree to the processor's terms. Operators authorize Crew Support and its processor to charge the payment method on file for the engagement amount and applicable fees. Payouts to Contractors are subject to completion of the engagement, the processor's requirements, and any applicable holds for disputes, chargebacks, or suspected fraud. Fees are non-refundable except as stated in the App or required by law. Payment disputes between Users regarding performance of an engagement remain between those Users, though Crew Support may, at its discretion, assist in resolving them.</p>
   </div>
 
-  <div class="section">
-    <div class="section-title">14. Mobile Application License</div>
-    <p>Limited, revocable license to install and use the mobile application in accordance with these Terms.</p>
+  <div class="section" id="s13">
+    <h2 class="section-title">12. Non-Circumvention</h2>
+    <p>The App's value depends on bookings being made through it. For twelve (12) months after an Operator first views, contacts, or is connected with a Contractor through the App, the Operator agrees not to book or engage that Contractor outside the App for the purpose of avoiding fees owed to Crew Support, and Users agree not to solicit or accept such arrangements. Crew Support may use platform activity data to detect circumvention and may suspend or terminate accounts, and recover fees that would have been owed, where circumvention occurs. This Section does not apply to working relationships that existed between the parties before they connected on the App.</p>
   </div>
 
-  <div class="section">
-    <div class="section-title">15. Privacy Policy</div>
-    <p>Use of the App is subject to the Crew Support Privacy Policy. Data may be processed in the United States.</p>
+  <div class="section" id="s14">
+    <h2 class="section-title">13. Transactions Between Users</h2>
+    <p>Crew Support is not a party to agreements between Users unless explicitly stated. Performance obligations, compensation terms, insurance, and liability for engagements remain between Users.</p>
   </div>
 
-  <div class="section">
-    <div class="section-title">16. Term and Termination</div>
-    <p>Crew Support may suspend or terminate accounts for violations of these Terms or applicable law.</p>
+  <div class="section" id="s15">
+    <h2 class="section-title">14. User Representations</h2>
+    <p>You represent and warrant that all information you submit is true, accurate, current, and complete; that you will keep it updated; that you have the legal right and eligibility to use the App; and that you will comply with all applicable laws and aviation regulations.</p>
   </div>
 
-  <div class="section">
-    <div class="section-title">17. Governing Law</div>
-    <p>These Terms are governed by the laws of the State of Texas.</p>
+  <div class="section" id="s16">
+    <h2 class="section-title">15. Aviation-Specific User Obligations</h2>
+    <p>Operators retain full responsibility for operational control, safety management, insurance, regulatory compliance, crew qualification and suitability, and verification of all credentials. Operators need only identify the aircraft type for matching purposes and are not required to provide registration (tail) numbers or serial numbers. Operators should not include passenger or principal names or other passenger details in trip information unless necessary for the engagement. Aviation Professionals are responsible for maintaining valid certificates, medicals, ratings, currency, training, and legal authority to perform services, and for promptly updating their profile if any of these lapse or change. Each Vendor is solely responsible for determining which laws, licenses, permits and insurance, if any, apply to its services, and for complying with them. Crew Support does not advise on or confirm those requirements.</p>
   </div>
 
-  <div class="section">
-    <div class="section-title">18. Dispute Resolution</div>
-    <p>Disputes shall be resolved via binding arbitration in Harris County, Texas under American Arbitration Association rules, subject to limited exceptions.</p>
+  <div class="section" id="s17">
+    <h2 class="section-title">16. Prohibited Activities</h2>
+    <p>You may not:</p>
+    <ul>
+      <li>scrape, harvest, or export data from the App, including other Users' rates, availability, or contact details;</li>
+      <li>bypass or probe security measures, or access accounts or data that are not yours;</li>
+      <li>impersonate any person, misrepresent credentials, or upload forged or altered documents;</li>
+      <li>circumvent fees as described in Section 12;</li>
+      <li>harass, threaten, or discriminate against other Users;</li>
+      <li>share another User's Vault Documents or personal information except as permitted by these Terms and applicable law;</li>
+      <li>upload malicious code or misuse the App in violation of law or these Terms.</li>
+    </ul>
   </div>
 
-  <div class="section">
-    <div class="section-title">19. Disclaimer</div>
-    <p>The App is provided "AS IS." Crew Support disclaims warranties regarding safety, operational legality, or user performance. Aviation activities involve inherent risk.</p>
+  <div class="section" id="s18">
+    <h2 class="section-title">16A. Content Standards, Reporting and Blocking</h2>
+    <p>You must follow the content standards in this Section and in Section 16. Crew Support has zero tolerance for objectionable content or abusive users. Objectionable content includes harassment, threats, hate speech, sexually explicit material, discrimination, impersonation, fraud, spam, and disclosure of another person's private information. You can report content or a User from within the App and block any User. Crew Support reviews reports and aims to act on them within 24 hours, which may include removing content and suspending or removing the User who posted it. By creating an account you agree to these standards before you can post content or send messages.</p>
   </div>
 
-  <div class="section">
-    <div class="section-title">20. Limitations of Liability</div>
-    <p>To the fullest extent permitted by law, Crew Support's total liability shall not exceed the greater of $500 USD or amounts paid in the previous 12 months.</p>
+  <div class="section" id="s19">
+    <h2 class="section-title">17. User Contributions and License</h2>
+    <p>Users may submit Content ("Contributions") and warrant they own or have all necessary rights and permissions to do so. You retain ownership of your Contributions. You grant Crew Support a worldwide, non-exclusive, royalty-free, sublicensable (to service providers acting on our behalf) license to host, store, reproduce, display, transmit, and process your Contributions as needed to operate, provide, secure, and improve the App, including to display your profile to other Users and to deliver Vault Documents to Operators you approve. If you send us feedback or suggestions, we may use them without obligation to you.</p>
   </div>
 
-  <div class="section">
-    <div class="section-title">21. Indemnification</div>
-    <p>Users agree to defend and indemnify Crew Support against claims arising from use of the App or interactions between Users.</p>
+  <div class="section" id="s20">
+    <h2 class="section-title">18. Intellectual Property Rights</h2>
+    <p>All App content (other than Contributions), trademarks, logos, software, and features, including the CrewSync Proximity Network, are owned or licensed by Crew Support and protected by applicable intellectual property laws. Crew Support grants you a limited, non-exclusive, non-transferable, revocable license to use the App for its intended purpose in accordance with these Terms.</p>
   </div>
 
-  <div class="section">
-    <div class="section-title">22. User Data and Security</div>
-    <p>Reasonable safeguards are used, but absolute security cannot be guaranteed.</p>
+  <div class="section" id="s21">
+    <h2 class="section-title">19. Copyright Complaints</h2>
+    <p>If you believe Content on the App infringes your copyright, send a notice to <a href="mailto:support@crewsupport.net">support@crewsupport.net</a> that includes: your signature; identification of the copyrighted work; identification of the infringing material and its location; your contact information; a statement of good-faith belief that the use is unauthorized; and a statement, under penalty of perjury, that the notice is accurate and you are authorized to act. Crew Support may remove infringing material and terminate repeat infringers.</p>
   </div>
 
-  <div class="section">
-    <div class="section-title">23. Electronic Communications</div>
-    <p>Electronic communications and signatures are valid and enforceable.</p>
+  <div class="section" id="s22">
+    <h2 class="section-title">20. Electronic Communications and Text Messages</h2>
+    <p>You consent to receive communications from us electronically, and agree that electronic communications, notices, and signatures satisfy any legal requirement that they be in writing. By providing a mobile number, you agree to receive account, security, booking, and service-related text messages from Crew Support. Message frequency varies, and message and data rates may apply. Reply STOP to opt out of non-essential texts or HELP for help. Marketing texts, if any, will be sent only with your separate consent.</p>
+    <p>Crew Support may send in-app notifications and email announcements about the App. Announcement emails include an unsubscribe link. Service, security and booking messages cannot be switched off while you have an account.</p>
   </div>
 
-  <div class="section">
-    <div class="section-title">24. Miscellaneous</div>
-    <p>These Terms constitute the entire agreement between Users and Crew Support.</p>
+  <div class="section" id="s23">
+    <h2 class="section-title">21. Mobile Application License; App Stores</h2>
+    <p>Crew Support grants you a limited, revocable license to install and use the mobile application on devices you own or control, in accordance with these Terms and the usage rules of the applicable app store. If you download the App from the Apple App Store or Google Play, you acknowledge that these Terms are between you and Crew Support only, not Apple or Google; that Apple and Google have no obligation to provide maintenance or support for the App; that, to the maximum extent permitted by law, Apple and Google have no warranty obligation for the App (other than any refund of the purchase price, if applicable); that Crew Support, not Apple or Google, is responsible for addressing any claims relating to the App, including product liability, legal or regulatory compliance, and intellectual property claims; that you are not located in a country subject to a U.S. government embargo or on any U.S. government restricted-party list; and that Apple and its subsidiaries are third-party beneficiaries of these Terms with the right to enforce them against you.</p>
   </div>
 
-  <div class="section">
-    <div class="section-title">Contact Us</div>
-    <p>Crew Support LLC (d/b/a Crew Support)<br>Email: support@crewsupport.net<br>Website: https://www.crewsupport.net</p>
+  <div class="section" id="s24">
+    <h2 class="section-title">22. Privacy Policy</h2>
+    <p>Use of the App is subject to the Crew Support Privacy Policy, which explains what information we collect, how Crew Support personnel may access it, how location works, how long we keep information, and how to delete your account. Data may be processed in the United States.</p>
   </div>
 
+  <div class="section" id="s25">
+    <h2 class="section-title">23. Changes to These Terms</h2>
+    <p>We may modify these Terms from time to time. We will post the updated Terms with a revised "Last Updated" date and, for material changes, will provide notice through the App or by email. Changes take effect when posted unless otherwise stated. Your continued use of the App after changes take effect constitutes acceptance; if you do not agree, stop using the App. Changes will not apply retroactively to disputes already pending.</p>
+  </div>
+
+  <div class="section" id="s26">
+    <h2 class="section-title">24. Term and Termination</h2>
+    <p>These Terms remain in effect while you use the App. Crew Support may suspend or terminate accounts, with or without notice, for violations of these Terms, suspected fraud or circumvention, risk to other Users, or as required by law. You may delete your account at any time from within the App (account menu → Manage Accounts → Delete account) or by emailing <a href="mailto:support@crewsupport.net">support@crewsupport.net</a> from the email address on your account. Deletion is described in the Privacy Policy, including the information we keep after deletion and for how long. Upon termination, your right to use the App ends, but fees owed, Sections 8 (as to downloaded documents), 9, 10, 12, and 17 through 31, and any other provisions that by their nature should survive, will survive.</p>
+  </div>
+
+  <div class="section" id="s27">
+    <h2 class="section-title">25. Governing Law</h2>
+    <p>These Terms are governed by the laws of the State of Texas, without regard to its conflict-of-law rules, and by the Federal Arbitration Act.</p>
+  </div>
+
+  <div class="section" id="s28">
+    <h2 class="section-title">26. Dispute Resolution; Arbitration; Class Action Waiver</h2>
+    <p><strong>Informal resolution.</strong> Before filing any claim, you and Crew Support agree to try to resolve the dispute informally by sending written notice describing the dispute and the relief sought (to us at <a href="mailto:support@crewsupport.net">support@crewsupport.net</a>) and negotiating in good faith for at least thirty (30) days.</p>
+    <p><strong>Binding arbitration.</strong> Any dispute not resolved informally shall be resolved by binding arbitration administered by the American Arbitration Association under its applicable rules, before a single arbitrator, in Harris County, Texas, or by video conference where permitted. The arbitrator's award may be entered in any court of competent jurisdiction.</p>
+    <p><strong>Exceptions.</strong> Either party may (a) bring an individual claim in small claims court if it qualifies, and (b) seek injunctive relief in court for infringement or misuse of intellectual property, unauthorized access to the App, or misuse of data.</p>
+    <p><strong>Class action and jury waiver.</strong> Disputes will be resolved only on an individual basis. You and Crew Support waive any right to bring or participate in a class, collective, consolidated, or representative action, and waive any right to a jury trial. If this class action waiver is found unenforceable as to a claim, that claim shall proceed in court in Harris County, Texas, and not in arbitration.</p>
+    <p><strong>Opt-out.</strong> You may opt out of this arbitration agreement by emailing <a href="mailto:support@crewsupport.net">support@crewsupport.net</a> within thirty (30) days after first accepting these Terms, stating your name, account email, and intent to opt out.</p>
+  </div>
+
+  <div class="section" id="s29">
+    <h2 class="section-title">27. Disclaimer</h2>
+    <p>THE APP, INCLUDING THE CREDENTIALS VAULT AND MATCHING FEATURES, IS PROVIDED "AS IS" AND "AS AVAILABLE." TO THE FULLEST EXTENT PERMITTED BY LAW, CREW SUPPORT DISCLAIMS ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, AND ANY WARRANTIES REGARDING SAFETY, OPERATIONAL LEGALITY, USER CREDENTIALS, OR USER PERFORMANCE. Aviation activities involve inherent risk.</p>
+  </div>
+
+  <div class="section" id="s30">
+    <h2 class="section-title">28. Limitation of Liability</h2>
+    <p>TO THE FULLEST EXTENT PERMITTED BY LAW, CREW SUPPORT WILL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES, OR FOR LOST PROFITS, REVENUE, DATA, OR BUSINESS OPPORTUNITIES, ARISING FROM OR RELATED TO THE APP OR INTERACTIONS BETWEEN USERS. CREW SUPPORT'S TOTAL LIABILITY FOR ALL CLAIMS SHALL NOT EXCEED THE GREATER OF $500 USD OR THE FEES YOU PAID TO CREW SUPPORT IN THE TWELVE (12) MONTHS BEFORE THE CLAIM AROSE. Some jurisdictions do not allow certain limitations, so some of these limitations may not apply to you.</p>
+  </div>
+
+  <div class="section" id="s31">
+    <h2 class="section-title">29. Indemnification</h2>
+    <p>You agree to defend, indemnify, and hold harmless Crew Support and its officers, members, employees, and agents from any claims, losses, liabilities, and expenses (including reasonable attorneys' fees) arising from your use of the App, your Content or Vault Documents, your engagements or interactions with other Users, your handling of documents downloaded from the App, or your violation of these Terms or applicable law. Crew Support may assume control of the defense of any matter subject to indemnification, and you agree to cooperate.</p>
+  </div>
+
+  <div class="section" id="s32">
+    <h2 class="section-title">30. User Data and Security</h2>
+    <p>We use reasonable administrative, technical, and physical safeguards to protect data, including Vault Documents, but absolute security cannot be guaranteed. You are responsible for securing your devices and login credentials.</p>
+  </div>
+
+  <div class="section" id="s33">
+    <h2 class="section-title">31. Miscellaneous</h2>
+    <p>These Terms, together with the Privacy Policy, Website Disclaimer, and any terms presented at booking, constitute the entire agreement between you and Crew Support regarding the App. If any provision is held unenforceable, it will be modified to the minimum extent necessary and the remaining provisions will remain in effect. Our failure to enforce any provision is not a waiver. You may not assign these Terms without our consent; we may assign them in connection with a merger, acquisition, or sale of assets. Crew Support is not liable for delays or failures caused by events beyond its reasonable control. Section headings are for convenience only.</p>
+  </div>
+
+  <div class="section" id="s34">
+    <h2 class="section-title">Contact Us</h2>
+    <p>Crew Support LLC (d/b/a Crew Support)<br>1951 Heights Dr., Katy, TX 77493<br>+1 (713) 304-1392<br><a href="mailto:support@crewsupport.net">support@crewsupport.net</a><br><a href="https://www.crewsupport.net">https://www.crewsupport.net</a></p>
+  </div>
 </div>
 
 <footer>
   <div class="footer-logo">CrewSupport</div>
   <ul class="footer-links">
-    <li><a href="/legal/disclaimer/">Disclaimer</a></li>
-    <li><a href="/legal/privacy/">Privacy</a></li>
-    <li><a href="/legal/terms/">Terms</a></li>
+    <li><a href="/legal/legal/disclaimer/">Disclaimer</a></li>
+    <li><a href="/legal/legal/privacy/">Privacy</a></li>
+    <li><a href="/legal/legal/terms/">Terms</a></li>
   </ul>
 </footer>
 

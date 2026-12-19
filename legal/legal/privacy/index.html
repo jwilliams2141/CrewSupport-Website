@@ -41,6 +41,21 @@ footer{padding:1.5rem 2.5rem;display:flex;align-items:center;justify-content:spa
 .footer-links{display:flex;gap:2rem;list-style:none;}
 .footer-links a{font-size:10px;color:rgba(242,236,226,0.25);text-decoration:none;letter-spacing:0.1em;text-transform:uppercase;}
 .footer-links a:hover{color:var(--fog);}
+
+.section-title{font-weight:400;}
+.section strong{color:var(--fog);font-weight:500;}
+.section a{color:var(--gold);text-decoration:none;border-bottom:0.5px solid var(--gold-line);}
+.section a:hover{color:var(--fog);}
+.section ul{list-style:none;margin:0 0 1rem;padding:0;}
+.section li{position:relative;padding-left:1.25rem;font-size:14px;color:var(--fog-dim);line-height:1.85;margin-bottom:0.6rem;}
+.section li::before{content:'';position:absolute;left:0;top:0.8em;width:5px;height:5px;background:var(--gold);opacity:0.7;}
+.table-wrap{overflow-x:auto;margin:0 0 1rem;border:0.5px solid var(--fog-line);}
+.section table{width:100%;border-collapse:collapse;font-size:13px;}
+.section th{text-align:left;font-weight:500;color:var(--gold);letter-spacing:0.06em;text-transform:uppercase;font-size:10px;padding:0.75rem 1rem;background:var(--gold-dim);border-bottom:0.5px solid var(--gold-line);}
+.section td{vertical-align:top;color:var(--fog-dim);padding:0.75rem 1rem;border-bottom:0.5px solid var(--fog-line);line-height:1.7;}
+.section td:first-child{color:var(--fog);width:36%;}
+.section tr:last-child td{border-bottom:none;}
+@media (max-width:600px){nav,.page-header,.content,footer{padding-left:1.25rem;padding-right:1.25rem;}}
 </style>
 </head>
 <body>
@@ -53,99 +68,206 @@ footer{padding:1.5rem 2.5rem;display:flex;align-items:center;justify-content:spa
 <div class="page-header">
   <div class="page-eye">Legal</div>
   <h1 class="page-title">Privacy Policy</h1>
-  <div class="page-date">Crew Support LLC — Last Updated: February 06, 2026</div>
+  <div class="page-date">Crew Support LLC — Last Updated: December 18, 2026</div>
 </div>
 
 <div class="content">
 
-  <div class="section">
-    <div class="section-title">Introduction</div>
-    <p>Thank you for choosing Crew Support LLC ("Crew Support," "Company," "we," "us," or "our"). We are committed to protecting your personal information and your right to privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our Services. By accessing or using the Services, you agree to the practices described in this Privacy Policy.</p>
+  <div class="section" id="s0">
+    <h2 class="section-title">Introduction</h2>
+    <p>Thank you for choosing Crew Support LLC ("Crew Support," "Company," "we," "us," or "our"). We are committed to protecting your personal information. This Privacy Policy explains how we collect, use, access, disclose, and safeguard your information when you use our website, mobile application, and related services (the "Services"). By accessing or using the Services, you agree to the practices described in this Privacy Policy. Capitalized terms not defined here have the meanings given in our Terms of Use.</p>
   </div>
 
-  <div class="section">
-    <div class="section-title">1. Information We Collect</div>
-    <p>We collect personal information you voluntarily provide such as name, email, phone number, mailing address, account credentials, professional aviation data including licenses, certifications, work history, availability, qualifications, and operational preferences. Payment information is handled by third-party processors; we do not store full card numbers. We also automatically collect technical data such as IP address, device type, usage data, and approximate location.</p>
+  <div class="section" id="s1">
+    <h2 class="section-title">Summary: What Crew Support Can See</h2>
+    <p>We want to be clear about our capabilities. Crew Support operates an administrative system that gives authorized Crew Support personnel access to all information submitted, created, or generated on the Services. This includes the following categories (the examples are illustrative, not a complete list):</p>
+    <ul>
+      <li><strong>Account and profile information:</strong> for example, contact details, role, company, approval status, and account history.</li>
+      <li><strong>Credentials and documents:</strong> for example, certificates, ratings, medical status, and other qualifications, documents you upload to your profile, and, when available, documents stored in the Credentials Vault.</li>
+      <li><strong>Trip information:</strong> for example, origin, destination, dates and times, aircraft type, crew positions needed, compensation, and status.</li>
+      <li><strong>Rates and availability:</strong> for example, day rates, quotes, pricing, and availability.</li>
+      <li><strong>Platform activity and relationships:</strong> for example, connections, invitations, bookings, recommendations, and favorites or private networks.</li>
+      <li><strong>Communications:</strong> for example, messages between Users and communications with our support team.</li>
+      <li><strong>Transaction information:</strong> payments are not processed through the App today. When in-app payment features are introduced, this will include payment amounts, fees, payouts, and transaction status. Full card and bank numbers will be held by the payment processor, not by us.</li>
+      <li><strong>Device, usage, and location information:</strong> as described in Sections 1 and 2.</li>
+      <li><strong>Any other information</strong> you submit, create, or generate through the Services, including through features we add in the future.</li>
+    </ul>
+    <p>Features described as private, such as favorites, direct messages and Vault documents, are private from other Users, not from Crew Support. Authorized personnel can open any conversation, and each time they do so it is recorded. Access is limited to authorized personnel and is used only for the purposes described in this Policy. The rest of this Policy explains those purposes, who else may see your information, and the limits we place on access.</p>
   </div>
 
-  <div class="section">
-    <div class="section-title">2. Platform Matching and Proximity Data</div>
-    <p>The Services may include automated systems such as the CrewSync Proximity Network to help identify potential connections based on location, availability, qualifications, preferences, or platform activity. These tools are informational and algorithmic. Crew Support does not guarantee suitability, safety, availability, performance, or endorsement of any user. Location data used is general proximity unless additional permissions are explicitly enabled.</p>
+  <div class="section" id="s2">
+    <h2 class="section-title">1. Information We Collect</h2>
+    <p><strong>Information you provide.</strong> Name, email, phone number, country, account credentials (passwords are stored only in hashed form), profile photos, bio, social links, city, state and ZIP code, and company information; professional aviation data including flight hours, certificates, type ratings, FAA medical class and date, avionics, training, languages, visas, aircraft experience, work history, availability, base airport, and operational preferences; gender; citizenship and, for each country you hold a passport for, whether it is current and its expiry date (we do not ask for passport numbers or passport copies); resumes and other documents you upload; day rates, quotes, and other pricing you set; messages and attachments you send to other Users through the Services; feedback, reviews and recommendations you give about other Users; and communications with our support team, including the device model, operating system and App version attached to a support request.</p>
+    <p><strong>Operator and trip information.</strong> The aircraft type or types an Operator operates, and the trips and crew requests an Operator creates, including origin, destination, dates and times, aircraft type, crew positions needed, trip notes, compensation, and status. Operators are not required to provide aircraft registration (tail) numbers or serial numbers; if an Operator chooses to provide them, we collect them. We ask Operators not to include passenger or principal names or other passenger details in trip information unless necessary for the engagement.</p>
+    <p><strong>Credentials Vault documents.</strong> When the Credentials Vault is available and you choose to use it, the documents you upload and the information on them, which may include certificate numbers, date of birth, medical certificate class and expiration, passport or other government ID numbers, training records, and insurance information. See Section 3.</p>
+    <p><strong>Platform activity.</strong> Invitations and applications, recommendations given and received, Vault access requests and approvals, connections, bookings, favorites and private networks, message metadata (such as time sent and participants), reports and blocks, and other interactions within the Services.</p>
+    <p><strong>Payment information.</strong> The App does not process payments today; rates are agreed and paid directly between Users. We plan to introduce in-app payment features. When we do, payments will be handled by third-party payment processors, we will receive limited information such as transaction amounts, fees, payout status, and the last digits of a payment method, we will not store full card or bank account numbers, and we will update this Policy before the feature goes live.</p>
+    <p><strong>Information collected automatically.</strong></p>
+    <ul>
+      <li><strong>Device and app information:</strong> device type, operating system and app version.</li>
+      <li><strong>Notifications:</strong> a push notification identifier for your device, with the device platform and App version, so we can send you notifications. It is removed when you sign out. Notifications are delivered through Google Firebase Cloud Messaging; a message notification may include a short preview of the message text.</li>
+      <li><strong>Crash reports:</strong> if the App crashes, a crash report is sent to Google Firebase Crashlytics to help us fix the problem. If you are signed out unexpectedly, the report also includes your user ID and the reason, so we can investigate.</li>
+      <li><strong>IP address and browser or device details:</strong> received with each request and used to protect accounts, for example by limiting repeated sign-in attempts. They are recorded in server logs, and failed sign-in attempts are logged with the email or phone number used.</li>
+      <li><strong>Legal acceptance:</strong> the version of our Terms of Use and Privacy Policy you accepted, and when.</li>
+      <li><strong>Location:</strong> only if you turn on Current Location, as described in Section 2.</li>
+    </ul>
+    <p>We do not collect your date of birth, mailing address, contacts, browsing history or advertising identifier, we do not track you for advertising, and the App contains no third-party advertising.</p>
+    <p><strong>Information from third parties.</strong> Information from sign-in providers such as Google and Sign in with Apple (Section 8), payment processors when available, and, where applicable, staffing companies you are affiliated with.</p>
   </div>
 
-  <div class="section">
-    <div class="section-title">3. How We Use Your Information</div>
-    <p>We use information to provide and maintain the Services, enable platform features, facilitate connections, improve user experience, provide support, analyze usage trends, detect fraud, and comply with legal obligations.</p>
+  <div class="section" id="s3">
+    <h2 class="section-title">2. Platform Matching and Location</h2>
+    <p>The Services may include automated systems such as the CrewSync Proximity Network to help identify potential connections based on location, availability, qualifications, preferences, or platform activity. These tools are informational and algorithmic. Crew Support does not guarantee suitability, safety, availability, performance, or endorsement of any User.</p>
+    <p><strong>Location is optional.</strong> By default, matching uses general proximity, such as your base airport. We collect your device's precise location only if you turn on Current Location in your profile and allow location access on your device.</p>
+    <ul>
+      <li><strong>While you use the App:</strong> with "While Using the App" permission, the App updates your location when you switch Current Location on, when you open or return to the App, and about once a minute while the dashboard is open.</li>
+      <li><strong>When the App is closed (optional):</strong> after you turn on Current Location, the App explains why it needs "Allow all the time" location access and asks for it (on iPhone, you choose "Always" in the Settings app). With that permission, the App updates your last known location about every 6 hours, even when the App is closed, so you can appear in nearby searches for trips. Your device's battery-saving settings may delay or prevent these updates.</li>
+      <li><strong>Turning it off:</strong> you can switch Current Location off in the App, or change location access in your device settings, at any time. Location is used only for trip matching and showing approximate distances, never for continuous tracking.</li>
+    </ul>
+    <p><strong>What we collect.</strong> Each update contains your coordinates, their accuracy, the time they were taken, your time zone and the App version. We use your location only to calculate approximate distances between you and airports or other Users. We do not use it to track your movements, and we do not sell it.</p>
+    <p><strong>What other Users see.</strong> Other Users never see your coordinates, address, map position, or direction of travel. They see a distance in miles and when your location was last updated. When the distance is based on your device's last known location, it is rounded up to the next 5 miles and never shown as less than 5 miles, so your exact position cannot be worked out. When it is based on a location you chose to publish, such as an availability or profile location, it is shown in whole miles. Operators searching for crew for a trip see the distance from the trip airport.</p>
+    <p><strong>How long we keep it.</strong> We keep your latest position until it is replaced or you switch Current Location off, and a history of the last 30 days, kept for support, safety and fraud prevention and available only to authorized Crew Support personnel. Older history is deleted daily. Switching Current Location off deletes both. You can also withdraw location access in your device settings at any time.</p>
   </div>
 
-  <div class="section">
-    <div class="section-title">4. Sharing of Information</div>
-    <p>We may share information with other users for collaboration, service providers for hosting or analytics, during business transfers, for legal compliance, or with your consent. We do not sell personal information.</p>
+  <div class="section" id="s4">
+    <h2 class="section-title">3. Credentials Vault</h2>
+    <p>The Credentials Vault is a feature Crew Support may offer. When it is available:</p>
+    <ul>
+      <li><strong>Optional.</strong> Uploading documents to the Credentials Vault is optional.</li>
+      <li><strong>Private by default.</strong> Vault documents are not visible to other Users unless you approve an Operator's access request.</li>
+      <li><strong>Operator downloads.</strong> When you approve a request, that Operator can view and download your documents for its own records. Once downloaded, the Operator holds its own copy and is responsible for protecting it under its own policies and applicable law. Revoking access stops future access through the Services but does not delete copies already downloaded.</li>
+      <li><strong>No verification.</strong> Crew Support does not verify Vault documents. The Vault is provided for ease of access only.</li>
+      <li><strong>Deletion.</strong> You can delete Vault documents at any time. Deleted documents are removed from active systems and purged from backups on our normal backup cycle.</li>
+    </ul>
+    <p>By uploading documents containing health information (such as medical certificate details) or government identification numbers, you consent to our storing them and sharing them with the Operators you approve. You may withdraw this consent at any time by deleting the documents.</p>
   </div>
 
-  <div class="section">
-    <div class="section-title">5. Cookies and Tracking Technologies</div>
-    <p>We use cookies and similar technologies for security, performance analytics, and improving user experience. Cookie preferences can be controlled through browser settings.</p>
+  <div class="section" id="s5">
+    <h2 class="section-title">4. How We Use Your Information</h2>
+    <p>We use information to:</p>
+    <ul>
+      <li>provide, maintain, and secure the Services and their features;</li>
+      <li>review and approve every account, including Operator accounts, before it can send messages, connect with other Users, use crew search for trips, or be found by other Users;</li>
+      <li>facilitate searches, matches, connections, bookings, and, when available, payments and Vault access requests;</li>
+      <li>send service, security, and booking communications, and announcements you can unsubscribe from;</li>
+      <li>provide support and resolve disputes between Users;</li>
+      <li>review reports and act on content or Users that break the content standards in our Terms of Use;</li>
+      <li>detect and prevent fraud, abuse, and circumvention of the platform;</li>
+      <li>enforce our Terms of Use;</li>
+      <li>diagnose crashes, analyze usage and improve the Services;</li>
+      <li>create aggregated or de-identified data (Section 6); and</li>
+      <li>comply with legal obligations.</li>
+    </ul>
   </div>
 
-  <div class="section">
-    <div class="section-title">6. Social Login Data</div>
-    <p>If you register using social login providers, we receive limited data permitted by those platforms. We are not responsible for how third parties process your data.</p>
+  <div class="section" id="s6">
+    <h2 class="section-title">5. Access by Crew Support Personnel</h2>
+    <p>Authorized Crew Support personnel and service providers acting on our behalf can access all information on the Services through administrative tools, including every category listed in the Summary above. This access is used for the purposes listed in Section 4, such as account review, support, fraud prevention, dispute resolution, enforcement of our Terms, and legal compliance. <strong>Messages sent through the Services are not end-to-end encrypted and are not private from Crew Support.</strong></p>
+    <p>We limit administrative access to personnel who need it, require them to sign confidentiality obligations, keep records of administrative access, and prohibit personnel from using non-public User information for personal benefit, including competing for engagements or setting their own rates.</p>
+    <p><strong>Trip confidentiality.</strong> We recognize that trip information in private aviation is sensitive. Crew Support personnel treat trip details, including origins, destinations, and schedules, as confidential. We do not disclose them outside Crew Support except as described in Section 6. When we use them in aggregated data, we do not identify any individual trip or Operator.</p>
   </div>
 
-  <div class="section">
-    <div class="section-title">7. International Data Transfers</div>
-    <p>Information may be processed in the United States or other jurisdictions. Reasonable safeguards are used during transfers.</p>
+  <div class="section" id="s7">
+    <h2 class="section-title">6. Sharing of Information</h2>
+    <p>We may share information:</p>
+    <ul>
+      <li><strong>With other Users</strong>, as needed to operate the Services. For example, your profile, including your photo, bio, qualifications, ratings, FAA medical class, gender, city, state and ZIP code, citizenship and passport status and expiry dates, is shown to other signed-in Users; your rates, availability and resume are shown to approved Operators (you can hide your resume in your profile settings); trip details are shown to the Contractors an Operator contacts or books; messages go to their recipients; recommendations you give, with your name, are shown to Operators on the recommended User's profile; Vault documents go only to Operators you approve; and an Operator's favorites are visible only to that Operator.</li>
+      <li><strong>With service providers</strong> who host data, send verification codes, messages and notifications, process crash reports, process payments when available, or otherwise support the Services under confidentiality obligations. Our main service providers are Amazon Web Services (hosting, database and file storage), Google Firebase (Google and Apple sign-in, push notifications and crash reports), Apple (Sign in with Apple), Twilio (SMS verification codes) and Microsoft (email). Help videos in the App are hosted on Google Drive, so Google receives the viewer's IP address when a video is played. We require these service providers, and any other third party that receives personal information from us, to protect it with the same or equal protection as described in this Privacy Policy and to use it only to provide services to Crew Support.</li>
+      <li><strong>With a staffing company</strong> you are affiliated with, where you have linked your profile to it.</li>
+      <li><strong>In business transfers</strong>, such as a merger, acquisition, financing, or sale of assets.</li>
+      <li><strong>For legal and safety reasons</strong>, to comply with law or legal process, enforce our Terms, or protect the rights, property, or safety of Crew Support, Users, or others.</li>
+      <li><strong>With your consent</strong> or at your direction.</li>
+    </ul>
+    <p><strong>Aggregated and de-identified data.</strong> We may create aggregated or de-identified information from platform activity, such as demand by airport, aircraft type, or type rating, and market rate trends. We may use, publish, license, or sell that information to third parties. It does not identify you, your individual rates, or any individual Operator's trips, and we take reasonable measures to prevent it from being re-identified and do not attempt to re-identify it.</p>
+    <p><strong>We do not sell personal information about any individual User, and we do not sell sensitive personal data.</strong></p>
   </div>
 
-  <div class="section">
-    <div class="section-title">8. Data Retention</div>
-    <p>We retain personal information only as long as necessary to provide Services, comply with legal obligations, resolve disputes, and enforce agreements.</p>
+  <div class="section" id="s8">
+    <h2 class="section-title">7. Cookies and Tracking Technologies</h2>
+    <p>Our website uses cookies and similar technologies for security and functionality. Cookie preferences can be controlled through browser settings. The mobile App does not use advertising or usage analytics, and does not track you across other companies' apps or websites.</p>
   </div>
 
-  <div class="section">
-    <div class="section-title">9. Minors</div>
-    <p>Our Services are not intended for individuals under 18, and we do not knowingly collect data from minors.</p>
+  <div class="section" id="s9">
+    <h2 class="section-title">8. Sign-in Providers</h2>
+    <p>If you register using a sign-in provider such as Sign in with Apple, we receive limited data permitted by that provider, such as your name and email (which may be a private relay address). Those providers' handling of your data is governed by their own privacy policies.</p>
   </div>
 
-  <div class="section">
-    <div class="section-title">10. Your Privacy Rights</div>
-    <p>Depending on applicable law, you may have rights to access, correct, delete, or withdraw consent regarding your data. Requests may be submitted to support@crewsupport.net.</p>
+  <div class="section" id="s10">
+    <h2 class="section-title">9. International Data Transfers</h2>
+    <p>Our servers are hosted by Amazon Web Services in the United States (US West, Oregon). Information may also be processed in other jurisdictions where our service providers operate. Reasonable safeguards are used during transfers.</p>
   </div>
 
-  <div class="section">
-    <div class="section-title">11. Do Not Track</div>
-    <p>Because there is no consistent industry standard, we currently do not respond to Do-Not-Track signals.</p>
+  <div class="section" id="s11">
+    <h2 class="section-title">10. Data Retention</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th><strong>Information</strong></th><th><strong>How long we keep it</strong></th></tr></thead><tbody>
+      <tr><td>Account details (name, email, mobile number)</td><td>While your account exists. After deletion, kept only if you chose to keep receiving updates</td></tr>
+      <tr><td>Profile details (photos, bio, qualifications, ratings, availability, rates, resume and other documents)</td><td>Until you change them. After you delete your account, removed when the 30-day restore period ends</td></tr>
+      <tr><td>Location</td><td>Latest position until replaced or switched off; history for the last 30 days, with older history deleted daily; both deleted when Current Location is switched off or your account is deleted</td></tr>
+      <tr><td>Messages and attachments</td><td>Visible to the other participants after you delete your account, shown as "CrewSupport User". Deleted 3 years after account deletion</td></tr>
+      <tr><td>Trips, invitations, rate history and feedback</td><td>Visible to the other members of the trip, with your details removed. Deleted or anonymized 3 years after account deletion</td></tr>
+      <tr><td>Support requests and their attachments</td><td>Deleted 3 years after account deletion</td></tr>
+      <tr><td>Reports and blocks</td><td>Blocks are removed at account deletion. Reports, including the snapshot of the reported content, are deleted 3 years after account deletion</td></tr>
+      <tr><td>Recommendations you gave</td><td>Until you or Crew Support remove them; removed at account deletion</td></tr>
+      <tr><td>Push notification identifier</td><td>Until you sign out or delete your account</td></tr>
+      <tr><td>Crash reports</td><td>As set by Google Firebase Crashlytics</td></tr>
+      <tr><td>Sign-in protection records (IP addresses)</td><td>24 hours</td></tr>
+      <tr><td>Server logs (including IP addresses)</td><td>30 days, stored compressed in private storage</td></tr>
+      <tr><td>Database backups</td><td>7 days</td></tr>
+      <tr><td>Record of legal versions accepted and of account deletion</td><td>Permanently, as evidence</td></tr>
+      <tr><td>Vault documents (when available)</td><td>Until you delete them or your account</td></tr>
+      <tr><td>Aggregated or de-identified data</td><td>May be kept indefinitely</td></tr>
+    </tbody></table></div>
+    <p>We may keep information longer where required by law, to resolve disputes, or to enforce our agreements.</p>
   </div>
 
-  <div class="section">
-    <div class="section-title">12. California Privacy Rights</div>
-    <p>California residents have rights under CCPA/CPRA including the right to know, delete, and opt out of sale (we do not sell data), and non-discrimination.</p>
+  <div class="section" id="s12">
+    <h2 class="section-title">11. Deleting Your Account</h2>
+    <p>You can delete your account in the App (account menu → Manage Accounts → Delete account) or by emailing <a href="mailto:support@crewsupport.net">support@crewsupport.net</a> from the email address on your account. To protect your account, we send a verification code to your phone before deleting it. Deletion signs you out of all devices, removes your location data and device identifiers, and hides your profile from everyone straight away. You have 30 days to restore your account through the Help Center; after that, your account and profile details are permanently removed and the files you uploaded to your profile are deleted. Some information is kept as described in Section 10.</p>
   </div>
 
-  <div class="section">
-    <div class="section-title">13. Data Security</div>
-    <p>We implement reasonable technical and organizational safeguards, but no system is completely secure.</p>
+  <div class="section" id="s13">
+    <h2 class="section-title">12. Minors</h2>
+    <p>Our Services are not intended for individuals under 18, and we do not knowingly collect data from minors. If we learn we have collected data from a minor, we will delete it.</p>
   </div>
 
-  <div class="section">
-    <div class="section-title">14. Policy Updates</div>
-    <p>We may update this Privacy Policy periodically. Updates will be reflected by a revised Last Updated date.</p>
+  <div class="section" id="s14">
+    <h2 class="section-title">13. Your Privacy Rights</h2>
+    <p>Depending on where you live, you may have the right to access, correct, delete, or obtain a copy of your personal data, and to withdraw consent or opt out of certain processing. Requests may be submitted to <a href="mailto:support@crewsupport.net">support@crewsupport.net</a>. We will verify your identity before acting on a request and respond within 45 days, or within any shorter period required by law. If we decline your request, you may appeal by replying to our decision with "Appeal" in the subject line; we will respond to appeals within 60 days. We will not discriminate against you for exercising your rights.</p>
   </div>
 
-  <div class="section">
-    <div class="section-title">15. Contact Information</div>
-    <p>Crew Support LLC<br>Email: support@crewsupport.net<br>Website: https://www.crewsupport.net</p>
+  <div class="section" id="s15">
+    <h2 class="section-title">14. State Privacy Rights</h2>
+    <p>Residents of certain states, including California and Texas, may have additional rights under state privacy laws, including the right to know what personal information is collected and how it is used, the right to delete, the right to opt out of the sale of personal data and of targeted advertising, and the right to non-discrimination. As described above, we do not sell personal information about individual Users. To exercise any state privacy right, contact <a href="mailto:support@crewsupport.net">support@crewsupport.net</a>.</p>
   </div>
 
+  <div class="section" id="s16">
+    <h2 class="section-title">15. Do Not Track</h2>
+    <p>Because there is no consistent industry standard, we currently do not respond to Do-Not-Track browser signals.</p>
+  </div>
+
+  <div class="section" id="s17">
+    <h2 class="section-title">16. Data Security</h2>
+    <p>We implement reasonable administrative, technical, and physical safeguards appropriate to the sensitivity of the data, including encrypted connections (HTTPS), passwords stored only in hashed form, private file storage served through short-lived links, access by role, and logging when staff open a conversation. Vault documents, when available, are encrypted in transit and at rest. No system is completely secure. If a security breach affects your personal information, we will notify you and the appropriate authorities as required by law.</p>
+  </div>
+
+  <div class="section" id="s18">
+    <h2 class="section-title">17. Policy Updates</h2>
+    <p>We may update this Privacy Policy periodically. Updates will be reflected by a revised "Last Updated" date. For material changes, we will notify you through the Services or by email before the changes take effect, and where required we will ask you to accept the updated Policy in the App.</p>
+  </div>
+
+  <div class="section" id="s19">
+    <h2 class="section-title">18. Contact Information</h2>
+    <p>Crew Support LLC (d/b/a Crew Support)<br>1951 Heights Dr., Katy, TX 77493<br>+1 (713) 304-1392<br><a href="mailto:support@crewsupport.net">support@crewsupport.net</a><br><a href="https://www.crewsupport.net">https://www.crewsupport.net</a></p>
+  </div>
 </div>
 
 <footer>
   <div class="footer-logo">CrewSupport</div>
   <ul class="footer-links">
-    <li><a href="/legal/disclaimer/">Disclaimer</a></li>
-    <li><a href="/legal/privacy/">Privacy</a></li>
-    <li><a href="/legal/terms/">Terms</a></li>
+    <li><a href="/legal/legal/disclaimer/">Disclaimer</a></li>
+    <li><a href="/legal/legal/privacy/">Privacy</a></li>
+    <li><a href="/legal/legal/terms/">Terms</a></li>
   </ul>
 </footer>
 
