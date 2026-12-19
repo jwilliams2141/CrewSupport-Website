@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Contact Crew Support. Send us a message and our team will get back to you by email.">
+<title>Contact — Crew Support</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --ink:#06080b;
+  --panel:#0a0d11;
+  --fog:#f2ece2;
+  --fog-dim:rgba(242,236,226,0.55);
+  --fog-faint:rgba(242,236,226,0.3);
+  --fog-line:rgba(242,236,226,0.1);
+  --field-line:rgba(242,236,226,0.12);
+  --gold:#c9a24a;
+  --gold-rich:#e2b85a;
+  --gold-dim:rgba(201,162,74,0.15);
+  --gold-line:rgba(201,162,74,0.3);
+  --error:#e07a6a;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--ink);color:var(--fog);font-family:'Barlow',sans-serif;font-weight:300;line-height:1.7;}
+
+nav{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 2.5rem;background:rgba(6,8,11,0.96);border-bottom:0.5px solid var(--fog-line);position:sticky;top:0;z-index:100;}
+.logo{font-family:'Playfair Display',serif;font-size:19px;letter-spacing:0.12em;text-transform:uppercase;color:var(--fog);text-decoration:none;}
+.logo span{color:var(--gold);}
+.nav-back{font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--fog-dim);text-decoration:none;transition:color 0.15s;}
+.nav-back:hover{color:var(--fog);}
+
+/* ── layout: image panel + form, like the home page's access section ── */
+.contact-wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:calc(100vh - 66px);border-bottom:0.5px solid var(--fog-line);}
+
+.side{position:relative;overflow:hidden;}
+.side{background:#07090c;border-right:0.5px solid var(--fog-line);}
+.side-overlay{padding:4rem 2.5rem 3rem;display:flex;flex-direction:column;gap:2.5rem;}
+.eye{font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;opacity:0.85;}
+.side h1{font-family:'Playfair Display',serif;font-size:clamp(34px,4.2vw,54px);font-weight:400;line-height:1.1;color:var(--fog);margin-bottom:1rem;}
+.side h1 em{font-style:italic;color:var(--gold);}
+.side-sub{font-size:15px;color:var(--fog-dim);max-width:380px;}
+
+.cards{display:flex;flex-direction:column;gap:10px;}
+.card{display:flex;align-items:center;gap:14px;padding:14px 16px;background:rgba(6,8,11,0.55);border:0.5px solid var(--fog-line);text-decoration:none;color:inherit;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:border-color 0.15s,background 0.15s;}
+a.card:hover{border-color:var(--gold-line);background:rgba(201,162,74,0.08);}
+.card-icon{width:36px;height:36px;flex-shrink:0;display:grid;place-items:center;border:0.5px solid var(--gold-line);background:var(--gold-dim);}
+.card-icon svg{width:16px;height:16px;stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+.card-label{font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--fog-faint);}
+.card-value{font-size:14px;color:var(--fog);line-height:1.5;}
+
+/* ── form ── */
+.form-panel{padding:4rem 3.5rem 3rem;background:var(--panel);}
+.form-inner{max-width:640px;}
+.form-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:400;margin-bottom:0.35rem;}
+.form-sub{font-size:13px;color:var(--fog-dim);margin-bottom:2.25rem;}
+
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.field{margin-bottom:20px;min-width:0;}
+.field > label,.legend{display:block;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--fog-dim);margin-bottom:8px;font-weight:400;}
+.req{color:var(--gold);margin-left:3px;}
+.opt{color:var(--fog-faint);text-transform:none;letter-spacing:0.04em;margin-left:4px;}
+.input{width:100%;background:var(--ink);border:1px solid var(--field-line);color:var(--fog);font-family:'Barlow',sans-serif;font-size:14px;font-weight:300;padding:14px 16px;border-radius:0;-webkit-appearance:none;appearance:none;transition:border-color 0.15s,box-shadow 0.15s;}
+.input::placeholder{color:var(--fog-faint);}
+.input:hover{border-color:rgba(242,236,226,0.2);}
+.input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,74,0.12);}
+select.input{cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px;}
+select.input option{color:var(--fog);background:var(--panel);}
+textarea.input{min-height:140px;resize:vertical;line-height:1.7;}
+.phone{display:flex;gap:8px;}
+.phone .dd{width:104px;flex-shrink:0;}
+/* custom dropdown (replaces the browser's grey menu) */
+.dd{position:relative;}
+.dd-btn{text-align:left;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px;white-space:nowrap;}
+.dd-list{display:none;position:absolute;top:calc(100% + 4px);left:0;min-width:150px;max-height:260px;overflow-y:auto;list-style:none;background:var(--panel);border:1px solid var(--gold-line);box-shadow:0 12px 32px rgba(0,0,0,0.5);z-index:20;padding:4px 0;}
+.dd.open .dd-list{display:block;}
+.dd.open .dd-btn{border-color:var(--gold);}
+.dd-list li{display:flex;gap:10px;padding:9px 14px;font-size:13px;color:var(--fog-dim);cursor:pointer;}
+.dd-list li span{color:var(--fog);min-width:36px;}
+.dd-list li:hover,.dd-list li.active{background:var(--gold-dim);color:var(--fog);}
+.dd-list li[aria-selected="true"]{color:var(--gold);}
+.dd-list li[aria-selected="true"] span{color:var(--gold);}
+
+/* chips (radio buttons) */
+.chips{display:flex;flex-wrap:wrap;gap:8px;border:none;}
+.chip{position:relative;}
+.chip input{position:absolute;opacity:0;pointer-events:none;}
+.chip span{display:inline-block;padding:9px 16px;font-size:13px;color:var(--fog-dim);border:1px solid var(--field-line);background:var(--ink);cursor:pointer;transition:all 0.15s;user-select:none;}
+.chip span:hover{border-color:rgba(242,236,226,0.25);color:var(--fog);}
+.chip input:checked + span{background:var(--gold-dim);border-color:var(--gold);color:var(--fog);}
+.chip input:focus-visible + span{box-shadow:0 0 0 3px rgba(201,162,74,0.25);}
+
+.field.invalid .input,.field.invalid .chip span{border-color:var(--error);}
+.err{display:none;font-size:11px;color:var(--error);margin-top:6px;}
+.field.invalid .err{display:block;}
+.counter{font-size:10px;color:var(--fog-faint);text-align:right;margin-top:4px;}
+
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:12px;color:var(--fog-dim);margin:4px 0 24px;line-height:1.6;cursor:pointer;}
+.consent input{appearance:none;-webkit-appearance:none;width:18px;height:18px;flex-shrink:0;border:1px solid var(--field-line);background:var(--ink);margin-top:1px;cursor:pointer;position:relative;transition:all 0.15s;}
+.consent input:checked{background:var(--gold);border-color:var(--gold);}
+.consent input:checked::after{content:'';position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg);}
+.consent input:focus-visible{box-shadow:0 0 0 3px rgba(201,162,74,0.25);}
+.consent a{color:var(--gold);text-decoration:none;}
+.consent.invalid input{border-color:var(--error);}
+
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
+
+.btn-gold{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--gold);color:var(--ink);font-family:'Barlow',sans-serif;font-size:11px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;padding:17px 28px;border:none;cursor:pointer;transition:background 0.15s;}
+.btn-gold:hover{background:var(--gold-rich);}
+.btn-gold:disabled{opacity:0.6;cursor:wait;}
+.btn-gold svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.form-fine{font-size:11px;color:var(--fog-faint);text-align:center;margin-top:14px;}
+
+.error-box{display:none;padding:1rem 1.25rem;border:0.5px solid rgba(224,122,106,0.4);background:rgba(224,122,106,0.08);font-size:13px;color:var(--fog);margin-bottom:1.5rem;}
+.error-box.show{display:block;}
+.error-box a{color:var(--gold);}
+
+/* success state replaces the form */
+.done{display:none;text-align:center;padding:4rem 1rem;}
+.done.show{display:block;}
+.done-icon{width:64px;height:64px;margin:0 auto 1.5rem;display:grid;place-items:center;border:0.5px solid var(--gold-line);background:var(--gold-dim);border-radius:50%;}
+.done-icon svg{width:26px;height:26px;stroke:var(--gold);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+.done h2{font-family:'Playfair Display',serif;font-size:28px;font-weight:400;margin-bottom:0.5rem;}
+.done p{font-size:14px;color:var(--fog-dim);max-width:400px;margin:0 auto 2rem;}
+.btn-outline{display:inline-block;font-family:'Barlow',sans-serif;font-size:11px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--fog);background:transparent;border:0.5px solid var(--fog-line);padding:13px 26px;cursor:pointer;text-decoration:none;}
+.btn-outline:hover{border-color:var(--gold-line);color:var(--gold);}
+
+footer{padding:1.5rem 2.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.footer-logo{font-family:'Playfair Display',serif;font-size:15px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(242,236,226,0.2);}
+.footer-links{display:flex;gap:2rem;list-style:none;}
+.footer-links a{font-size:10px;color:rgba(242,236,226,0.25);text-decoration:none;letter-spacing:0.1em;text-transform:uppercase;}
+.footer-links a:hover{color:var(--fog);}
+
+@media (max-width:960px){
+  .side{border-right:none;border-bottom:0.5px solid var(--fog-line);}
+  .contact-wrap{grid-template-columns:minmax(0,1fr);min-height:0;}
+  .side-overlay{position:static;padding:3rem 1.5rem 2rem;gap:2rem;}
+  .form-panel{padding:2.5rem 1.5rem 3rem;}
+  .form-inner{max-width:none;}
+}
+@media (max-width:600px){
+  nav,footer{padding-left:1.25rem;padding-right:1.25rem;}
+  .side-overlay{padding:2.5rem 1.25rem 1.75rem;}
+  .form-panel{padding:2.25rem 1.25rem 2.5rem;}
+  .row{grid-template-columns:minmax(0,1fr);gap:0;}
+  .footer-links{gap:1.25rem;flex-wrap:wrap;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="/">CREW<span>SUPPORT</span></a>
+  <a class="nav-back" href="/">← Back to site</a>
+</nav>
+
+<main class="contact-wrap">
+
+  <aside class="side">
+    <div class="side-overlay">
+      <div>
+        <div class="eye">Contact</div>
+        <h1>We’re here<br>to <em>help.</em></h1>
+        <p class="side-sub">Send us a message and our team will get back to you by email.</p>
+      </div>
+
+      <div class="cards">
+        <a class="card" href="mailto:support@crewsupport.net">
+          <div class="card-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg></div>
+          <div><div class="card-label">Email</div><div class="card-value">support@crewsupport.net</div></div>
+        </a>
+        <a class="card" href="tel:+17133041392">
+          <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div>
+          <div><div class="card-label">Phone</div><div class="card-value">+1 (713) 304-1392</div></div>
+        </a>
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+          <div><div class="card-label">Office</div><div class="card-value">1951 Heights Dr., Katy, TX 77493</div></div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <section class="form-panel">
+    <div class="form-inner">
+
+      <div id="form-view">
+        <h2 class="form-title">Send a message</h2>
+        <p class="form-sub">Fields marked <span style="color:var(--gold)">*</span> are required.</p>
+
+        <div class="error-box" id="error-box" role="alert">Your message could not be sent. Please try again, or email <a href="mailto:support@crewsupport.net">support@crewsupport.net</a>.</div>
+
+        <form id="contact-form" novalidate>
+          <!-- Destination: support@crewsupport.net. Set FORM_ENDPOINT in the script below once the form service is chosen. -->
+
+          <div class="field" data-group="role">
+            <div class="legend" id="role-legend">I am a<span class="req">*</span></div>
+            <div class="chips" role="radiogroup" aria-labelledby="role-legend">
+              <label class="chip"><input type="radio" name="role" value="Operator" required><span>Operator</span></label>
+              <label class="chip"><input type="radio" name="role" value="Pilot"><span>Pilot</span></label>
+              <label class="chip"><input type="radio" name="role" value="Flight Attendant"><span>Flight Attendant</span></label>
+              <label class="chip"><input type="radio" name="role" value="Other Crew"><span>Other Crew</span></label>
+              <label class="chip"><input type="radio" name="role" value="Other"><span>Other</span></label>
+            </div>
+            <div class="err">Please choose one.</div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="first_name">First name<span class="req">*</span></label>
+              <input class="input" id="first_name" name="first_name" type="text" maxlength="100" autocomplete="given-name" required>
+              <div class="err">Please enter your first name.</div>
+            </div>
+            <div class="field">
+              <label for="last_name">Last name<span class="req">*</span></label>
+              <input class="input" id="last_name" name="last_name" type="text" maxlength="100" autocomplete="family-name" required>
+              <div class="err">Please enter your last name.</div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="email">Email<span class="req">*</span></label>
+              <input class="input" id="email" name="email" type="email" maxlength="200" autocomplete="email" placeholder="you@company.com" required>
+              <div class="err">Please enter a valid email address.</div>
+            </div>
+            <div class="field">
+              <label for="phone">Phone<span class="opt">optional</span></label>
+              <div class="phone">
+                <div class="dd" id="cc">
+                  <input type="hidden" name="phone_country" value="+1">
+                  <button type="button" class="input dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Country code"><span class="dd-val">+1 US</span></button>
+                  <ul class="dd-list" role="listbox" tabindex="-1">
+                    <li role="option" data-value="+1" aria-selected="true"><span>+1</span>US</li>
+                    <li role="option" data-value="+44"><span>+44</span>GB</li>
+                    <li role="option" data-value="+61"><span>+61</span>AU</li>
+                    <li role="option" data-value="+33"><span>+33</span>FR</li>
+                    <li role="option" data-value="+49"><span>+49</span>DE</li>
+                    <li role="option" data-value="+52"><span>+52</span>MX</li>
+                    <li role="option" data-value="+55"><span>+55</span>BR</li>
+                    <li role="option" data-value="+81"><span>+81</span>JP</li>
+                    <li role="option" data-value="+86"><span>+86</span>CN</li>
+                    <li role="option" data-value="+91"><span>+91</span>IN</li>
+                  </ul>
+                </div>
+                <input class="input" id="phone" name="phone" type="tel" maxlength="30" autocomplete="tel-national">
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="company">Company / operation<span class="opt">optional</span></label>
+            <input class="input" id="company" name="company" type="text" maxlength="200" autocomplete="organization">
+          </div>
+
+          <div class="field" data-group="topic">
+            <div class="legend" id="topic-legend">What’s this about?<span class="req">*</span></div>
+            <div class="chips" role="radiogroup" aria-labelledby="topic-legend">
+              <label class="chip"><input type="radio" name="topic" value="General question" required><span>General question</span></label>
+              <label class="chip"><input type="radio" name="topic" value="Help with my account"><span>Help with my account</span></label>
+              <label class="chip"><input type="radio" name="topic" value="Something isn't working"><span>Something isn’t working</span></label>
+              <label class="chip"><input type="radio" name="topic" value="Business enquiry"><span>Business enquiry</span></label>
+              <label class="chip"><input type="radio" name="topic" value="Other"><span>Other</span></label>
+            </div>
+            <div class="err">Please choose a topic.</div>
+          </div>
+
+          <div class="field">
+            <label for="message">Message<span class="req">*</span></label>
+            <textarea class="input" id="message" name="message" maxlength="3000" placeholder="How can we help?" required></textarea>
+            <div class="counter"><span id="count">0</span> / 3000</div>
+            <div class="err">Please write a message (at least 10 characters).</div>
+          </div>
+
+          <!-- spam trap: real people never fill this in -->
+          <div class="hp" aria-hidden="true"><label>Leave empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+          <label class="consent" id="consent-wrap">
+            <input type="checkbox" id="consent" name="consent" value="yes">
+            <span>I agree that Crew Support may use these details to respond to my message, as described in the <a href="/legal/legal/privacy/" target="_blank">Privacy Policy</a>.</span>
+          </label>
+
+          <button class="btn-gold" type="submit" id="submit">
+            <span id="submit-text">Send Message</span>
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <p class="form-fine">We usually reply within 1–2 business days.</p>
+        </form>
+      </div>
+
+      <div class="done" id="done" role="status" aria-live="polite">
+        <div class="done-icon"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+        <h2 id="done-title">Message sent</h2>
+        <p id="done-text">Thank you. Our team will reply by email within 1–2 business days.</p>
+        <a class="btn-outline" href="/">Back to site</a>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-logo">CrewSupport</div>
+  <ul class="footer-links">
+    <li><a href="/contact/">Contact</a></li>
+    <li><a href="/legal/legal/disclaimer/">Disclaimer</a></li>
+    <li><a href="/legal/legal/privacy/">Privacy</a></li>
+    <li><a href="/legal/legal/terms/">Terms</a></li>
+  </ul>
+</footer>
+
+<script>
+// Where submissions are sent (FormSubmit). Empty = preview mode (nothing is sent).
+// TEST ONLY: this code delivers to a personal test inbox. Change to support@crewsupport.net's code before going live.
+const FORM_ENDPOINT = 'https://formsubmit.co/ajax/61c145f98f906aa4495487f84fac9d19';
+
+const form = document.getElementById('contact-form');
+const msg = document.getElementById('message');
+const count = document.getElementById('count');
+const btn = document.getElementById('submit');
+const btnText = document.getElementById('submit-text');
+const errorBox = document.getElementById('error-box');
+
+
+// custom country-code dropdown
+(function () {
+  const dd = document.getElementById('cc');
+  const btn = dd.querySelector('.dd-btn'), list = dd.querySelector('.dd-list');
+  const hidden = dd.querySelector('input'), items = [...list.querySelectorAll('li')];
+  let idx = items.findIndex(li => li.getAttribute('aria-selected') === 'true');
+  const setActive = i => { items.forEach(li => li.classList.remove('active')); idx = (i + items.length) % items.length; items[idx].classList.add('active'); items[idx].scrollIntoView({ block: 'nearest' }); };
+  const open = () => { dd.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); setActive(items.findIndex(li => li.getAttribute('aria-selected') === 'true')); };
+  const close = () => { dd.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); };
+  const choose = li => {
+    items.forEach(x => x.removeAttribute('aria-selected')); li.setAttribute('aria-selected', 'true');
+    hidden.value = li.dataset.value; dd.querySelector('.dd-val').textContent = li.dataset.value + ' ' + li.lastChild.textContent;
+    close(); btn.focus();
+  };
+  btn.addEventListener('click', () => dd.classList.contains('open') ? close() : open());
+  items.forEach(li => li.addEventListener('click', () => choose(li)));
+  btn.addEventListener('keydown', e => {
+    const isOpen = dd.classList.contains('open');
+    if (e.key === 'ArrowDown') { e.preventDefault(); isOpen ? setActive(idx + 1) : open(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); isOpen ? setActive(idx - 1) : open(); }
+    else if ((e.key === 'Enter' || e.key === ' ') && isOpen) { e.preventDefault(); choose(items[idx]); }
+    else if (e.key === 'Escape' || e.key === 'Tab') close();
+  });
+  document.addEventListener('click', e => { if (!dd.contains(e.target)) close(); });
+})();
+
+msg.addEventListener('input', () => { count.textContent = msg.value.length; });
+
+function checkField(el) {
+  const f = el.closest('.field');
+  let ok;
+  if (el.type === 'radio') ok = !!form.querySelector(`input[name="${el.name}"]:checked`);
+  else {
+    ok = el.checkValidity() && el.value.trim() !== '';
+    if (el === msg) ok = ok && msg.value.trim().length >= 10;
+  }
+  f.classList.toggle('invalid', !ok);
+  return ok;
+}
+
+form.querySelectorAll('.input[required]').forEach(el => {
+  el.addEventListener('blur', () => { if (el.value) checkField(el); });
+  el.addEventListener('input', () => { if (el.closest('.field').classList.contains('invalid')) checkField(el); });
+});
+form.querySelectorAll('input[type=radio]').forEach(el => el.addEventListener('change', () => checkField(el)));
+document.getElementById('consent').addEventListener('change', e => {
+  document.getElementById('consent-wrap').classList.toggle('invalid', !e.target.checked);
+});
+
+function showDone(title, text) {
+  document.getElementById('done-title').textContent = title;
+  document.getElementById('done-text').textContent = text;
+  document.getElementById('form-view').style.display = 'none';
+  document.getElementById('done').classList.add('show');
+  document.querySelector('.form-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  errorBox.classList.remove('show');
+
+  let ok = true;
+  form.querySelectorAll('[required]').forEach(el => { if (!checkField(el)) ok = false; });
+  const consent = document.getElementById('consent');
+  document.getElementById('consent-wrap').classList.toggle('invalid', !consent.checked);
+  if (!consent.checked) ok = false;
+  if (!ok) {
+    const first = form.querySelector('.field.invalid, .consent.invalid');
+    first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    first.querySelector('input, textarea')?.focus({ preventScroll: true });
+    return;
+  }
+  if (form.website.value) return; // bot
+
+  const f = Object.fromEntries(new FormData(form));
+  const fullName = `${f.first_name.trim()} ${f.last_name.trim()}`;
+  const email = f.email.trim().toLowerCase();
+  // Keys become the row labels in the email, in this order.
+  const data = {
+    'Name': fullName,
+    'Email': email,
+    'Phone': f.phone.trim() ? `${f.phone_country} ${f.phone.trim()}` : 'Not given',
+    'I am a': f.role,
+    'Company / operation': f.company.trim() || 'Not given',
+    'Topic': f.topic,
+    'Message': f.message.trim(),
+    // FormSubmit options: subject line, Reply goes to the sender, table layout, no captcha page
+    _subject: `New message: ${f.topic} — ${fullName}`,
+    _replyto: email,
+    _template: 'table',
+    _captcha: 'false'
+  };
+
+  if (!FORM_ENDPOINT) {
+    console.log('Preview mode — would send:', data);
+    showDone('Message ready (preview)', 'Preview mode: nothing was sent. Once the form is connected, messages will go to support@crewsupport.net.');
+    return;
+  }
+
+  btn.disabled = true; btnText.textContent = 'Sending…';
+  try {
+    const res = await fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    const out = await res.json().catch(() => ({}));
+    console.log('FormSubmit response:', res.status, out);
+    if (String(out.success) !== 'true') {
+      if (/activat/i.test(out.message || '')) {
+        showDone('Almost there — activate the form', 'This is the first message, so the form service has sent an “Activate Form” email to the inbox. Click that link, then send the message again.');
+        return;
+      }
+      throw new Error(out.message || res.status);
+    }
+    showDone('Message sent', 'Thank you, ' + f.first_name.trim() + '. Our team will reply to ' + email + ' within 1–2 business days.');
+  } catch (err) {
+    errorBox.classList.add('show');
+    errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  } finally {
+    btn.disabled = false; btnText.textContent = 'Send Message';
+  }
+});
+</script>
+
+</body>
+</html>
