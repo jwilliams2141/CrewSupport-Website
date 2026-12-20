@@ -6,299 +6,1769 @@
 <meta name="description" content="Contact Crew Support. Send us a message and our team will get back to you by email.">
 <title>Contact — Crew Support</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+
+<!-- Begin Brevo Form: head part (unchanged) -->
+<style>
+  @font-face {
+    font-display: block;
+    font-family: Roboto;
+    src: url(https://assets.brevo.com/font/Roboto/Latin/normal/normal/7529907e9eaf8ebb5220c5f9850e3811.woff2) format("woff2"), url(https://assets.brevo.com/font/Roboto/Latin/normal/normal/25c678feafdc175a70922a116c9be3e7.woff) format("woff")
+  }
+
+  @font-face {
+    font-display: fallback;
+    font-family: Roboto;
+    font-weight: 600;
+    src: url(https://assets.brevo.com/font/Roboto/Latin/medium/normal/6e9caeeafb1f3491be3e32744bc30440.woff2) format("woff2"), url(https://assets.brevo.com/font/Roboto/Latin/medium/normal/71501f0d8d5aa95960f6475d5487d4c2.woff) format("woff")
+  }
+
+  @font-face {
+    font-display: fallback;
+    font-family: Roboto;
+    font-weight: 700;
+    src: url(https://assets.brevo.com/font/Roboto/Latin/bold/normal/3ef7cf158f310cf752d5ad08cd0e7e60.woff2) format("woff2"), url(https://assets.brevo.com/font/Roboto/Latin/bold/normal/ece3a1d82f18b60bcce0211725c476aa.woff) format("woff")
+  }
+
+  :where(.sib-form-message-panel) {
+    display: none;
+  }
+
+  :where(.sib-form-message-panel .sib-notification__icon) {
+    width: 20px;
+    height: 20px;
+  }
+
+
+  #sib-container input:-ms-input-placeholder {
+    font-family: Helvetica, sans-serif;
+    text-align: left;
+    color: #c0ccda;
+  }
+
+  #sib-container input::placeholder {
+    font-family: Helvetica, sans-serif;
+    text-align: left;
+    color: #c0ccda;
+  }
+
+  #sib-container textarea::placeholder {
+    font-family: Helvetica, sans-serif;
+    text-align: left;
+    color: #c0ccda;
+  }
+
+
+  #sib-container a {
+    text-decoration: underline;
+    color: #2BB2FC;
+  }
+</style>
+<link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
+<!-- End Brevo Form: head part -->
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
-:root{
-  --ink:#06080b;
-  --panel:#0a0d11;
-  --fog:#f2ece2;
-  --fog-dim:rgba(242,236,226,0.55);
-  --fog-faint:rgba(242,236,226,0.3);
-  --fog-line:rgba(242,236,226,0.1);
-  --field-line:rgba(242,236,226,0.12);
-  --gold:#c9a24a;
-  --gold-rich:#e2b85a;
-  --gold-dim:rgba(201,162,74,0.15);
-  --gold-line:rgba(201,162,74,0.3);
-  --error:#e07a6a;
-}
-html{scroll-behavior:smooth;}
+:root{--ink:#06080b;--panel:#0a0d11;--fog:#f2ece2;--fog-dim:rgba(242,236,226,0.55);--fog-faint:rgba(242,236,226,0.3);--fog-line:rgba(242,236,226,0.1);--field-line:rgba(242,236,226,0.12);--gold:#c9a24a;--gold-rich:#e2b85a;--gold-dim:rgba(201,162,74,0.15);--gold-line:rgba(201,162,74,0.3);--error:#e07a6a;}
 body{background:var(--ink);color:var(--fog);font-family:'Barlow',sans-serif;font-weight:300;line-height:1.7;}
-
 nav{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 2.5rem;background:rgba(6,8,11,0.96);border-bottom:0.5px solid var(--fog-line);position:sticky;top:0;z-index:100;}
 .logo{font-family:'Playfair Display',serif;font-size:19px;letter-spacing:0.12em;text-transform:uppercase;color:var(--fog);text-decoration:none;}
 .logo span{color:var(--gold);}
-.nav-back{font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--fog-dim);text-decoration:none;transition:color 0.15s;}
+.nav-back{font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--fog-dim);text-decoration:none;}
 .nav-back:hover{color:var(--fog);}
-
-/* ── layout: image panel + form, like the home page's access section ── */
 .contact-wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:calc(100vh - 66px);border-bottom:0.5px solid var(--fog-line);}
-
-.side{position:relative;overflow:hidden;}
-.side{background:#07090c;border-right:0.5px solid var(--fog-line);}
-.side-overlay{padding:4rem 2.5rem 3rem;display:flex;flex-direction:column;gap:2.5rem;}
+.side{background:#07090c;border-right:0.5px solid var(--fog-line);padding:4rem 2.5rem 3rem;display:flex;flex-direction:column;gap:2.5rem;}
 .eye{font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;opacity:0.85;}
 .side h1{font-family:'Playfair Display',serif;font-size:clamp(34px,4.2vw,54px);font-weight:400;line-height:1.1;color:var(--fog);margin-bottom:1rem;}
 .side h1 em{font-style:italic;color:var(--gold);}
 .side-sub{font-size:15px;color:var(--fog-dim);max-width:380px;}
-
 .cards{display:flex;flex-direction:column;gap:10px;}
-.card{display:flex;align-items:center;gap:14px;padding:14px 16px;background:rgba(6,8,11,0.55);border:0.5px solid var(--fog-line);text-decoration:none;color:inherit;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:border-color 0.15s,background 0.15s;}
+.card{display:block;padding:14px 16px;background:rgba(6,8,11,0.55);border:0.5px solid var(--fog-line);text-decoration:none;color:inherit;}
 a.card:hover{border-color:var(--gold-line);background:rgba(201,162,74,0.08);}
-.card-icon{width:36px;height:36px;flex-shrink:0;display:grid;place-items:center;border:0.5px solid var(--gold-line);background:var(--gold-dim);}
-.card-icon svg{width:16px;height:16px;stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
 .card-label{font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--fog-faint);}
 .card-value{font-size:14px;color:var(--fog);line-height:1.5;}
-
-/* ── form ── */
 .form-panel{padding:4rem 3.5rem 3rem;background:var(--panel);}
 .form-inner{max-width:640px;}
 .form-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:400;margin-bottom:0.35rem;}
-.form-sub{font-size:13px;color:var(--fog-dim);margin-bottom:2.25rem;}
-
-.row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
-.field{margin-bottom:20px;min-width:0;}
-.field > label,.legend{display:block;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--fog-dim);margin-bottom:8px;font-weight:400;}
-.req{color:var(--gold);margin-left:3px;}
-.opt{color:var(--fog-faint);text-transform:none;letter-spacing:0.04em;margin-left:4px;}
-.input{width:100%;background:var(--ink);border:1px solid var(--field-line);color:var(--fog);font-family:'Barlow',sans-serif;font-size:14px;font-weight:300;padding:14px 16px;border-radius:0;-webkit-appearance:none;appearance:none;transition:border-color 0.15s,box-shadow 0.15s;}
-.input::placeholder{color:var(--fog-faint);}
-.input:hover{border-color:rgba(242,236,226,0.2);}
-.input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,74,0.12);}
-select.input{cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px;}
-select.input option{color:var(--fog);background:var(--panel);}
-textarea.input{min-height:140px;resize:vertical;line-height:1.7;}
-.phone{display:flex;gap:8px;}
-.phone .dd{width:104px;flex-shrink:0;}
-/* custom dropdown (replaces the browser's grey menu) */
-.dd{position:relative;}
-.dd-btn{text-align:left;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px;white-space:nowrap;}
-.dd-list{display:none;position:absolute;top:calc(100% + 4px);left:0;min-width:150px;max-height:260px;overflow-y:auto;list-style:none;background:var(--panel);border:1px solid var(--gold-line);box-shadow:0 12px 32px rgba(0,0,0,0.5);z-index:20;padding:4px 0;}
-.dd.open .dd-list{display:block;}
-.dd.open .dd-btn{border-color:var(--gold);}
-.dd-list li{display:flex;gap:10px;padding:9px 14px;font-size:13px;color:var(--fog-dim);cursor:pointer;}
-.dd-list li span{color:var(--fog);min-width:36px;}
-.dd-list li:hover,.dd-list li.active{background:var(--gold-dim);color:var(--fog);}
-.dd-list li[aria-selected="true"]{color:var(--gold);}
-.dd-list li[aria-selected="true"] span{color:var(--gold);}
-
-/* chips (radio buttons) */
-.chips{display:flex;flex-wrap:wrap;gap:8px;border:none;}
-.chip{position:relative;}
-.chip input{position:absolute;opacity:0;pointer-events:none;}
-.chip span{display:inline-block;padding:9px 16px;font-size:13px;color:var(--fog-dim);border:1px solid var(--field-line);background:var(--ink);cursor:pointer;transition:all 0.15s;user-select:none;}
-.chip span:hover{border-color:rgba(242,236,226,0.25);color:var(--fog);}
-.chip input:checked + span{background:var(--gold-dim);border-color:var(--gold);color:var(--fog);}
-.chip input:focus-visible + span{box-shadow:0 0 0 3px rgba(201,162,74,0.25);}
-
-.field.invalid .input,.field.invalid .chip span{border-color:var(--error);}
-.err{display:none;font-size:11px;color:var(--error);margin-top:6px;}
-.field.invalid .err{display:block;}
-.counter{font-size:10px;color:var(--fog-faint);text-align:right;margin-top:4px;}
-
-.consent{display:flex;gap:12px;align-items:flex-start;font-size:12px;color:var(--fog-dim);margin:4px 0 24px;line-height:1.6;cursor:pointer;}
-.consent input{appearance:none;-webkit-appearance:none;width:18px;height:18px;flex-shrink:0;border:1px solid var(--field-line);background:var(--ink);margin-top:1px;cursor:pointer;position:relative;transition:all 0.15s;}
-.consent input:checked{background:var(--gold);border-color:var(--gold);}
-.consent input:checked::after{content:'';position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg);}
-.consent input:focus-visible{box-shadow:0 0 0 3px rgba(201,162,74,0.25);}
-.consent a{color:var(--gold);text-decoration:none;}
-.consent.invalid input{border-color:var(--error);}
-
-.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
-
-.btn-gold{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--gold);color:var(--ink);font-family:'Barlow',sans-serif;font-size:11px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;padding:17px 28px;border:none;cursor:pointer;transition:background 0.15s;}
-.btn-gold:hover{background:var(--gold-rich);}
-.btn-gold:disabled{opacity:0.6;cursor:wait;}
-.btn-gold svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
-.form-fine{font-size:11px;color:var(--fog-faint);text-align:center;margin-top:14px;}
-
-.error-box{display:none;padding:1rem 1.25rem;border:0.5px solid rgba(224,122,106,0.4);background:rgba(224,122,106,0.08);font-size:13px;color:var(--fog);margin-bottom:1.5rem;}
-.error-box.show{display:block;}
-.error-box a{color:var(--gold);}
-
-/* success state replaces the form */
-.done{display:none;text-align:center;padding:4rem 1rem;}
-.done.show{display:block;}
-.done-icon{width:64px;height:64px;margin:0 auto 1.5rem;display:grid;place-items:center;border:0.5px solid var(--gold-line);background:var(--gold-dim);border-radius:50%;}
-.done-icon svg{width:26px;height:26px;stroke:var(--gold);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
-.done h2{font-family:'Playfair Display',serif;font-size:28px;font-weight:400;margin-bottom:0.5rem;}
-.done p{font-size:14px;color:var(--fog-dim);max-width:400px;margin:0 auto 2rem;}
-.btn-outline{display:inline-block;font-family:'Barlow',sans-serif;font-size:11px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--fog);background:transparent;border:0.5px solid var(--fog-line);padding:13px 26px;cursor:pointer;text-decoration:none;}
-.btn-outline:hover{border-color:var(--gold-line);color:var(--gold);}
-
+.form-sub{font-size:13px;color:var(--fog-dim);margin-bottom:2rem;}
 footer{padding:1.5rem 2.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
 .footer-logo{font-family:'Playfair Display',serif;font-size:15px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(242,236,226,0.2);}
 .footer-links{display:flex;gap:2rem;list-style:none;}
 .footer-links a{font-size:10px;color:rgba(242,236,226,0.25);text-decoration:none;letter-spacing:0.1em;text-transform:uppercase;}
 .footer-links a:hover{color:var(--fog);}
 
+/* ===== Brevo form, restyled to match Priya's contact form (CSS only; Brevo's code is unchanged) ===== */
+.form-panel .sib-form{background:transparent !important;padding:0 !important;text-align:left !important;}
+.form-panel #sib-form-container{max-width:none;}
+.form-panel #sib-container{background:transparent !important;border:none !important;border-radius:0 !important;max-width:none !important;padding:0 !important;text-align:left !important;}
+/* two-column grid; the order puts fields in the same order as Priya's form */
+.form-panel #sib-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px;}
+.form-panel #sib-form > div{grid-column:1 / -1;padding:0 0 20px !important;min-width:0;}
+.form-panel #sib-form{align-items:start;}
+.form-panel #sib-form > div:nth-child(1){display:none;}                 /* "Newsletter" heading from the embed */
+.form-panel #sib-form > div:nth-child(10){order:1;}                     /* I am a */
+.form-panel #sib-form > div:nth-child(4){order:2;grid-column:1;}        /* First name */
+.form-panel #sib-form > div:nth-child(5){order:3;grid-column:2;}        /* Last name */
+.form-panel #sib-form > div:nth-child(8){order:4;grid-column:1;}        /* Email */
+.form-panel #sib-form > div:nth-child(3){order:5;grid-column:2;}        /* Company */
+.form-panel #sib-form > div:nth-child(6){order:6;grid-column:1;}        /* Country */
+.form-panel #sib-form > div:nth-child(7){order:7;grid-column:2;}        /* Phone */
+.form-panel #sib-form > div:nth-child(9){order:8;}                      /* What's this about */
+.form-panel #sib-form > div:nth-child(2){order:9;}                      /* Message */
+.form-panel #sib-form > div:nth-child(11){order:10;}                    /* Consent */
+.form-panel #sib-form > div:nth-child(12){order:11;}                    /* Send button */
+.form-panel .phone-hint{font-size:11px;color:var(--fog-faint);margin-top:6px;}
+/* flatten Brevo's wrapper padding/borders so fields line up with the page title */
+.form-panel .sib-form-block,.form-panel .form__entry,.form-panel .form__label-row{padding-left:0 !important;padding-right:0 !important;margin-left:0 !important;margin-right:0 !important;}
+.form-panel .entry__field{border:none !important;background:transparent !important;box-shadow:none !important;padding:0 !important;margin:0 !important;}
+/* labels */
+.form-panel .entry__label{display:block;font-family:'Barlow',sans-serif !important;font-size:10px !important;font-weight:400 !important;letter-spacing:0.16em;text-transform:uppercase;color:var(--fog-dim) !important;margin-bottom:8px;}
+.form-panel .entry__label[data-required]::after{content:'*';color:var(--gold);margin-left:3px;}
+.form-panel .entry__label[data-required]::before{content:none;}
+/* text boxes, selects */
+.form-panel #sib-container input.input,.form-panel #sib-container select.input{width:100%;background:var(--ink) !important;color:var(--fog) !important;border:1px solid var(--field-line) !important;border-radius:0 !important;font-family:'Barlow',sans-serif !important;font-size:14px !important;font-weight:300;padding:14px 16px !important;height:auto !important;-webkit-appearance:none;appearance:none;}
+.form-panel #sib-container input.input:hover,.form-panel #sib-container select.input:hover{border-color:rgba(242,236,226,0.2) !important;}
+.form-panel #sib-container input.input:focus,.form-panel #sib-container select.input:focus{outline:none !important;border-color:var(--gold) !important;box-shadow:0 0 0 3px rgba(201,162,74,0.12) !important;}
+.form-panel #sib-container input.input::placeholder{color:var(--fog-faint) !important;}
+.form-panel #sib-container select.input{cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%) !important;background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50% !important;background-size:5px 5px,5px 5px !important;background-repeat:no-repeat !important;padding-right:34px !important;}
+.form-panel #sib-container select.input option{background:var(--panel);color:var(--fog);}
+/* choice groups become chips (same look as Priya's) */
+.form-panel .sib-checkbox-group .form__label-row > div:not(.entry__choice){display:flex;flex-wrap:wrap;gap:8px;}
+.form-panel .sib-checkbox-group .entry__choice{width:auto !important;margin:0 !important;overflow:visible !important;white-space:normal;}
+.form-panel .sib-checkbox-group .entry__choice label{position:relative;display:inline-flex !important;margin:0;padding:0;cursor:pointer;}
+.form-panel .sib-checkbox-group .checkbox{display:none !important;}
+.form-panel .sib-checkbox-group .entry__choice label > span:not(.checkbox){display:inline-block !important;position:static !important;float:none !important;width:auto !important;margin:0 !important;text-indent:0 !important;white-space:nowrap !important;line-height:1.5 !important;padding:9px 16px !important;font-family:'Barlow',sans-serif !important;font-size:13px !important;color:var(--fog-dim) !important;border:1px solid var(--field-line);background:var(--ink) !important;transition:all .15s;user-select:none;}
+.form-panel .sib-checkbox-group .entry__choice label:hover > span:not(.checkbox){border-color:rgba(242,236,226,0.25);color:var(--fog) !important;}
+.form-panel .sib-checkbox-group input.input_replaced:checked ~ span:not(.checkbox){background:var(--gold-dim) !important;border-color:var(--gold);color:var(--fog) !important;}
+.form-panel .sib-checkbox-group input.input_replaced:focus-visible ~ span:not(.checkbox){box-shadow:0 0 0 3px rgba(201,162,74,0.25);}
+/* consent tick box */
+.form-panel .sib-optin .entry__choice label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;}
+.form-panel .sib-optin .checkbox{flex-shrink:0;background:var(--ink) !important;border:1px solid var(--field-line) !important;border-radius:0 !important;margin:2px 12px 0 0 !important;}
+.form-panel .sib-optin input.input_replaced:checked + .checkbox{background:var(--gold) !important;border-color:var(--gold) !important;}
+.form-panel .sib-optin label > span:not(.checkbox),.form-panel .sib-optin label p{font-family:'Barlow',sans-serif !important;font-size:12px !important;color:var(--fog-dim) !important;line-height:1.6;}
+.form-panel .sib-optin a{color:var(--gold) !important;text-decoration:none;}
+/* errors */
+.form-panel .entry__error{font-family:'Barlow',sans-serif !important;font-size:11px !important;color:var(--error) !important;background:transparent !important;border:none !important;padding:0 !important;margin-top:6px;}
+.form-panel .entry__error:empty{display:none;}
+/* button */
+.form-panel .sib-form-block{text-align:left;}
+.form-panel .sib-form-block__button{width:100% !important;display:flex !important;align-items:center;justify-content:center;gap:10px;background:var(--gold) !important;color:var(--ink) !important;font-family:'Barlow',sans-serif !important;font-size:11px !important;font-weight:500 !important;letter-spacing:0.18em;text-transform:uppercase;padding:16px 28px !important;border:none !important;border-radius:0 !important;text-align:center !important;cursor:pointer;}
+.form-panel .sib-form-block__button:hover{background:var(--gold-rich) !important;}
+.form-panel .sib-form-block__button svg{fill:currentColor;}
+/* success / error banners */
+.form-panel .sib-form-message-panel{max-width:none !important;font-family:'Barlow',sans-serif !important;font-size:14px !important;border-radius:0 !important;margin-bottom:1.5rem !important;}
+#error-message{background:rgba(224,122,106,0.08) !important;border:0.5px solid rgba(224,122,106,0.4) !important;color:var(--fog) !important;}
+#success-message{background:var(--gold-dim) !important;border:0.5px solid var(--gold-line) !important;color:var(--fog) !important;}
 @media (max-width:960px){
-  .side{border-right:none;border-bottom:0.5px solid var(--fog-line);}
   .contact-wrap{grid-template-columns:minmax(0,1fr);min-height:0;}
-  .side-overlay{position:static;padding:3rem 1.5rem 2rem;gap:2rem;}
+  .side{border-right:none;border-bottom:0.5px solid var(--fog-line);padding:3rem 1.5rem 2rem;gap:2rem;}
   .form-panel{padding:2.5rem 1.5rem 3rem;}
-  .form-inner{max-width:none;}
 }
 @media (max-width:600px){
   nav,footer{padding-left:1.25rem;padding-right:1.25rem;}
-  .side-overlay{padding:2.5rem 1.25rem 1.75rem;}
-  .form-panel{padding:2.25rem 1.25rem 2.5rem;}
-  .row{grid-template-columns:minmax(0,1fr);gap:0;}
   .footer-links{gap:1.25rem;flex-wrap:wrap;}
+  .form-panel #sib-form{grid-template-columns:minmax(0,1fr);}
+  .form-panel #sib-form > div{grid-column:1 / -1 !important;}
 }
 </style>
 </head>
 <body>
-
 <nav>
-  <a class="logo" href="/">CREW<span>SUPPORT</span></a>
-  <a class="nav-back" href="/">← Back to site</a>
+  <a class="logo" href="../index.html">CREW<span>SUPPORT</span></a>
+  <a class="nav-back" href="../index.html">← Back to site</a>
 </nav>
 
 <main class="contact-wrap">
-
   <aside class="side">
-    <div class="side-overlay">
-      <div>
-        <div class="eye">Contact</div>
-        <h1>We’re here<br>to <em>help.</em></h1>
-        <p class="side-sub">Send us a message and our team will get back to you by email.</p>
-      </div>
-
-      <div class="cards">
-        <a class="card" href="mailto:support@crewsupport.net">
-          <div class="card-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg></div>
-          <div><div class="card-label">Email</div><div class="card-value">support@crewsupport.net</div></div>
-        </a>
-        <a class="card" href="tel:+17133041392">
-          <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div>
-          <div><div class="card-label">Phone</div><div class="card-value">+1 (713) 304-1392</div></div>
-        </a>
-        <div class="card">
-          <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
-          <div><div class="card-label">Office</div><div class="card-value">1951 Heights Dr., Katy, TX 77493</div></div>
-        </div>
-      </div>
+    <div>
+      <div class="eye">Contact</div>
+      <h1>We’re here<br>to <em>help.</em></h1>
+      <p class="side-sub">Send us a message and our team will get back to you by email.</p>
+    </div>
+    <div class="cards">
+      <a class="card" href="mailto:support@crewsupport.net"><div class="card-label">Email</div><div class="card-value">support@crewsupport.net</div></a>
+      <a class="card" href="tel:+17133041392"><div class="card-label">Phone</div><div class="card-value">+1 (713) 304-1392</div></a>
+      <div class="card"><div class="card-label">Office</div><div class="card-value">1951 Heights Dr., Katy, TX 77493</div></div>
     </div>
   </aside>
 
   <section class="form-panel">
     <div class="form-inner">
+      <h2 class="form-title">Send a message</h2>
+      <p class="form-sub">Fields marked <span style="color:var(--gold)">*</span> are required.</p>
+<!-- Begin Brevo Form: form part (unchanged except a 6-12 digit hint under the phone box) -->
+<div class="sib-form" style="text-align: center;
+         background-color: #EFF2F7; 
+        
+        
+        
+        ">
+  <div id="sib-form-container" class="sib-form-container">
+    <div id="error-message" role="alert" aria-atomic="true" class="sib-form-message-panel" style="font-family:Helvetica, sans-serif; font-size:16px; text-align:left; color:#661d1d; background-color:#ffeded; border-color:#ff4949; border-radius:3px;
+        max-width:540px;">
+      <div class="sib-form-message-panel__text sib-form-message-panel__text--center">
+        <svg viewBox="0 0 512 512" class="sib-icon sib-notification__icon" aria-hidden="true" focusable="false">
+          <path d="M256 40c118.621 0 216 96.075 216 216 0 119.291-96.61 216-216 216-119.244 0-216-96.562-216-216 0-119.203 96.602-216 216-216m0-32C119.043 8 8 119.083 8 256c0 136.997 111.043 248 248 248s248-111.003 248-248C504 119.083 392.957 8 256 8zm-11.49 120h22.979c6.823 0 12.274 5.682 11.99 12.5l-7 168c-.268 6.428-5.556 11.5-11.99 11.5h-8.979c-6.433 0-11.722-5.073-11.99-11.5l-7-168c-.283-6.818 5.167-12.5 11.99-12.5zM256 340c-15.464 0-28 12.536-28 28s12.536 28 28 28 28-12.536 28-28-12.536-28-28-28z" />
+        </svg>
+        <span class="sib-form-message-panel__inner-text">
 
-      <div id="form-view">
-        <h2 class="form-title">Send a message</h2>
-        <p class="form-sub">Fields marked <span style="color:var(--gold)">*</span> are required.</p>
 
-        <div class="error-box" id="error-box" role="alert">Your message could not be sent. Please try again, or email <a href="mailto:support@crewsupport.net">support@crewsupport.net</a>.</div>
+                Your message could not be sent. Please try again, or email support@crewsupport.net.
+              
+            
+          </span>
+      </div>
+    </div>
+    <div></div>
+    <div id="success-message" role="status" aria-atomic="true" class="sib-form-message-panel" style="font-family:Helvetica, sans-serif; font-size:16px; text-align:left; color:#085229; background-color:#e7faf0; border-color:#13ce66; border-radius:3px;
+        max-width:540px;">
+      <div class="sib-form-message-panel__text sib-form-message-panel__text--center">
+        <svg viewBox="0 0 512 512" class="sib-icon sib-notification__icon" aria-hidden="true" focusable="false">
+          <path d="M256 8C119.033 8 8 119.033 8 256s111.033 248 248 248 248-111.033 248-248S392.967 8 256 8zm0 464c-118.664 0-216-96.055-216-216 0-118.663 96.055-216 216-216 118.664 0 216 96.055 216 216 0 118.663-96.055 216-216 216zm141.63-274.961L217.15 376.071c-4.705 4.667-12.303 4.637-16.97-.068l-85.878-86.572c-4.667-4.705-4.637-12.303.068-16.97l8.52-8.451c4.705-4.667 12.303-4.637 16.97.068l68.976 69.533 163.441-162.13c4.705-4.667 12.303-4.637 16.97.068l8.451 8.52c4.668 4.705 4.637 12.303-.068 16.97z" />
+        </svg>
+        <span class="sib-form-message-panel__inner-text">
 
-        <form id="contact-form" novalidate>
-          <!-- Destination: support@crewsupport.net. Set FORM_ENDPOINT in the script below once the form service is chosen. -->
 
-          <div class="field" data-group="role">
-            <div class="legend" id="role-legend">I am a<span class="req">*</span></div>
-            <div class="chips" role="radiogroup" aria-labelledby="role-legend">
-              <label class="chip"><input type="radio" name="role" value="Operator" required><span>Operator</span></label>
-              <label class="chip"><input type="radio" name="role" value="Pilot"><span>Pilot</span></label>
-              <label class="chip"><input type="radio" name="role" value="Flight Attendant"><span>Flight Attendant</span></label>
-              <label class="chip"><input type="radio" name="role" value="Other Crew"><span>Other Crew</span></label>
-              <label class="chip"><input type="radio" name="role" value="Other"><span>Other</span></label>
-            </div>
-            <div class="err">Please choose one.</div>
+                Message Sent. We will contact you within 1-2 business days.
+             
+            
+          </span>
+      </div>
+    </div>
+    <div></div>
+    <div id="sib-container" class="sib-container--large sib-container--vertical" style="max-width:540px; text-align:center; background-color:rgba(255,255,255,1); border-width:1px; border-style:solid; border-color:#C0CCD9; border-radius:3px; direction:ltr">
+      <form id="sib-form" method="POST" action="https://84b845bb.sibforms.com/serve/MUIFAB-JYtl1uuZsNC9cuKUtFm4rjjCVOP0VD4tNrmps21UGep2NDY5_4W4_IE3SZbufVKSKIu9Ll99BmUPrPzQtwi-4dD74BiEw25qVVj49HQo8Ez0cPhcI2TXvfgTpVOEG7zWNbEEBs6ghjhloVSyFO43_J_YMW5CBRUeYoQInQMkaGl-Rh7XE1fEZig-yMHImIOMY5CSNFEKdTw==" data-type="subscription">
+
+
+
+
+        <div style="padding: 8px 0;">
+
+
+          <div class="sib-form-block" style="font-family:Helvetica, sans-serif; font-size:32px; font-weight:700; text-align:left; color:#3C4858; background-color:transparent; text-align:left">
+            <p>Newsletter</p>
           </div>
 
-          <div class="row">
-            <div class="field">
-              <label for="first_name">First name<span class="req">*</span></label>
-              <input class="input" id="first_name" name="first_name" type="text" maxlength="100" autocomplete="given-name" required>
-              <div class="err">Please enter your first name.</div>
-            </div>
-            <div class="field">
-              <label for="last_name">Last name<span class="req">*</span></label>
-              <input class="input" id="last_name" name="last_name" type="text" maxlength="100" autocomplete="family-name" required>
-              <div class="err">Please enter your last name.</div>
-            </div>
-          </div>
 
-          <div class="row">
-            <div class="field">
-              <label for="email">Email<span class="req">*</span></label>
-              <input class="input" id="email" name="email" type="email" maxlength="200" autocomplete="email" placeholder="you@company.com" required>
-              <div class="err">Please enter a valid email address.</div>
-            </div>
-            <div class="field">
-              <label for="phone">Phone<span class="opt">optional</span></label>
-              <div class="phone">
-                <div class="dd" id="cc">
-                  <input type="hidden" name="phone_country" value="+1">
-                  <button type="button" class="input dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Country code"><span class="dd-val">+1 US</span></button>
-                  <ul class="dd-list" role="listbox" tabindex="-1">
-                    <li role="option" data-value="+1" aria-selected="true"><span>+1</span>US</li>
-                    <li role="option" data-value="+44"><span>+44</span>GB</li>
-                    <li role="option" data-value="+61"><span>+61</span>AU</li>
-                    <li role="option" data-value="+33"><span>+33</span>FR</li>
-                    <li role="option" data-value="+49"><span>+49</span>DE</li>
-                    <li role="option" data-value="+52"><span>+52</span>MX</li>
-                    <li role="option" data-value="+55"><span>+55</span>BR</li>
-                    <li role="option" data-value="+81"><span>+81</span>JP</li>
-                    <li role="option" data-value="+86"><span>+86</span>CN</li>
-                    <li role="option" data-value="+91"><span>+91</span>IN</li>
-                  </ul>
+
+        </div>
+
+
+
+
+
+        <div style="padding: 8px 0;">
+
+
+
+          <div class="sib-input sib-form-block">
+            <div class="form__entry entry_block">
+              <div class="form__label-row ">
+
+
+                <label class="entry__label" style="font-weight: 700; text-align: left; font-family:Helvetica, sans-serif; font-size:16px; font-weight:700; text-align:left; color:#3c4858;" for="MESSAGE" data-required="*">Enter your MESSAGE</label>
+
+
+
+
+                <div class="entry__field">
+
+                  <input class="input " maxlength="200" type="text" id="MESSAGE" name="MESSAGE" autocomplete="off" data-required="true" required />
+
                 </div>
-                <input class="input" id="phone" name="phone" type="tel" maxlength="30" autocomplete="tel-national">
+
               </div>
+
+              <div id="sib-field-b0178a23fb421c39c8a2c35bc362d2fb-2-error" class="entry__error entry__error--primary" style="font-family:Helvetica, sans-serif; font-size:16px; text-align:left; color:#661d1d; background-color:#ffeded; border-color:#ff4949; border-radius:3px;">
+              </div>
+
+
+
             </div>
           </div>
 
-          <div class="field">
-            <label for="company">Company / operation<span class="opt">optional</span></label>
-            <input class="input" id="company" name="company" type="text" maxlength="200" autocomplete="organization">
-          </div>
 
-          <div class="field" data-group="topic">
-            <div class="legend" id="topic-legend">What’s this about?<span class="req">*</span></div>
-            <div class="chips" role="radiogroup" aria-labelledby="topic-legend">
-              <label class="chip"><input type="radio" name="topic" value="General question" required><span>General question</span></label>
-              <label class="chip"><input type="radio" name="topic" value="Help with my account"><span>Help with my account</span></label>
-              <label class="chip"><input type="radio" name="topic" value="Something isn't working"><span>Something isn’t working</span></label>
-              <label class="chip"><input type="radio" name="topic" value="Business enquiry"><span>Business enquiry</span></label>
-              <label class="chip"><input type="radio" name="topic" value="Other"><span>Other</span></label>
+
+
+        </div>
+
+
+
+
+
+        <div style="padding: 8px 0;">
+
+
+
+          <div class="sib-input sib-form-block">
+            <div class="form__entry entry_block">
+              <div class="form__label-row ">
+
+
+                <label class="entry__label" style="font-weight: 700; text-align: left; font-family:Helvetica, sans-serif; font-size:16px; font-weight:700; text-align:left; color:#3c4858;" for="COMPANY">Company/ Operation</label>
+
+
+
+
+                <div class="entry__field">
+
+                  <input class="input " maxlength="200" type="text" id="COMPANY" name="COMPANY" autocomplete="off" />
+
+                </div>
+
+              </div>
+
+              <div id="sib-field-b0178a23fb421c39c8a2c35bc362d2fb-3-error" class="entry__error entry__error--primary" style="font-family:Helvetica, sans-serif; font-size:16px; text-align:left; color:#661d1d; background-color:#ffeded; border-color:#ff4949; border-radius:3px;">
+              </div>
+
+
+
             </div>
-            <div class="err">Please choose a topic.</div>
           </div>
 
-          <div class="field">
-            <label for="message">Message<span class="req">*</span></label>
-            <textarea class="input" id="message" name="message" maxlength="3000" placeholder="How can we help?" required></textarea>
-            <div class="counter"><span id="count">0</span> / 3000</div>
-            <div class="err">Please write a message (at least 10 characters).</div>
+
+
+
+        </div>
+
+
+
+
+
+        <div style="padding: 8px 0;">
+
+
+
+          <div class="sib-input sib-form-block">
+            <div class="form__entry entry_block">
+              <div class="form__label-row ">
+
+
+                <label class="entry__label" style="font-weight: 700; text-align: left; font-family:Helvetica, sans-serif; font-size:16px; font-weight:700; text-align:left; color:#3c4858;" for="FIRSTNAME" data-required="*">Enter your FIRSTNAME</label>
+
+
+
+
+                <div class="entry__field">
+
+                  <input class="input " maxlength="200" type="text" id="FIRSTNAME" name="FIRSTNAME" autocomplete="off" data-required="true" required />
+
+                </div>
+
+              </div>
+
+              <div id="sib-field-b0178a23fb421c39c8a2c35bc362d2fb-4-error" class="entry__error entry__error--primary" style="font-family:Helvetica, sans-serif; font-size:16px; text-align:left; color:#661d1d; background-color:#ffeded; border-color:#ff4949; border-radius:3px;">
+              </div>
+
+
+
+            </div>
           </div>
 
-          <!-- spam trap: real people never fill this in -->
-          <div class="hp" aria-hidden="true"><label>Leave empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 
-          <label class="consent" id="consent-wrap">
-            <input type="checkbox" id="consent" name="consent" value="yes">
-            <span>I agree that Crew Support may use these details to respond to my message, as described in the <a href="/legal/legal/privacy/" target="_blank">Privacy Policy</a>.</span>
-          </label>
 
-          <button class="btn-gold" type="submit" id="submit">
-            <span id="submit-text">Send Message</span>
-            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </button>
-          <p class="form-fine">We usually reply within 1–2 business days.</p>
-        </form>
-      </div>
 
-      <div class="done" id="done" role="status" aria-live="polite">
-        <div class="done-icon"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
-        <h2 id="done-title">Message sent</h2>
-        <p id="done-text">Thank you. Our team will reply by email within 1–2 business days.</p>
-        <a class="btn-outline" href="/">Back to site</a>
-      </div>
+        </div>
 
+
+
+
+
+        <div style="padding: 8px 0;">
+
+
+
+          <div class="sib-input sib-form-block">
+            <div class="form__entry entry_block">
+              <div class="form__label-row ">
+
+
+                <label class="entry__label" style="font-weight: 700; text-align: left; font-family:Helvetica, sans-serif; font-size:16px; font-weight:700; text-align:left; color:#3c4858;" for="LASTNAME" data-required="*">Last Name</label>
+
+
+
+
+                <div class="entry__field">
+
+                  <input class="input " maxlength="200" type="text" id="LASTNAME" name="LASTNAME" autocomplete="off" data-required="true" required />
+
+                </div>
+
+              </div>
+
+              <div id="sib-field-b0178a23fb421c39c8a2c35bc362d2fb-5-error" class="entry__error entry__error--primary" style="font-family:Helvetica, sans-serif; font-size:16px; text-align:left; color:#661d1d; background-color:#ffeded; border-color:#ff4949; border-radius:3px;">
+              </div>
+
+
+
+            </div>
+          </div>
+
+
+
+
+        </div>
+
+
+
+
+
+        <div style="padding: 8px 0;">
+
+
+
+          <div class="sib-select sib-form-block" data-required="true">
+            <div class="form__entry entry_block">
+              <div class="form__label-row ">
+
+
+                <label class="entry__label" style="font-weight: 700; text-align: left; font-family:Helvetica, sans-serif; font-size:16px; font-weight:700; text-align:left; color:#3c4858;" for="_DETECTED_COUNTRY" data-required="*">Country</label>
+
+
+                <div class="entry__field">
+                  <select class="input" id="_DETECTED_COUNTRY" name="_DETECTED_COUNTRY" data-required="true">
+
+                    <option value="" disabled selected hidden>Select one</option>
+
+
+
+                    <option class="sib-menu__item" value="ad">
+                      Andorra
+                    </option>
+
+                    <option class="sib-menu__item" value="ae">
+                      United Arab Emirates
+                    </option>
+
+                    <option class="sib-menu__item" value="af">
+                      Afghanistan
+                    </option>
+
+                    <option class="sib-menu__item" value="ag">
+                      Antigua and Barbuda
+                    </option>
+
+                    <option class="sib-menu__item" value="ai">
+                      Anguilla
+                    </option>
+
+                    <option class="sib-menu__item" value="al">
+                      Albania
+                    </option>
+
+                    <option class="sib-menu__item" value="am">
+                      Armenia
+                    </option>
+
+                    <option class="sib-menu__item" value="ao">
+                      Angola
+                    </option>
+
+                    <option class="sib-menu__item" value="aq">
+                      Antarctica
+                    </option>
+
+                    <option class="sib-menu__item" value="ar">
+                      Argentina
+                    </option>
+
+                    <option class="sib-menu__item" value="as">
+                      American Samoa
+                    </option>
+
+                    <option class="sib-menu__item" value="at">
+                      Austria
+                    </option>
+
+                    <option class="sib-menu__item" value="au">
+                      Australia
+                    </option>
+
+                    <option class="sib-menu__item" value="aw">
+                      Aruba
+                    </option>
+
+                    <option class="sib-menu__item" value="ax">
+                      Aland Islands
+                    </option>
+
+                    <option class="sib-menu__item" value="az">
+                      Azerbaijan
+                    </option>
+
+                    <option class="sib-menu__item" value="ba">
+                      Bosnia and Herzegovina
+                    </option>
+
+                    <option class="sib-menu__item" value="bb">
+                      Barbados
+                    </option>
+
+                    <option class="sib-menu__item" value="bd">
+                      Bangladesh
+                    </option>
+
+                    <option class="sib-menu__item" value="be">
+                      Belgium
+                    </option>
+
+                    <option class="sib-menu__item" value="bf">
+                      Burkina Faso
+                    </option>
+
+                    <option class="sib-menu__item" value="bg">
+                      Bulgaria
+                    </option>
+
+                    <option class="sib-menu__item" value="bh">
+                      Bahrain
+                    </option>
+
+                    <option class="sib-menu__item" value="bi">
+                      Burundi
+                    </option>
+
+                    <option class="sib-menu__item" value="bj">
+                      Benin
+                    </option>
+
+                    <option class="sib-menu__item" value="bl">
+                      Saint Barthelemy
+                    </option>
+
+                    <option class="sib-menu__item" value="bm">
+                      Bermuda
+                    </option>
+
+                    <option class="sib-menu__item" value="bn">
+                      Brunei Darussalam
+                    </option>
+
+                    <option class="sib-menu__item" value="bo">
+                      Bolivia, Plurinational State of
+                    </option>
+
+                    <option class="sib-menu__item" value="bq">
+                      Bonaire, Sint Eustatius and Saba
+                    </option>
+
+                    <option class="sib-menu__item" value="br">
+                      Brazil
+                    </option>
+
+                    <option class="sib-menu__item" value="bs">
+                      Bahamas
+                    </option>
+
+                    <option class="sib-menu__item" value="bt">
+                      Bhutan
+                    </option>
+
+                    <option class="sib-menu__item" value="bv">
+                      Bouvet Island
+                    </option>
+
+                    <option class="sib-menu__item" value="bw">
+                      Botswana
+                    </option>
+
+                    <option class="sib-menu__item" value="by">
+                      Belarus
+                    </option>
+
+                    <option class="sib-menu__item" value="bz">
+                      Belize
+                    </option>
+
+                    <option class="sib-menu__item" value="ca">
+                      Canada
+                    </option>
+
+                    <option class="sib-menu__item" value="cc">
+                      Cocos (Keeling) Islands
+                    </option>
+
+                    <option class="sib-menu__item" value="cd">
+                      Democratic Republic of the Congo
+                    </option>
+
+                    <option class="sib-menu__item" value="cf">
+                      Central African Republic
+                    </option>
+
+                    <option class="sib-menu__item" value="cg">
+                      Congo
+                    </option>
+
+                    <option class="sib-menu__item" value="ch">
+                      Switzerland
+                    </option>
+
+                    <option class="sib-menu__item" value="ci">
+                      Cote dIvoire
+                    </option>
+
+                    <option class="sib-menu__item" value="ck">
+                      Cook Islands
+                    </option>
+
+                    <option class="sib-menu__item" value="cl">
+                      Chile
+                    </option>
+
+                    <option class="sib-menu__item" value="cm">
+                      Cameroon
+                    </option>
+
+                    <option class="sib-menu__item" value="cn">
+                      China
+                    </option>
+
+                    <option class="sib-menu__item" value="co">
+                      Colombia
+                    </option>
+
+                    <option class="sib-menu__item" value="cr">
+                      Costa Rica
+                    </option>
+
+                    <option class="sib-menu__item" value="cu">
+                      Cuba
+                    </option>
+
+                    <option class="sib-menu__item" value="cv">
+                      Cape Verde
+                    </option>
+
+                    <option class="sib-menu__item" value="cw">
+                      Curacao
+                    </option>
+
+                    <option class="sib-menu__item" value="cx">
+                      Christmas Island
+                    </option>
+
+                    <option class="sib-menu__item" value="cy">
+                      Cyprus
+                    </option>
+
+                    <option class="sib-menu__item" value="cz">
+                      Czech Republic
+                    </option>
+
+                    <option class="sib-menu__item" value="de">
+                      Germany
+                    </option>
+
+                    <option class="sib-menu__item" value="dj">
+                      Djibouti
+                    </option>
+
+                    <option class="sib-menu__item" value="dk">
+                      Denmark
+                    </option>
+
+                    <option class="sib-menu__item" value="dm">
+                      Dominica
+                    </option>
+
+                    <option class="sib-menu__item" value="do">
+                      Dominican Republic
+                    </option>
+
+                    <option class="sib-menu__item" value="dz">
+                      Algeria
+                    </option>
+
+                    <option class="sib-menu__item" value="ea">
+                      Ceuta and Melila
+                    </option>
+
+                    <option class="sib-menu__item" value="ec">
+                      Ecuador
+                    </option>
+
+                    <option class="sib-menu__item" value="ee">
+                      Estonia
+                    </option>
+
+                    <option class="sib-menu__item" value="eg">
+                      Egypt
+                    </option>
+
+                    <option class="sib-menu__item" value="eh">
+                      Western Sahara
+                    </option>
+
+                    <option class="sib-menu__item" value="er">
+                      Eritrea
+                    </option>
+
+                    <option class="sib-menu__item" value="es">
+                      Spain
+                    </option>
+
+                    <option class="sib-menu__item" value="et">
+                      Ethiopia
+                    </option>
+
+                    <option class="sib-menu__item" value="fi">
+                      Finland
+                    </option>
+
+                    <option class="sib-menu__item" value="fj">
+                      Fiji
+                    </option>
+
+                    <option class="sib-menu__item" value="fk">
+                      Falkland Islands (Malvinas)
+                    </option>
+
+                    <option class="sib-menu__item" value="fm">
+                      Micronesia, Federated States of
+                    </option>
+
+                    <option class="sib-menu__item" value="fo">
+                      Faroe Islands
+                    </option>
+
+                    <option class="sib-menu__item" value="fr">
+                      France
+                    </option>
+
+                    <option class="sib-menu__item" value="ga">
+                      Gabon
+                    </option>
+
+                    <option class="sib-menu__item" value="gb">
+                      United Kingdom
+                    </option>
+
+                    <option class="sib-menu__item" value="gd">
+                      Grenada
+                    </option>
+
+                    <option class="sib-menu__item" value="ge">
+                      Georgia
+                    </option>
+
+                    <option class="sib-menu__item" value="gf">
+                      French Guiana
+                    </option>
+
+                    <option class="sib-menu__item" value="gg">
+                      Guernsey
+                    </option>
+
+                    <option class="sib-menu__item" value="gh">
+                      Ghana
+                    </option>
+
+                    <option class="sib-menu__item" value="gi">
+                      Gibraltar
+                    </option>
+
+                    <option class="sib-menu__item" value="gl">
+                      Greenland
+                    </option>
+
+                    <option class="sib-menu__item" value="gm">
+                      Gambia
+                    </option>
+
+                    <option class="sib-menu__item" value="gn">
+                      Guinea
+                    </option>
+
+                    <option class="sib-menu__item" value="gp">
+                      Guadeloupe
+                    </option>
+
+                    <option class="sib-menu__item" value="gq">
+                      Equatorial Guinea
+                    </option>
+
+                    <option class="sib-menu__item" value="gr">
+                      Greece
+                    </option>
+
+                    <option class="sib-menu__item" value="gs">
+                      South Georgia and the South Sandwich Islands
+                    </option>
+
+                    <option class="sib-menu__item" value="gt">
+                      Guatemala
+                    </option>
+
+                    <option class="sib-menu__item" value="gu">
+                      Guam
+                    </option>
+
+                    <option class="sib-menu__item" value="gw">
+                      Guinea-Bissau
+                    </option>
+
+                    <option class="sib-menu__item" value="gy">
+                      Guyana
+                    </option>
+
+                    <option class="sib-menu__item" value="hk">
+                      Hong Kong
+                    </option>
+
+                    <option class="sib-menu__item" value="hm">
+                      Heard Island and McDonald Islands
+                    </option>
+
+                    <option class="sib-menu__item" value="hn">
+                      Honduras
+                    </option>
+
+                    <option class="sib-menu__item" value="hr">
+                      Croatia
+                    </option>
+
+                    <option class="sib-menu__item" value="ht">
+                      Haiti
+                    </option>
+
+                    <option class="sib-menu__item" value="hu">
+                      Hungary
+                    </option>
+
+                    <option class="sib-menu__item" value="ic">
+                      Canary Islands
+                    </option>
+
+                    <option class="sib-menu__item" value="id">
+                      Indonesia
+                    </option>
+
+                    <option class="sib-menu__item" value="ie">
+                      Ireland
+                    </option>
+
+                    <option class="sib-menu__item" value="il">
+                      Israel
+                    </option>
+
+                    <option class="sib-menu__item" value="im">
+                      Isle of Man
+                    </option>
+
+                    <option class="sib-menu__item" value="in">
+                      India
+                    </option>
+
+                    <option class="sib-menu__item" value="io">
+                      British Indian Ocean Territory
+                    </option>
+
+                    <option class="sib-menu__item" value="iq">
+                      Iraq
+                    </option>
+
+                    <option class="sib-menu__item" value="ir">
+                      Iran, Islamic Republic of
+                    </option>
+
+                    <option class="sib-menu__item" value="is">
+                      Iceland
+                    </option>
+
+                    <option class="sib-menu__item" value="it">
+                      Italy
+                    </option>
+
+                    <option class="sib-menu__item" value="je">
+                      Jersey
+                    </option>
+
+                    <option class="sib-menu__item" value="jm">
+                      Jamaica
+                    </option>
+
+                    <option class="sib-menu__item" value="jo">
+                      Jordan
+                    </option>
+
+                    <option class="sib-menu__item" value="jp">
+                      Japan
+                    </option>
+
+                    <option class="sib-menu__item" value="ke">
+                      Kenya
+                    </option>
+
+                    <option class="sib-menu__item" value="kg">
+                      Kyrgyzstan
+                    </option>
+
+                    <option class="sib-menu__item" value="kh">
+                      Cambodia
+                    </option>
+
+                    <option class="sib-menu__item" value="ki">
+                      Kiribati
+                    </option>
+
+                    <option class="sib-menu__item" value="km">
+                      Comoros
+                    </option>
+
+                    <option class="sib-menu__item" value="kn">
+                      Saint Kitts and Nevis
+                    </option>
+
+                    <option class="sib-menu__item" value="kp">
+                      Democratic Peoples Republic of Korea
+                    </option>
+
+                    <option class="sib-menu__item" value="kr">
+                      Republic of Korea
+                    </option>
+
+                    <option class="sib-menu__item" value="kw">
+                      Kuwait
+                    </option>
+
+                    <option class="sib-menu__item" value="ky">
+                      Cayman Islands
+                    </option>
+
+                    <option class="sib-menu__item" value="kz">
+                      Kazakhstan
+                    </option>
+
+                    <option class="sib-menu__item" value="la">
+                      Lao Peoples Democratic Republic
+                    </option>
+
+                    <option class="sib-menu__item" value="lb">
+                      Lebanon
+                    </option>
+
+                    <option class="sib-menu__item" value="lc">
+                      Saint Lucia
+                    </option>
+
+                    <option class="sib-menu__item" value="li">
+                      Liechtenstein
+                    </option>
+
+                    <option class="sib-menu__item" value="lk">
+                      Sri Lanka
+                    </option>
+
+                    <option class="sib-menu__item" value="lr">
+                      Liberia
+                    </option>
+
+                    <option class="sib-menu__item" value="ls">
+                      Lesotho
+                    </option>
+
+                    <option class="sib-menu__item" value="lt">
+                      Lithuania
+                    </option>
+
+                    <option class="sib-menu__item" value="lu">
+                      Luxembourg
+                    </option>
+
+                    <option class="sib-menu__item" value="lv">
+                      Latvia
+                    </option>
+
+                    <option class="sib-menu__item" value="ly">
+                      Libya
+                    </option>
+
+                    <option class="sib-menu__item" value="ma">
+                      Morocco
+                    </option>
+
+                    <option class="sib-menu__item" value="mc">
+                      Monaco
+                    </option>
+
+                    <option class="sib-menu__item" value="md">
+                      Republic of Moldova
+                    </option>
+
+                    <option class="sib-menu__item" value="me">
+                      Montenegro
+                    </option>
+
+                    <option class="sib-menu__item" value="mf">
+                      Saint Martin (French part)
+                    </option>
+
+                    <option class="sib-menu__item" value="mg">
+                      Madagascar
+                    </option>
+
+                    <option class="sib-menu__item" value="mh">
+                      Marshall Islands
+                    </option>
+
+                    <option class="sib-menu__item" value="mk">
+                      North Macedonia
+                    </option>
+
+                    <option class="sib-menu__item" value="ml">
+                      Mali
+                    </option>
+
+                    <option class="sib-menu__item" value="mm">
+                      Myanmar
+                    </option>
+
+                    <option class="sib-menu__item" value="mn">
+                      Mongolia
+                    </option>
+
+                    <option class="sib-menu__item" value="mo">
+                      Macao
+                    </option>
+
+                    <option class="sib-menu__item" value="mp">
+                      Northern Mariana Islands
+                    </option>
+
+                    <option class="sib-menu__item" value="mq">
+                      Martinique
+                    </option>
+
+                    <option class="sib-menu__item" value="mr">
+                      Mauritania
+                    </option>
+
+                    <option class="sib-menu__item" value="ms">
+                      Montserrat
+                    </option>
+
+                    <option class="sib-menu__item" value="mt">
+                      Malta
+                    </option>
+
+                    <option class="sib-menu__item" value="mu">
+                      Mauritius
+                    </option>
+
+                    <option class="sib-menu__item" value="mv">
+                      Maldives
+                    </option>
+
+                    <option class="sib-menu__item" value="mw">
+                      Malawi
+                    </option>
+
+                    <option class="sib-menu__item" value="mx">
+                      Mexico
+                    </option>
+
+                    <option class="sib-menu__item" value="my">
+                      Malaysia
+                    </option>
+
+                    <option class="sib-menu__item" value="mz">
+                      Mozambique
+                    </option>
+
+                    <option class="sib-menu__item" value="na">
+                      Namibia
+                    </option>
+
+                    <option class="sib-menu__item" value="nc">
+                      New Caledonia
+                    </option>
+
+                    <option class="sib-menu__item" value="ne">
+                      Niger
+                    </option>
+
+                    <option class="sib-menu__item" value="nf">
+                      Norfolk Island
+                    </option>
+
+                    <option class="sib-menu__item" value="ng">
+                      Nigeria
+                    </option>
+
+                    <option class="sib-menu__item" value="ni">
+                      Nicaragua
+                    </option>
+
+                    <option class="sib-menu__item" value="nl">
+                      Netherlands
+                    </option>
+
+                    <option class="sib-menu__item" value="no">
+                      Norway
+                    </option>
+
+                    <option class="sib-menu__item" value="np">
+                      Nepal
+                    </option>
+
+                    <option class="sib-menu__item" value="nr">
+                      Nauru
+                    </option>
+
+                    <option class="sib-menu__item" value="nu">
+                      Niue
+                    </option>
+
+                    <option class="sib-menu__item" value="nz">
+                      New Zealand
+                    </option>
+
+                    <option class="sib-menu__item" value="om">
+                      Oman
+                    </option>
+
+                    <option class="sib-menu__item" value="pa">
+                      Panama
+                    </option>
+
+                    <option class="sib-menu__item" value="pe">
+                      Peru
+                    </option>
+
+                    <option class="sib-menu__item" value="pf">
+                      French Polynesia
+                    </option>
+
+                    <option class="sib-menu__item" value="pg">
+                      Papua New Guinea
+                    </option>
+
+                    <option class="sib-menu__item" value="ph">
+                      Philippines
+                    </option>
+
+                    <option class="sib-menu__item" value="pk">
+                      Pakistan
+                    </option>
+
+                    <option class="sib-menu__item" value="pl">
+                      Poland
+                    </option>
+
+                    <option class="sib-menu__item" value="pm">
+                      Saint Pierre and Miquelon
+                    </option>
+
+                    <option class="sib-menu__item" value="pn">
+                      Pitcairn
+                    </option>
+
+                    <option class="sib-menu__item" value="pr">
+                      Puerto Rico
+                    </option>
+
+                    <option class="sib-menu__item" value="ps">
+                      State of Palestine
+                    </option>
+
+                    <option class="sib-menu__item" value="pt">
+                      Portugal
+                    </option>
+
+                    <option class="sib-menu__item" value="pw">
+                      Palau
+                    </option>
+
+                    <option class="sib-menu__item" value="py">
+                      Paraguay
+                    </option>
+
+                    <option class="sib-menu__item" value="qa">
+                      Qatar
+                    </option>
+
+                    <option class="sib-menu__item" value="re">
+                      Reunion
+                    </option>
+
+                    <option class="sib-menu__item" value="ro">
+                      Romania
+                    </option>
+
+                    <option class="sib-menu__item" value="rs">
+                      Serbia
+                    </option>
+
+                    <option class="sib-menu__item" value="ru">
+                      Russian Federation
+                    </option>
+
+                    <option class="sib-menu__item" value="rw">
+                      Rwanda
+                    </option>
+
+                    <option class="sib-menu__item" value="sa">
+                      Saudi Arabia
+                    </option>
+
+                    <option class="sib-menu__item" value="sb">
+                      Solomon Islands
+                    </option>
+
+                    <option class="sib-menu__item" value="sc">
+                      Seychelles
+                    </option>
+
+                    <option class="sib-menu__item" value="sd">
+                      Sudan
+                    </option>
+
+                    <option class="sib-menu__item" value="se">
+                      Sweden
+                    </option>
+
+                    <option class="sib-menu__item" value="sg">
+                      Singapore
+                    </option>
+
+                    <option class="sib-menu__item" value="sh">
+                      Saint Helena and Tristan da Cunha
+                    </option>
+
+                    <option class="sib-menu__item" value="si">
+                      Slovenia
+                    </option>
+
+                    <option class="sib-menu__item" value="sj">
+                      Svalbard and Jan Mayen
+                    </option>
+
+                    <option class="sib-menu__item" value="sk">
+                      Slovakia
+                    </option>
+
+                    <option class="sib-menu__item" value="sl">
+                      Sierra Leone
+                    </option>
+
+                    <option class="sib-menu__item" value="sm">
+                      San Marino
+                    </option>
+
+                    <option class="sib-menu__item" value="sn">
+                      Senegal
+                    </option>
+
+                    <option class="sib-menu__item" value="so">
+                      Somalia
+                    </option>
+
+                    <option class="sib-menu__item" value="sr">
+                      Suriname
+                    </option>
+
+                    <option class="sib-menu__item" value="ss">
+                      South Sudan
+                    </option>
+
+                    <option class="sib-menu__item" value="st">
+                      Sao Tome and Principe
+                    </option>
+
+                    <option class="sib-menu__item" value="sv">
+                      El Salvador
+                    </option>
+
+                    <option class="sib-menu__item" value="sx">
+                      Sint Maarten
+                    </option>
+
+                    <option class="sib-menu__item" value="sy">
+                      Syrian Arab Republic
+                    </option>
+
+                    <option class="sib-menu__item" value="sz">
+                      Swaziland
+                    </option>
+
+                    <option class="sib-menu__item" value="tc">
+                      Turks and Caicos Islands
+                    </option>
+
+                    <option class="sib-menu__item" value="td">
+                      Chad
+                    </option>
+
+                    <option class="sib-menu__item" value="tf">
+                      French Southern Territories
+                    </option>
+
+                    <option class="sib-menu__item" value="tg">
+                      Togo
+                    </option>
+
+                    <option class="sib-menu__item" value="th">
+                      Thailand
+                    </option>
+
+                    <option class="sib-menu__item" value="tj">
+                      Tajikistan
+                    </option>
+
+                    <option class="sib-menu__item" value="tk">
+                      Tokelau
+                    </option>
+
+                    <option class="sib-menu__item" value="tl">
+                      Timor-Leste
+                    </option>
+
+                    <option class="sib-menu__item" value="tm">
+                      Turkmenistan
+                    </option>
+
+                    <option class="sib-menu__item" value="tn">
+                      Tunisia
+                    </option>
+
+                    <option class="sib-menu__item" value="to">
+                      Tonga
+                    </option>
+
+                    <option class="sib-menu__item" value="tr">
+                      Turkey
+                    </option>
+
+                    <option class="sib-menu__item" value="tt">
+                      Trinidad and Tobago
+                    </option>
+
+                    <option class="sib-menu__item" value="tv">
+                      Tuvalu
+                    </option>
+
+                    <option class="sib-menu__item" value="tw">
+                      Taiwan
+                    </option>
+
+                    <option class="sib-menu__item" value="tz">
+                      Tanzania, United Republic of
+                    </option>
+
+                    <option class="sib-menu__item" value="ua">
+                      Ukraine
+                    </option>
+
+                    <option class="sib-menu__item" value="ug">
+                      Uganda
+                    </option>
+
+                    <option class="sib-menu__item" value="um">
+                      United States Minor Outlying Islands
+                    </option>
+
+                    <option class="sib-menu__item" value="us">
+                      United States
+                    </option>
+
+                    <option class="sib-menu__item" value="uy">
+                      Uruguay
+                    </option>
+
+                    <option class="sib-menu__item" value="uz">
+                      Uzbekistan
+                    </option>
+
+                    <option class="sib-menu__item" value="va">
+                      Holy See (Vatican City State)
+                    </option>
+
+                    <option class="sib-menu__item" value="vc">
+                      Saint Vincent and the Grenadines
+                    </option>
+
+                    <option class="sib-menu__item" value="ve">
+                      Venezuela, Bolivarian Republic of
+                    </option>
+
+                    <option class="sib-menu__item" value="vg">
+                      Virgin Islands, British
+                    </option>
+
+                    <option class="sib-menu__item" value="vi">
+                      Virgin Islands, U.S.
+                    </option>
+
+                    <option class="sib-menu__item" value="vn">
+                      Vietnam
+                    </option>
+
+                    <option class="sib-menu__item" value="vu">
+                      Vanuatu
+                    </option>
+
+                    <option class="sib-menu__item" value="wf">
+                      Wallis and Futuna
+                    </option>
+
+                    <option class="sib-menu__item" value="ws">
+                      Samoa
+                    </option>
+
+                    <option class="sib-menu__item" value="xk">
+                      Kosovo
+                    </option>
+
+                    <option class="sib-menu__item" value="ye">
+                      Yemen
+                    </option>
+
+                    <option class="sib-menu__item" value="yt">
+                      Mayotte
+                    </option>
+
+                    <option class="sib-menu__item" value="za">
+                      South Africa
+                    </option>
+
+                    <option class="sib-menu__item" value="zm">
+                      Zambia
+                    </option>
+
+                    <option class="sib-menu__item" value="zw">
+                      Zimbabwe
+                    </option>
+
+                  </select>
+                </div>
+              </div>
+              <div id="sib-field-b0178a23fb421c39c8a2c35bc362d2fb-6-error" class="entry__error entry__error--primary" style="font-family:Helvetica, sans-serif; font-size:16px; text-align:left; color:#661d1d; background-color:#ffeded; border-color:#ff4949; border-radius:3px;">
+              </div>
+
+
+
+            </div>
+          </div>
+
+
+
+
+        </div>
+
+
+
+
+
+        <div style="padding: 8px 0;">
+
+
+
+
+          <div class="sib-input sib-form-block">
+            <div class="form__entry entry_block">
+              <div class="form__label-row ">
+
+
+                <label class="entry__label" style="font-weight: 700; text-align: left; font-family:Helvetica, sans-serif; font-size:16px; font-weight:700; text-align:left; color:#3c4858;" for="PHONE">Enter your PHONE</label>
+
+
+                <div class="entry__field">
+                  <input maxlength="200" type="text" data-numeric="true" class="input " id="PHONE" name="PHONE" autocomplete="off" placeholder="Number should be between 6 to 12." />
+                </div>
+                <div class="phone-hint">Enter digits only without +0, between 6 and 12 digits.</div>
+              </div>
+              <div id="sib-field-b0178a23fb421c39c8a2c35bc362d2fb-7-error" class="entry__error entry__error--primary" style="font-family:Helvetica, sans-serif; font-size:16px; text-align:left; color:#661d1d; background-color:#ffeded; border-color:#ff4949; border-radius:3px;">
+              </div>
+
+
+
+            </div>
+          </div>
+
+
+
+        </div>
+
+
+
+
+
+        <div style="padding: 8px 0;">
+
+
+
+          <div class="sib-input sib-form-block">
+            <div class="form__entry entry_block">
+              <div class="form__label-row ">
+
+
+                <label class="entry__label" style="font-weight: 700; text-align: left; font-family:Helvetica, sans-serif; font-size:16px; font-weight:700; text-align:left; color:#3c4858;" for="EMAIL" data-required="*">Email</label>
+
+
+
+
+                <div class="entry__field">
+
+                  <input class="input " type="text" id="EMAIL" name="EMAIL" autocomplete="email" value="" placeholder="EMAIL" data-required="true" required />
+
+                </div>
+
+              </div>
+
+              <div id="sib-field-b0178a23fb421c39c8a2c35bc362d2fb-8-error" class="entry__error entry__error--primary" style="font-family:Helvetica, sans-serif; font-size:16px; text-align:left; color:#661d1d; background-color:#ffeded; border-color:#ff4949; border-radius:3px;">
+              </div>
+
+
+
+            </div>
+          </div>
+
+
+
+
+        </div>
+
+
+
+
+
+        <div style="padding: 8px 0;">
+
+
+
+          <div class="sib-checkbox-group sib-form-block" data-required="true">
+            <div class="form__entry entry_mcq">
+              <div class="form__label-row ">
+
+
+                <label class="entry__label" style="font-weight: 700; text-align: left; font-family:Helvetica, sans-serif; font-size:16px; font-weight:700; text-align:left; color:#3c4858;" data-required="*">What&#39;s This About</label>
+
+
+                <div style="">
+
+                  <div class="entry__choice">
+                    <label class="checkbox__label">
+                      <input type="checkbox" class="input_replaced" name="ABOUT[]" data-value="General Question" value="General Question" data-required="true" />
+
+                      <span class="checkbox checkbox_tick_positive"
+                style="margin-left:"
+                ></span><span style="font-family:Helvetica, sans-serif; font-size:16px; text-align:left; color:#3C4858; background-color:transparent;">General Question</span>
+
+                    </label>
+                  </div>
+
+                  <div class="entry__choice">
+                    <label class="checkbox__label">
+                      <input type="checkbox" class="input_replaced" name="ABOUT[]" data-value="Help with my account" value="Help with my account" data-required="true" />
+
+                      <span class="checkbox checkbox_tick_positive"
+                style="margin-left:"
+                ></span><span style="font-family:Helvetica, sans-serif; font-size:16px; text-align:left; color:#3C4858; background-color:transparent;">Help with my account</span>
+
+                    </label>
+                  </div>
+
+                  <div class="entry__choice">
+                    <label class="checkbox__label">
+                      <input type="checkbox" class="input_replaced" name="ABOUT[]" data-value="Something isn&#39;t working" value="Something isn&#39;t working" data-required="true" />
+
+                      <span class="checkbox checkbox_tick_positive"
+                style="margin-left:"
+                ></span><span style="font-family:Helvetica, sans-serif; font-size:16px; text-align:left; color:#3C4858; background-color:transparent;">Something isn&#39;t working</span>
+
+                    </label>
+                  </div>
+
+                  <div class="entry__choice">
+                    <label class="checkbox__label">
+                      <input type="checkbox" class="input_replaced" name="ABOUT[]" data-value="Business Enquiry" value="Business Enquiry" data-required="true" />
+
+                      <span class="checkbox checkbox_tick_positive"
+                style="margin-left:"
+                ></span><span style="font-family:Helvetica, sans-serif; font-size:16px; text-align:left; color:#3C4858; background-color:transparent;">Business Enquiry</span>
+
+                    </label>
+                  </div>
+
+                  <div class="entry__choice">
+                    <label class="checkbox__label">
+                      <input type="checkbox" class="input_replaced" name="ABOUT[]" data-value="Other" value="Other" data-required="true" />
+
+                      <span class="checkbox checkbox_tick_positive"
+                style="margin-left:"
+                ></span><span style="font-family:Helvetica, sans-serif; font-size:16px; text-align:left; color:#3C4858; background-color:transparent;">Other</span>
+
+                    </label>
+                  </div>
+
+                </div>
+              </div>
+              <div id="sib-field-b0178a23fb421c39c8a2c35bc362d2fb-9-error" class="entry__error entry__error--primary" style="font-family:Helvetica, sans-serif; font-size:16px; text-align:left; color:#661d1d; background-color:#ffeded; border-color:#ff4949; border-radius:3px;">
+              </div>
+
+
+
+            </div>
+          </div>
+
+
+
+
+        </div>
+
+
+
+
+
+        <div style="padding: 8px 0;">
+
+
+
+          <div class="sib-checkbox-group sib-form-block" data-required="true">
+            <div class="form__entry entry_mcq">
+              <div class="form__label-row ">
+
+
+                <label class="entry__label" style="font-weight: 700; text-align: left; font-family:Helvetica, sans-serif; font-size:16px; font-weight:700; text-align:left; color:#3c4858;" data-required="*">I am a</label>
+
+
+                <div style="">
+
+                  <div class="entry__choice">
+                    <label class="checkbox__label">
+                      <input type="checkbox" class="input_replaced" name="PROFILE[]" data-value="Operator" value="Operator" data-required="true" />
+
+                      <span class="checkbox checkbox_tick_positive"
+                style="margin-left:"
+                ></span><span style="font-family:Helvetica, sans-serif; font-size:16px; text-align:left; color:#3C4858; background-color:transparent;">Operator</span>
+
+                    </label>
+                  </div>
+
+                  <div class="entry__choice">
+                    <label class="checkbox__label">
+                      <input type="checkbox" class="input_replaced" name="PROFILE[]" data-value="Pilot" value="Pilot" data-required="true" />
+
+                      <span class="checkbox checkbox_tick_positive"
+                style="margin-left:"
+                ></span><span style="font-family:Helvetica, sans-serif; font-size:16px; text-align:left; color:#3C4858; background-color:transparent;">Pilot</span>
+
+                    </label>
+                  </div>
+
+                  <div class="entry__choice">
+                    <label class="checkbox__label">
+                      <input type="checkbox" class="input_replaced" name="PROFILE[]" data-value="Flight Attendant" value="Flight Attendant" data-required="true" />
+
+                      <span class="checkbox checkbox_tick_positive"
+                style="margin-left:"
+                ></span><span style="font-family:Helvetica, sans-serif; font-size:16px; text-align:left; color:#3C4858; background-color:transparent;">Flight Attendant</span>
+
+                    </label>
+                  </div>
+
+                  <div class="entry__choice">
+                    <label class="checkbox__label">
+                      <input type="checkbox" class="input_replaced" name="PROFILE[]" data-value="Other" value="Other" data-required="true" />
+
+                      <span class="checkbox checkbox_tick_positive"
+                style="margin-left:"
+                ></span><span style="font-family:Helvetica, sans-serif; font-size:16px; text-align:left; color:#3C4858; background-color:transparent;">Other</span>
+
+                    </label>
+                  </div>
+
+                </div>
+              </div>
+              <div id="sib-field-b0178a23fb421c39c8a2c35bc362d2fb-10-error" class="entry__error entry__error--primary" style="font-family:Helvetica, sans-serif; font-size:16px; text-align:left; color:#661d1d; background-color:#ffeded; border-color:#ff4949; border-radius:3px;">
+              </div>
+
+
+
+            </div>
+          </div>
+
+
+
+
+        </div>
+
+
+
+
+
+        <div style="padding: 8px 0;">
+
+
+
+
+
+
+
+          <div class="sib-optin sib-form-block">
+            <div class="form__entry entry_mcq">
+              <div class="form__label-row ">
+
+                <div class="entry__choice" style="">
+                  <label>
+                    <input type="checkbox" class="input_replaced" value="1" id="ACCEPT_TERMS_AND_PRIVACY" name="ACCEPT_TERMS_AND_PRIVACY" />
+
+                    <span class="checkbox checkbox_tick_positive" aria-hidden="true"
+            style="margin-left:"
+            ></span><span style="font-family:Helvetica, sans-serif; font-size:14px; text-align:left; color:#3C4858; background-color:transparent;"><p>I agree that Crew Support may use these details to respond to my message, as described in the <a href="https://crewsupport.net/legal/legal/privacy/" target="_blank" rel="nofollow noopener">Privacy Policy</a>.</p></span>
+
+                  </label>
+                </div>
+              </div>
+              <div id="sib-field-b0178a23fb421c39c8a2c35bc362d2fb-11-error" class="entry__error entry__error--primary" style="font-family:Helvetica, sans-serif; font-size:16px; text-align:left; color:#661d1d; background-color:#ffeded; border-color:#ff4949; border-radius:3px;">
+              </div>
+
+
+
+            </div>
+          </div>
+
+
+
+        </div>
+
+
+
+
+
+        <div style="padding: 8px 0;">
+
+
+          <div class="sib-form-block" style="text-align: left">
+            <button class="sib-form-block__button sib-form-block__button-with-loader" style="font-family:Helvetica, sans-serif; font-size:16px; font-weight:700; text-align:left; color:#FFFFFF; background-color:#3E4857; border-width:0px; border-radius:3px;" form="sib-form" type="submit">
+              <svg class="icon clickable__icon progress-indicator__icon sib-hide-loader-icon" viewBox="0 0 512 512">
+                <path d="M460.116 373.846l-20.823-12.022c-5.541-3.199-7.54-10.159-4.663-15.874 30.137-59.886 28.343-131.652-5.386-189.946-33.641-58.394-94.896-95.833-161.827-99.676C261.028 55.961 256 50.751 256 44.352V20.309c0-6.904 5.808-12.337 12.703-11.982 83.556 4.306 160.163 50.864 202.11 123.677 42.063 72.696 44.079 162.316 6.031 236.832-3.14 6.148-10.75 8.461-16.728 5.01z" />
+              </svg>
+              Send Message
+            </button>
+
+
+          </div>
+
+
+
+        </div>
+
+
+
+        <input type="text" name="email_address_check" value="" class="input--hidden">
+
+
+        <input type="hidden" name="locale" value="en">
+
+
+      </form>
+    </div>
+  </div>
+</div>
+<!-- End Brevo Form: form part -->
     </div>
   </section>
-
 </main>
 
 <footer>
@@ -311,143 +1781,54 @@ footer{padding:1.5rem 2.5rem;display:flex;align-items:center;justify-content:spa
   </ul>
 </footer>
 
+<!-- Begin Brevo Form: script part (unchanged) -->
 <script>
-// Where submissions are sent (FormSubmit). Empty = preview mode (nothing is sent).
-// TEST ONLY: this code delivers to a personal test inbox. Change to support@crewsupport.net's code before going live.
-const FORM_ENDPOINT = 'https://formsubmit.co/ajax/61c145f98f906aa4495487f84fac9d19';
-
-const form = document.getElementById('contact-form');
-const msg = document.getElementById('message');
-const count = document.getElementById('count');
-const btn = document.getElementById('submit');
-const btnText = document.getElementById('submit-text');
-const errorBox = document.getElementById('error-box');
+  window.REQUIRED_CODE_ERROR_MESSAGE = 'Please choose a country code';
+  window.LOCALE = 'en';
 
 
-// custom country-code dropdown
-(function () {
-  const dd = document.getElementById('cc');
-  const btn = dd.querySelector('.dd-btn'), list = dd.querySelector('.dd-list');
-  const hidden = dd.querySelector('input'), items = [...list.querySelectorAll('li')];
-  let idx = items.findIndex(li => li.getAttribute('aria-selected') === 'true');
-  const setActive = i => { items.forEach(li => li.classList.remove('active')); idx = (i + items.length) % items.length; items[idx].classList.add('active'); items[idx].scrollIntoView({ block: 'nearest' }); };
-  const open = () => { dd.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); setActive(items.findIndex(li => li.getAttribute('aria-selected') === 'true')); };
-  const close = () => { dd.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); };
-  const choose = li => {
-    items.forEach(x => x.removeAttribute('aria-selected')); li.setAttribute('aria-selected', 'true');
-    hidden.value = li.dataset.value; dd.querySelector('.dd-val').textContent = li.dataset.value + ' ' + li.lastChild.textContent;
-    close(); btn.focus();
-  };
-  btn.addEventListener('click', () => dd.classList.contains('open') ? close() : open());
-  items.forEach(li => li.addEventListener('click', () => choose(li)));
-  btn.addEventListener('keydown', e => {
-    const isOpen = dd.classList.contains('open');
-    if (e.key === 'ArrowDown') { e.preventDefault(); isOpen ? setActive(idx + 1) : open(); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); isOpen ? setActive(idx - 1) : open(); }
-    else if ((e.key === 'Enter' || e.key === ' ') && isOpen) { e.preventDefault(); choose(items[idx]); }
-    else if (e.key === 'Escape' || e.key === 'Tab') close();
-  });
-  document.addEventListener('click', e => { if (!dd.contains(e.target)) close(); });
-})();
 
-msg.addEventListener('input', () => { count.textContent = msg.value.length; });
 
-function checkField(el) {
-  const f = el.closest('.field');
-  let ok;
-  if (el.type === 'radio') ok = !!form.querySelector(`input[name="${el.name}"]:checked`);
-  else {
-    ok = el.checkValidity() && el.value.trim() !== '';
-    if (el === msg) ok = ok && msg.value.trim().length >= 10;
-  }
-  f.classList.toggle('invalid', !ok);
-  return ok;
-}
+  window.EMAIL_INVALID_MESSAGE = window.SMS_INVALID_MESSAGE = "The information provided is invalid. Please review the field format and try again.";
 
-form.querySelectorAll('.input[required]').forEach(el => {
-  el.addEventListener('blur', () => { if (el.value) checkField(el); });
-  el.addEventListener('input', () => { if (el.closest('.field').classList.contains('invalid')) checkField(el); });
-});
-form.querySelectorAll('input[type=radio]').forEach(el => el.addEventListener('change', () => checkField(el)));
-document.getElementById('consent').addEventListener('change', e => {
-  document.getElementById('consent-wrap').classList.toggle('invalid', !e.target.checked);
-});
 
-function showDone(title, text) {
-  document.getElementById('done-title').textContent = title;
-  document.getElementById('done-text').textContent = text;
-  document.getElementById('form-view').style.display = 'none';
-  document.getElementById('done').classList.add('show');
-  document.querySelector('.form-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
 
-form.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  errorBox.classList.remove('show');
 
-  let ok = true;
-  form.querySelectorAll('[required]').forEach(el => { if (!checkField(el)) ok = false; });
-  const consent = document.getElementById('consent');
-  document.getElementById('consent-wrap').classList.toggle('invalid', !consent.checked);
-  if (!consent.checked) ok = false;
-  if (!ok) {
-    const first = form.querySelector('.field.invalid, .consent.invalid');
-    first.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    first.querySelector('input, textarea')?.focus({ preventScroll: true });
-    return;
-  }
-  if (form.website.value) return; // bot
 
-  const f = Object.fromEntries(new FormData(form));
-  const fullName = `${f.first_name.trim()} ${f.last_name.trim()}`;
-  const email = f.email.trim().toLowerCase();
-  // Keys become the row labels in the email, in this order.
-  const data = {
-    'Name': fullName,
-    'Email': email,
-    'Phone': f.phone.trim() ? `${f.phone_country} ${f.phone.trim()}` : 'Not given',
-    'I am a': f.role,
-    'Company / operation': f.company.trim() || 'Not given',
-    'Topic': f.topic,
-    'Message': f.message.trim(),
-    // FormSubmit options: subject line, Reply goes to the sender, table layout, no captcha page
-    _subject: `New message: ${f.topic} — ${fullName}`,
-    _replyto: email,
-    _template: 'table',
-    _captcha: 'false'
-  };
+  window.REQUIRED_ERROR_MESSAGE = "This field cannot be left blank. ";
 
-  if (!FORM_ENDPOINT) {
-    console.log('Preview mode — would send:', data);
-    showDone('Message ready (preview)', 'Preview mode: nothing was sent. Once the form is connected, messages will go to support@crewsupport.net.');
-    return;
-  }
+  window.GENERIC_INVALID_MESSAGE = "The information provided is invalid. Please review the field format and try again.";
 
-  btn.disabled = true; btnText.textContent = 'Sending…';
-  try {
-    const res = await fetch(FORM_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(data)
-    });
-    const out = await res.json().catch(() => ({}));
-    console.log('FormSubmit response:', res.status, out);
-    if (String(out.success) !== 'true') {
-      if (/activat/i.test(out.message || '')) {
-        showDone('Almost there — activate the form', 'This is the first message, so the form service has sent an “Activate Form” email to the inbox. Click that link, then send the message again.');
-        return;
-      }
-      throw new Error(out.message || res.status);
+
+  window.INVALID_NUMBER = "The information provided is invalid. Please review the field format and try again.";
+
+
+
+
+  window.INVALID_DATE = "Please enter a valid date";
+
+
+
+  window.REQUIRED_MULTISELECT_MESSAGE = 'Please select at least 1 option';
+
+
+  window.translation = {
+    common: {
+      selectedList: '{quantity} list selected',
+      selectedLists: '{quantity} lists selected',
+      selectedOption: '{quantity} selected',
+      selectedOptions: '{quantity} selected',
     }
-    showDone('Message sent', 'Thank you, ' + f.first_name.trim() + '. Our team will reply to ' + email + ' within 1–2 business days.');
-  } catch (err) {
-    errorBox.classList.add('show');
-    errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  } finally {
-    btn.disabled = false; btnText.textContent = 'Send Message';
-  }
-});
+  };
+
+  var AUTOHIDE = Boolean(0);
 </script>
+
+
+
+<script defer src="https://sibforms.com/forms/end-form/build/main.js"></script>
+
+<!-- End Brevo Form: script part -->
 
 </body>
 </html>
