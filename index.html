@@ -51,6 +51,12 @@ h1 .gold-script{font-family:'Cormorant Garamond',serif;font-style:italic;font-we
 .btn-gold:hover{background:var(--gold-rich);}
 .btn-outline{font-family:'Barlow',sans-serif;font-size:11px;font-weight:400;letter-spacing:0.16em;text-transform:uppercase;color:var(--fog);border:0.5px solid rgba(242,236,226,0.35);padding:13px 28px;background:none;cursor:pointer;text-decoration:none;display:inline-block;transition:border-color 0.15s;}
 .btn-outline:hover{border-color:var(--fog);}
+/* Apple's official badge (images/app-store-badge.svg, from developer.apple.com); keep it at least 40px tall */
+.store-badge{display:inline-flex;line-height:0;transition:opacity .2s;}
+.store-badge img{height:44px;width:auto;display:block;}
+.store-badge:hover{opacity:0.85;}
+.footer-badge img{height:40px;}
+.footer-badge{margin-left:auto;} /* badge + links sit together on the right */
 .hero-badge{position:absolute;bottom:2.5rem;right:2.5rem;border:0.5px solid var(--gold-line);background:rgba(6,8,11,0.75);padding:1rem 1.5rem;}
 .badge-num{font-family:'Playfair Display',serif;font-size:32px;color:var(--gold);line-height:1;}
 .badge-txt{font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--fog-dim);margin-top:4px;}
@@ -131,6 +137,17 @@ h2 em{font-style:italic;color:var(--gold);}
 .form-right .sib-sms-input-wrapper{display:flex;gap:8px;}
 .form-right .sib-sms-input-wrapper .entry__field{flex:1;}
 .form-right .sib-sms-tooltip{display:none !important;}
+/* flag picker box Brevo's script builds (white by default) */
+.form-right .sib-sms-select__title{background:#0a0d11 !important;border-radius:0 !important;}
+.form-right .sib-sms-select__title .sib-sms-select__label-text{color:#f2ece2 !important;font-family:'Barlow',sans-serif !important;}
+.form-right .sib-sms-select__title:after{border-top-color:var(--gold) !important;}
+.form-right .sib-sms-select__number-input{background:#0a0d11 !important;border-radius:0 !important;}
+/* Brevo moves the country list to <body> when it opens, so these rules start with body > ul */
+body > ul.sib-sms-select__list{background:#0a0d11 !important;border:1px solid rgba(242,236,226,0.12) !important;border-radius:0 !important;color:var(--fog) !important;overflow-y:auto !important;color-scheme:dark;box-shadow:0 12px 32px rgba(0,0,0,0.45);}
+body > ul.sib-sms-select__list li{background:#0a0d11 !important;border-bottom:1px solid var(--fog-line) !important;padding:10px 14px !important;gap:12px;}
+body > ul.sib-sms-select__list li .sib-sms-select__label-text{color:var(--fog-dim) !important;font-family:'Barlow',sans-serif !important;font-size:14px !important;margin-left:0;}
+body > ul.sib-sms-select__list li:hover,body > ul.sib-sms-select__list li.sib-is-selected{background:var(--gold-dim) !important;}
+body > ul.sib-sms-select__list li:hover .sib-sms-select__label-text,body > ul.sib-sms-select__list li.sib-is-selected .sib-sms-select__label-text{color:var(--fog) !important;}
 .form-right .form__entry{background:transparent !important;}
 .form-right .entry__field{background:transparent !important;}
 .form-right .sib-form-block__button{background:var(--gold) !important;color:var(--ink) !important;font-family:'Barlow',sans-serif !important;font-size:11px !important;font-weight:500 !important;letter-spacing:0.16em !important;text-transform:uppercase !important;padding:14px 28px !important;border-radius:0 !important;border:none !important;cursor:pointer !important;width:100% !important;}
@@ -139,7 +156,7 @@ h2 em{font-style:italic;color:var(--gold);}
 .form-right .sib-text-form-block p{color:rgba(242,236,226,0.2) !important;font-size:10px !important;font-family:'Barlow',sans-serif !important;}
 
 footer{padding:1.5rem 2.5rem;display:flex;align-items:center;justify-content:space-between;border-top:0.5px solid var(--fog-line);flex-wrap:wrap;gap:1rem;}
-.footer-logo{font-family:'Playfair Display',serif;font-size:15px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(242,236,226,0.2);}
+.footer-logo{font-family:'Playfair Display',serif;font-size:20px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(242,236,226,0.2);}
 .footer-links{display:flex;gap:2rem;list-style:none;}
 .footer-links a{font-size:10px;color:rgba(242,236,226,0.25);text-decoration:none;letter-spacing:0.1em;text-transform:uppercase;}
 .footer-links a:hover{color:var(--fog);}
@@ -147,6 +164,12 @@ footer{padding:1.5rem 2.5rem;display:flex;align-items:center;justify-content:spa
 @media(max-width:768px){
   nav{padding:1rem 1.5rem;}
   .nav-links .nav-a{display:none;}
+  /* hero grows with its content on phones, and the "20+" box sits under the buttons instead of on top of them */
+  .hero{height:auto;min-height:600px;display:flex;flex-direction:column;justify-content:center;}
+  .hero-img{position:absolute;inset:0;}
+  .hero-content{position:relative;inset:auto;padding:4rem 2.5rem 2rem;}
+  .hero-ctas{gap:12px;}
+  .hero-badge{position:relative;bottom:auto;right:auto;align-self:flex-start;margin:0 2.5rem 2.5rem;}
   .metrics{grid-template-columns:1fr 1fr;}
   .metric{padding:1.5rem;}
   .photo-strip{grid-template-columns:1fr;height:auto;}
@@ -157,7 +180,9 @@ footer{padding:1.5rem 2.5rem;display:flex;align-items:center;justify-content:spa
   .form-wrap{grid-template-columns:1fr;}
   .form-left{min-height:300px;}
   .how-left,.how-right,.grow-left,.grow-right,.form-right{padding:2.5rem 1.5rem;}
-  footer{padding:1.5rem;}
+  footer{padding:1.5rem 1.5rem 6rem;flex-direction:column;align-items:center;text-align:center;} /* centred rows: logo, badge, links; bottom space keeps links clear of the reCAPTCHA badge */
+  .footer-badge{margin-left:0;}
+  .footer-links{flex-wrap:wrap;justify-content:center;gap:0.75rem 1.5rem;}
 }
 </style>
 </head>
@@ -183,6 +208,7 @@ footer{padding:1.5rem 2.5rem;display:flex;align-items:center;justify-content:spa
     <div class="hero-ctas">
       <a class="btn-gold" href="#access">Request Early Access</a>
       <a class="btn-outline" href="#how">How it works</a>
+      <a class="store-badge" href="https://apps.apple.com/us/app/crew-support/id1616109108" target="_blank" rel="noopener"><img src="images/app-store-badge.svg" alt="Download on the App Store" width="132" height="44"></a>
     </div>
   </div>
   <div class="hero-badge">
@@ -343,6 +369,7 @@ footer{padding:1.5rem 2.5rem;display:flex;align-items:center;justify-content:spa
 
 <footer>
   <div class="footer-logo">CrewSupport</div>
+  <a class="store-badge footer-badge" href="https://apps.apple.com/us/app/crew-support/id1616109108" target="_blank" rel="noopener"><img src="images/app-store-badge.svg" alt="Download on the App Store" width="120" height="40"></a>
   <ul class="footer-links">
     <li><a href="contact/index.html">Contact</a></li>
     <li><a href="/legal/legal/disclaimer/">Disclaimer</a></li>
