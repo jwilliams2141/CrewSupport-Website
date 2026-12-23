@@ -21,25 +21,19 @@
 
 The site expects these existing files: `images/hero.webp`, `images/Pilot.webp`, and the pages under `legal/legal/terms/`, `legal/legal/privacy/` and `legal/legal/disclaimer/`.
 
-## 2. Connect the contact form (before going live)
-Recommended: Formspree (free tier, sends each message to your inbox).
-1. Sign up at formspree.io, create a form, and copy its endpoint (https://formspree.io/f/xxxxxxx).
-2. Paste it into `contactAction` in `assets/config.js`.
-3. Add your support email to `supportEmail` so it shows on the Contact page.
+## 2. Forms (already connected)
+The contact form and the Updates signup already post to your existing Brevo forms,
+and support@crewsupport.net shows on the Contact page. To change any of them, edit
+`supportEmail`, `contactAction` or `newsletterAction` in `assets/config.js`.
+After going live, send one test message and one test signup and check they arrive in Brevo.
 
-## 3. Connect the newsletter signup to Brevo
-1. In Brevo: Contacts > Forms > create a subscription form with just EMAIL.
-2. Share > Embed: copy the URL inside `action="..."` (https://xxxx.sibforms.com/serve/...).
-3. Paste it into `newsletterAction` in `assets/config.js`.
-Everyone who signs up lands in your Brevo list for broadcast emails.
-
-## 4. Add a tutorial video
+## 3. Add a tutorial video
 1. Upload the video to YouTube (Unlisted is fine).
 2. Copy the ID after `v=` in its link.
 3. Paste it into the matching `id: ''` in `assets/config.js`. Add new entries by copying a line.
 
-## 5. Post an update
+## 4. Post an update
 Add a line at the top of `updates` in `assets/config.js` with a date, title and text.
 
-## 6. When Android is live
+## 5. When Android is live
 Paste the Google Play link into `googlePlay`. The "Android coming soon" labels turn into buttons.
