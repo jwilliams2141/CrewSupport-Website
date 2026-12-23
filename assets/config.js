@@ -35,7 +35,7 @@ window.CS = {
     { id: '', topic: 'operators', title: 'Offer a seat and confirm your crew', blurb: 'Offer one seat to several people, agree the day rate and confirm who you want.' },
     { id: '', topic: 'crew',      title: 'Build your crew profile', blurb: 'Ratings, flight hours, training, languages and passport status.' },
     { id: '', topic: 'crew',      title: 'Set your availability', blurb: 'Choose your dates and airports so the right operators can find you.' },
-    { id: '', topic: 'crew',      title: 'Accept invitations and recommend crew', blurb: 'Respond to trip invitations and recommend members you have worked with.' }
+    { id: '', topic: 'crew',      title: 'Accept, decline or negotiate trip requests', blurb: 'Respond to trip requests, propose a new day rate, and recommend members you have worked with.' }
   ],
 
   // ---- Announcements (Updates page + home page) ----
