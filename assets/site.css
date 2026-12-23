@@ -1,6 +1,6 @@
 /* Crew Support — site styles (v2, "night flight") */
 :root{
-  --fh:-apple-system,BlinkMacSystemFont,'SF Pro Display',Inter,'Segoe UI',Roboto,sans-serif;
+  --fh:Manrope,-apple-system,BlinkMacSystemFont,'SF Pro Display',Inter,'Segoe UI',Roboto,sans-serif;
   --fb:-apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,'Segoe UI',Roboto,sans-serif;
   --fm:'SF Mono',ui-monospace,Menlo,'JetBrains Mono',Consolas,monospace;
   --bg:#07080A;--bg2:#0B0D10;--panel:#0F1114;--glass:rgba(255,255,255,.035);
@@ -13,11 +13,11 @@ html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--fb);overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:var(--gold2);text-underline-offset:3px}a:hover{color:#E0C895}
 img{max-width:100%;display:block}
-h1,h2,h3{font-family:var(--fh);font-weight:600;line-height:1.04;letter-spacing:-.028em;margin:0}
+h1,h2,h3{font-family:var(--fh);font-weight:700;line-height:1.06;letter-spacing:-.03em;margin:0}
 h1{font-size:clamp(44px,6.6vw,92px);font-weight:600}
 h2{font-size:clamp(34px,4.6vw,60px)}
 h3{font-size:clamp(22px,2.2vw,28px);letter-spacing:-.018em}
-h1 em,h2 em,h3 em{font-style:normal;color:var(--gold2)}
+h1 em,h2 em,h3 em{font-style:normal;color:var(--gold)}
 p{margin:0 0 14px}
 :focus-visible{outline:2px solid var(--gold2);outline-offset:3px;border-radius:6px}
 ::selection{background:var(--gold);color:#000}
@@ -153,8 +153,8 @@ input[type=range]{width:100%;accent-color:var(--gold);min-height:32px}
 @media(max-width:820px){.fp-steps{grid-template-columns:minmax(0,1fr)}.fp-line,.fp-prog,.fp-plane{display:none}.wpt{padding:0 0 0 34px}.wpt::before{top:6px}}
 
 /* big statement */
-.statement{font:600 clamp(30px,4.2vw,56px)/1.12 var(--fh);letter-spacing:-.028em;max-width:22ch}
-.statement em{font-style:normal;color:var(--gold2)}
+.statement{font:700 clamp(30px,4.2vw,56px)/1.12 var(--fh);letter-spacing:-.03em;max-width:22ch}
+.statement em{font-style:normal;color:var(--gold)}
 
 /* videos */
 .vids{display:grid;gap:24px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
