@@ -164,12 +164,12 @@ if (pi) {
   const draw = () => {
     const [name, crew] = D[st.ap];
     const m = crew.filter(c => (st.role === 'all' || (st.role === 'p') === (c[0] === 'P')) && c[3] <= st.r).sort((a, b) => a[3] - b[3]);
-    $('#pi-dots').innerHTML = m.map(c => `<i style="left:${Math.min(97, Math.max(4, c[3] / st.r * 100))}%;--c:${c[0] === 'P' ? '#E6CB8E' : '#8FB3D9'}"></i>`).join('');
+    $('#pi-dots').innerHTML = m.map(c => `<i style="left:${Math.min(97, Math.max(4, c[3] / st.r * 100))}%;--c:${c[0] === 'P' ? '#D1B47C' : '#8FB3D9'}"></i>`).join('');
     $('#pi-apt').textContent = st.ap; $('#pi-r').textContent = st.r; $('#pi-r2').textContent = st.r;
     $('#pi-half').textContent = Math.round(st.r / 2) + ' mi'; $('#pi-max').textContent = st.r + ' mi';
     $('#pi-name').textContent = name; $('#pi-n').textContent = m.length;
     $('#pi-list').innerHTML = m.slice(0, 4).map(c => {
-      const ini = c[0] === 'F' ? 'FA' : c[1] === 'Captain' ? 'CA' : 'FO', col = c[0] === 'P' ? '#E6CB8E' : '#8FB3D9';
+      const ini = c[0] === 'F' ? 'FA' : c[1] === 'Captain' ? 'CA' : 'FO', col = c[0] === 'P' ? '#D1B47C' : '#8FB3D9';
       return `<div class="mrow"><span class="ini" style="color:${col};border-color:${col}">${ini}</span><div style="flex:1"><div>${c[1]}</div><div class="mut small">${c[2]}</div></div>
         <div style="text-align:right"><div class="mi">${c[3] < 5 ? 'Under 5 mi' : '~' + c[3] + ' mi'}</div><div class="small" style="color:${c[4] ? 'var(--ok)' : 'var(--mut)'}">${c[4] ? 'Available' : 'Available soon'}</div></div></div>`;
     }).join('') || '<div class="mrow mut">No matches in this radius. Widen the search.</div>';
