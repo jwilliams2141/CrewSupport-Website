@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutorials | Crew Support</title>
+<meta name="claude:search" content="A video tutorial library for the Crew Support app, filterable by topic and searchable, with a pop-up player.">
+<meta name="description" content="Video tutorials for the Crew Support app: getting started, creating trips and inviting crew, and setting up your crew profile.">
+<meta property="og:title" content="Tutorials | Crew Support">
+<meta property="og:description" content="Video tutorials for the Crew Support app: getting started, creating trips and inviting crew, and setting up your crew profile.">
+<meta property="og:image" content="https://crewsupport.net/images/hero.webp">
+<meta name="theme-color" content="#07080A">
+<link rel="icon" href="images/logo.png">
+<link rel="apple-touch-icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header class="hdr"><div class="wrap">
+<a class="logo" href="index.html" aria-label="Crew Support home"><img src="images/logo.png" alt="Crew Support" width="58" height="58"></a>
+<nav class="nav" aria-label="Main"><a href="index.html">Home</a><a href="platform.html">Platform</a><a href="tutorials.html" aria-current="page">Tutorials</a><a href="faq.html">FAQ</a><a href="updates.html">Updates</a><a href="contact.html">Contact</a></nav>
+<a class="btn btn-gold" data-appstore href="#">Download the app</a>
+<button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+<main>
+
+<section class="page-hero"><div class="wrap rv">
+<p class="label">Tutorials</p>
+<h1>Learn Crew Support <em>in minutes.</em></h1>
+<p class="lead">Short videos for every part of the app, from building your profile to confirming your first crew.</p>
+</div></section>
+<section style="padding-top:64px"><div class="wrap">
+<div class="row" style="justify-content:space-between;margin-bottom:40px;align-items:flex-end">
+<div class="row" style="gap:8px"><button class="pill" data-topic="all" aria-pressed="true">All</button><button class="pill" data-topic="start" aria-pressed="false">Getting started</button><button class="pill" data-topic="operators" aria-pressed="false">For operators</button><button class="pill" data-topic="crew" aria-pressed="false">For crew</button></div>
+<label style="flex:0 1 340px"><span class="mut small">Search tutorials</span><input id="vsearch" type="search" placeholder="e.g. availability"></label>
+</div>
+<div class="vids" id="videos"></div>
+<div class="note" style="margin-top:64px">The app's Help Center has these videos too. Can't find what you need? Read the <a href="faq.html">FAQ</a> or <a href="contact.html">message us</a>.</div>
+</div></section>
+<div class="modal" id="vmodal" role="dialog" aria-modal="true" aria-labelledby="vtitle"><div class="modal-box">
+<div class="modal-bar"><h3 id="vtitle"></h3><button id="vclose" class="btn btn-line" type="button">Close</button></div>
+<iframe id="vframe" title="Tutorial video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen src="about:blank"></iframe>
+</div></div>
+</main>
+<footer class="ftr"><div class="wrap">
+<div class="ftr-top">
+<div class="news">
+<a class="logo" href="index.html" aria-label="Crew Support home"><img src="images/logo.png" alt="Crew Support" width="58" height="58"></a>
+<p class="mut" style="margin:22px 0 18px;font-size:15px">Launch news, new features and new tutorials, straight to your inbox.</p>
+<a class="btn btn-line" href="updates.html#subscribe">Get updates</a>
+</div>
+<div class="ftr-cols">
+<div><h4>Platform</h4><ul><li><a href="platform.html">How it works</a></li><li><a href="tutorials.html">Tutorials</a></li><li><a href="faq.html">FAQ</a></li><li><a href="#" data-appstore>App Store</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="updates.html">Updates</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="legal/legal/terms/">Terms of Use</a></li><li><a href="legal/legal/privacy/">Privacy Policy</a></li><li><a href="legal/legal/disclaimer/">Disclaimer</a></li></ul></div>
+</div>
+</div>
+<div class="ftr-bot"><span>&copy; <span data-year>2026</span> Crew Support LLC. All rights reserved.</span><span>Crew Support is a technology platform. It does not employ crew or operate aircraft.</span></div>
+</div></footer>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
