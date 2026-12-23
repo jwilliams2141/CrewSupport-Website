@@ -1,397 +1,145 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Private crew coordination. On demand. In proximity. Request early access to Crew Support.">
-<title>Crew Support — Early Access</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;1,300;1,600&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
-<style>
-@font-face{font-display:block;font-family:Roboto;src:url(https://assets.brevo.com/font/Roboto/Latin/normal/normal/7529907e9eaf8ebb5220c5f9850e3811.woff2) format("woff2")}
-@font-face{font-display:fallback;font-family:Roboto;font-weight:600;src:url(https://assets.brevo.com/font/Roboto/Latin/medium/normal/6e9caeeafb1f3491be3e32744bc30440.woff2) format("woff2")}
-@font-face{font-display:fallback;font-family:Roboto;font-weight:700;src:url(https://assets.brevo.com/font/Roboto/Latin/bold/normal/3ef7cf158f310cf752d5ad08cd0e7e60.woff2) format("woff2")}
-:where(.sib-form-message-panel){display:none;}
-#sib-container input::placeholder{font-family:Helvetica,sans-serif;text-align:left;color:#c0ccda;}
-#sib-container textarea::placeholder{font-family:Helvetica,sans-serif;text-align:left;color:#c0ccda;}
-#sib-container a{text-decoration:underline;color:#2BB2FC;}
-
-*{margin:0;padding:0;box-sizing:border-box;}
-:root{
-  --ink:#06080b;
-  --fog:#f2ece2;
-  --fog-dim:rgba(242,236,226,0.55);
-  --fog-line:rgba(242,236,226,0.1);
-  --gold:#c9a24a;
-  --gold-rich:#e2b85a;
-  --gold-dim:rgba(201,162,74,0.15);
-  --gold-line:rgba(201,162,74,0.3);
-}
-html{scroll-behavior:smooth;}
-body{background:var(--ink);color:var(--fog);font-family:'Barlow',sans-serif;font-weight:300;}
-
-nav{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 2.5rem;background:rgba(6,8,11,0.96);border-bottom:0.5px solid var(--fog-line);position:sticky;top:0;z-index:100;}
-.logo{font-family:'Playfair Display',serif;font-size:19px;letter-spacing:0.12em;text-transform:uppercase;color:var(--fog);}
-.logo span{color:var(--gold);}
-.nav-links{display:flex;align-items:center;gap:2.5rem;}
-.nav-a{font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--fog-dim);text-decoration:none;}
-.nav-badge{font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);border:0.5px solid var(--gold-line);padding:6px 14px;background:var(--gold-dim);}
-
-.hero{position:relative;height:600px;overflow:hidden;border-bottom:0.5px solid var(--fog-line);}
-.hero-img{width:100%;height:100%;object-fit:cover;object-position:center 55%;filter:brightness(0.35);}
-.hero-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(6,8,11,0.82) 45%,rgba(6,8,11,0.05) 100%);}
-.hero-content{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:4rem 2.5rem;max-width:660px;}
-.hero-eye{font-size:10px;letter-spacing:0.26em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;display:flex;align-items:center;gap:12px;}
-.hero-eye::before{content:'';width:28px;height:0.5px;background:var(--gold);}
-h1{font-family:'Playfair Display',serif;font-size:clamp(40px,6vw,72px);font-weight:400;line-height:1.08;color:var(--fog);margin-bottom:1.5rem;letter-spacing:0.01em;}
-h1 .gold-script{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;color:var(--gold);font-size:1.12em;letter-spacing:0.03em;}
-.hero-sub{font-size:15px;line-height:1.8;color:rgba(242,236,226,0.62);margin-bottom:2.5rem;max-width:480px;letter-spacing:0.02em;}
-.hero-ctas{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;}
-.btn-gold{background:var(--gold);color:var(--ink);font-family:'Barlow',sans-serif;font-size:11px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;padding:14px 28px;border:none;cursor:pointer;transition:background 0.15s;text-decoration:none;display:inline-block;}
-.btn-gold:hover{background:var(--gold-rich);}
-.btn-outline{font-family:'Barlow',sans-serif;font-size:11px;font-weight:400;letter-spacing:0.16em;text-transform:uppercase;color:var(--fog);border:0.5px solid rgba(242,236,226,0.35);padding:13px 28px;background:none;cursor:pointer;text-decoration:none;display:inline-block;transition:border-color 0.15s;}
-.btn-outline:hover{border-color:var(--fog);}
-/* Apple's official badge (images/app-store-badge.svg, from developer.apple.com); keep it at least 40px tall */
-.store-badge{display:inline-flex;line-height:0;transition:opacity .2s;}
-.store-badge img{height:44px;width:auto;display:block;}
-.store-badge:hover{opacity:0.85;}
-.footer-badge img{height:40px;}
-.footer-badge{margin-left:auto;} /* badge + links sit together on the right */
-.hero-badge{position:absolute;bottom:2.5rem;right:2.5rem;border:0.5px solid var(--gold-line);background:rgba(6,8,11,0.75);padding:1rem 1.5rem;}
-.badge-num{font-family:'Playfair Display',serif;font-size:32px;color:var(--gold);line-height:1;}
-.badge-txt{font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--fog-dim);margin-top:4px;}
-
-.metrics{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:0.5px solid var(--fog-line);}
-.metric{padding:2rem 2.5rem;border-right:0.5px solid var(--fog-line);}
-.metric:last-child{border-right:none;}
-.metric-num{font-family:'Playfair Display',serif;font-size:36px;font-weight:400;color:var(--gold);line-height:1;margin-bottom:6px;}
-.metric-lbl{font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--fog-dim);}
-
-.photo-strip{display:grid;grid-template-columns:1fr 1fr 1fr;height:320px;border-bottom:0.5px solid var(--fog-line);}
-.photo-cell{position:relative;overflow:hidden;}
-.photo-cell img{width:100%;height:100%;object-fit:cover;filter:brightness(0.42);transition:filter 0.4s;}
-.photo-cell:hover img{filter:brightness(0.58);}
-.photo-cell-inner{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:1.5rem;background:linear-gradient(to top,rgba(6,8,11,0.82) 0%,transparent 60%);}
-.photo-tag{font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;opacity:0.9;}
-.photo-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:400;color:var(--fog);line-height:1.2;}
-
-.grow{display:grid;grid-template-columns:1fr 1fr;border-bottom:0.5px solid var(--fog-line);}
-.grow-left{padding:4rem 2.5rem;border-right:0.5px solid var(--fog-line);}
-.grow-right{padding:4rem 2.5rem;background:#0a0d11;display:flex;flex-direction:column;justify-content:center;}
-.section-eye{font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;opacity:0.85;}
-h2{font-family:'Playfair Display',serif;font-size:30px;font-weight:400;color:var(--fog);line-height:1.2;margin-bottom:1rem;letter-spacing:0.01em;}
-h2 em{font-style:italic;color:var(--gold);}
-.grow-body{font-size:14px;line-height:1.9;color:var(--fog-dim);margin-bottom:1.5rem;}
-.grow-body strong{color:var(--fog);font-weight:500;}
-.pull-quote{border-left:2px solid var(--gold);padding:1.25rem 1.5rem;margin:1.5rem 0;background:rgba(201,162,74,0.06);}
-.pull-quote p{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:20px;line-height:1.5;color:var(--fog);letter-spacing:0.02em;}
-.pull-quote p em{color:var(--gold);font-style:normal;}
-.capability-list{display:flex;flex-direction:column;}
-.cap-item{display:grid;grid-template-columns:32px 1fr;gap:1rem;padding:1.25rem 0;border-bottom:0.5px solid var(--fog-line);align-items:start;}
-.cap-item:last-child{border-bottom:none;}
-.cap-icon{color:var(--gold);font-size:16px;padding-top:2px;opacity:0.8;}
-.cap-title{font-size:13px;font-weight:500;color:var(--fog);letter-spacing:0.04em;margin-bottom:4px;}
-.cap-desc{font-size:12px;color:var(--fog-dim);line-height:1.7;}
-
-.how{display:grid;grid-template-columns:380px 1fr;border-bottom:0.5px solid var(--fog-line);}
-.how-left{padding:4rem 2.5rem;border-right:0.5px solid var(--fog-line);background:#0a0d11;}
-.how-right{padding:4rem 2.5rem;}
-.how-body{font-size:13px;line-height:1.85;color:var(--fog-dim);margin-bottom:2rem;}
-.steps{display:flex;flex-direction:column;}
-.step{display:grid;grid-template-columns:48px 1fr;gap:1rem;padding:1.5rem 0;border-bottom:0.5px solid var(--fog-line);align-items:start;}
-.step:last-child{border-bottom:none;}
-.step-n{font-family:'Playfair Display',serif;font-size:22px;color:var(--gold);opacity:0.5;line-height:1;}
-.step-title{font-size:13px;font-weight:500;color:var(--fog);letter-spacing:0.04em;margin-bottom:5px;}
-.step-desc{font-size:12px;color:var(--fog-dim);line-height:1.7;}
-
-.roles{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:0.5px solid var(--fog-line);}
-.role{padding:2.5rem 2rem;border-right:0.5px solid var(--fog-line);transition:background 0.2s;}
-.role:last-child{border-right:none;}
-.role:hover{background:#0d1015;}
-.role-name{font-family:'Playfair Display',serif;font-size:18px;font-weight:400;color:var(--fog);margin-bottom:8px;}
-.role-desc{font-size:12px;color:var(--fog-dim);line-height:1.7;}
-
-.form-wrap{display:grid;grid-template-columns:1fr 1fr;border-bottom:0.5px solid var(--fog-line);}
-.form-left{position:relative;overflow:hidden;min-height:500px;}
-.form-left img{width:100%;height:100%;object-fit:cover;filter:brightness(0.28);}
-.form-left-overlay{position:absolute;inset:0;padding:3rem 2.5rem;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(to top,rgba(6,8,11,0.92) 35%,transparent 100%);}
-.form-left-title{font-family:'Playfair Display',serif;font-size:28px;color:var(--fog);margin-bottom:1rem;line-height:1.2;}
-.form-left-title em{font-style:italic;color:var(--gold);}
-.trust-items{display:flex;flex-direction:column;gap:10px;}
-.trust-item{font-size:11px;color:rgba(242,236,226,0.5);display:flex;align-items:center;gap:10px;letter-spacing:0.04em;}
-.trust-item::before{content:'';width:5px;height:5px;background:var(--gold);border-radius:50%;flex-shrink:0;}
-.form-right{padding:3rem 2.5rem;background:#0a0d11;}
-.form-eye{font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;opacity:0.85;}
-
-/* Override Brevo form styles to match our dark theme */
-.form-right .sib-form{background:transparent !important;text-align:left !important;padding:0 !important;}
-.form-right #sib-container{background:transparent !important;border:none !important;border-radius:0 !important;max-width:100% !important;text-align:left !important;}
-.form-right .input{background:#0a0d11 !important;border:1px solid rgba(242,236,226,0.12) !important;color:#f2ece2 !important;font-family:'Barlow',sans-serif !important;font-size:13px !important;padding:13px 16px !important;border-radius:0 !important;width:100% !important;-webkit-appearance:none !important;appearance:none !important;}
-.form-right .input:focus{border-color:var(--gold-line) !important;outline:none !important;background:#0a0d11 !important;}
-.form-right input.input{background:#0a0d11 !important;color:#f2ece2 !important;}
-.form-right select.input{background:#0a0d11 !important;color:#f2ece2 !important;}
-.form-right input.input::placeholder{color:rgba(242,236,226,0.3) !important;}
-.form-right #sib-container input{background:#0a0d11 !important;color:#f2ece2 !important;border:1px solid rgba(242,236,226,0.12) !important;}
-.form-right #sib-container select{background:#0a0d11 !important;color:#f2ece2 !important;border:1px solid rgba(242,236,226,0.12) !important;}
-.form-right #sib-container input::placeholder{color:rgba(242,236,226,0.3) !important;}
-.form-right .sib-sms-input-wrapper{display:flex;gap:8px;}
-.form-right .sib-sms-input-wrapper .entry__field{flex:1;}
-.form-right .sib-sms-tooltip{display:none !important;}
-/* flag picker box Brevo's script builds (white by default) */
-.form-right .sib-sms-select__title{background:#0a0d11 !important;border-radius:0 !important;}
-.form-right .sib-sms-select__title .sib-sms-select__label-text{color:#f2ece2 !important;font-family:'Barlow',sans-serif !important;}
-.form-right .sib-sms-select__title:after{border-top-color:var(--gold) !important;}
-.form-right .sib-sms-select__number-input{background:#0a0d11 !important;border-radius:0 !important;}
-/* Brevo moves the country list to <body> when it opens, so these rules start with body > ul */
-body > ul.sib-sms-select__list{background:#0a0d11 !important;border:1px solid rgba(242,236,226,0.12) !important;border-radius:0 !important;color:var(--fog) !important;overflow-y:auto !important;color-scheme:dark;box-shadow:0 12px 32px rgba(0,0,0,0.45);}
-body > ul.sib-sms-select__list li{background:#0a0d11 !important;border-bottom:1px solid var(--fog-line) !important;padding:10px 14px !important;gap:12px;}
-body > ul.sib-sms-select__list li .sib-sms-select__label-text{color:var(--fog-dim) !important;font-family:'Barlow',sans-serif !important;font-size:14px !important;margin-left:0;}
-body > ul.sib-sms-select__list li:hover,body > ul.sib-sms-select__list li.sib-is-selected{background:var(--gold-dim) !important;}
-body > ul.sib-sms-select__list li:hover .sib-sms-select__label-text,body > ul.sib-sms-select__list li.sib-is-selected .sib-sms-select__label-text{color:var(--fog) !important;}
-.form-right .form__entry{background:transparent !important;}
-.form-right .entry__field{background:transparent !important;}
-.form-right .sib-form-block__button{background:var(--gold) !important;color:var(--ink) !important;font-family:'Barlow',sans-serif !important;font-size:11px !important;font-weight:500 !important;letter-spacing:0.16em !important;text-transform:uppercase !important;padding:14px 28px !important;border-radius:0 !important;border:none !important;cursor:pointer !important;width:100% !important;}
-.form-right .sib-form-block__button:hover{background:var(--gold-rich) !important;}
-.form-right .entry__label{color:var(--fog) !important;font-family:'Barlow',sans-serif !important;font-size:11px !important;}
-.form-right .sib-text-form-block p{color:rgba(242,236,226,0.2) !important;font-size:10px !important;font-family:'Barlow',sans-serif !important;}
-
-footer{padding:1.5rem 2.5rem;display:flex;align-items:center;justify-content:space-between;border-top:0.5px solid var(--fog-line);flex-wrap:wrap;gap:1rem;}
-.footer-logo{font-family:'Playfair Display',serif;font-size:20px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(242,236,226,0.2);}
-.footer-links{display:flex;gap:2rem;list-style:none;}
-.footer-links a{font-size:10px;color:rgba(242,236,226,0.25);text-decoration:none;letter-spacing:0.1em;text-transform:uppercase;}
-.footer-links a:hover{color:var(--fog);}
-
-@media(max-width:768px){
-  nav{padding:1rem 1.5rem;}
-  .nav-links .nav-a{display:none;}
-  /* hero grows with its content on phones, and the "20+" box sits under the buttons instead of on top of them */
-  .hero{height:auto;min-height:600px;display:flex;flex-direction:column;justify-content:center;}
-  .hero-img{position:absolute;inset:0;}
-  .hero-content{position:relative;inset:auto;padding:4rem 2.5rem 2rem;}
-  .hero-ctas{gap:12px;}
-  .hero-badge{position:relative;bottom:auto;right:auto;align-self:flex-start;margin:0 2.5rem 2.5rem;}
-  .metrics{grid-template-columns:1fr 1fr;}
-  .metric{padding:1.5rem;}
-  .photo-strip{grid-template-columns:1fr;height:auto;}
-  .photo-cell{height:240px;}
-  .grow{grid-template-columns:1fr;}
-  .how{grid-template-columns:1fr;}
-  .roles{grid-template-columns:1fr 1fr;}
-  .form-wrap{grid-template-columns:1fr;}
-  .form-left{min-height:300px;}
-  .how-left,.how-right,.grow-left,.grow-right,.form-right{padding:2.5rem 1.5rem;}
-  footer{padding:1.5rem 1.5rem 6rem;flex-direction:column;align-items:center;text-align:center;} /* centred rows: logo, badge, links; bottom space keeps links clear of the reCAPTCHA badge */
-  .footer-badge{margin-left:0;}
-  .footer-links{flex-wrap:wrap;justify-content:center;gap:0.75rem 1.5rem;}
-}
-</style>
+<title>Crew Support | The private network for professional crew</title>
+<meta name="claude:search" content="The home page of Crew Support, a private aviation crew network. It has a full-screen jet photo, a split-flap departures board of sample trips, an interactive proximity preview of sample crew by distance, panels for operators and crew, a scroll-animated flight path and privacy points. Black and gold.">
+<meta name="description" content="Find private aviation pilots and flight attendants near your aircraft with the CrewSync Proximity Network. Discreet, reviewed, and now on the App Store.">
+<meta property="og:title" content="Crew Support | The private network for professional crew">
+<meta property="og:description" content="Find private aviation pilots and flight attendants near your aircraft with the CrewSync Proximity Network. Discreet, reviewed, and now on the App Store.">
+<meta property="og:image" content="https://crewsupport.net/images/hero.webp">
+<meta name="theme-color" content="#07080A">
+<link rel="icon" href="images/logo.png">
+<link rel="apple-touch-icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<header class="hdr"><div class="wrap">
+<a class="logo" href="index.html" aria-label="Crew Support home"><img src="images/logo.png" alt="Crew Support" width="58" height="58"></a>
+<nav class="nav" aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="platform.html">Platform</a><a href="tutorials.html">Tutorials</a><a href="faq.html">FAQ</a><a href="updates.html">Updates</a><a href="contact.html">Contact</a></nav>
+<a class="btn btn-gold" data-appstore href="#">Download the app</a>
+<button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+<main>
 
-<nav>
-  <div class="logo">CREW<span>SUPPORT</span></div>
-  <div class="nav-links">
-    <a class="nav-a" href="#how">How it works</a>
-    <a class="nav-a" href="#access">Join</a>
-    <a class="nav-a" href="contact/index.html">Contact</a>
-    <span class="nav-badge">Private Beta</span>
-  </div>
-</nav>
-
-<section class="hero">
-  <img class="hero-img" src="images/hero.webp" alt="Private jet">
-  <div class="hero-overlay"></div>
-  <div class="hero-content">
-    <div class="hero-eye">Proximity Intelligence</div>
-    <h1>The private network<br>for <span class="gold-script">professional crew.</span></h1>
-    <p class="hero-sub">On demand. In proximity. A closed coordination layer that connects operators and crew by location and readiness — not public boards, not broadcast requests.</p>
-    <div class="hero-ctas">
-      <a class="btn-gold" href="#access">Request Early Access</a>
-      <a class="btn-outline" href="#how">How it works</a>
-      <a class="store-badge" href="https://apps.apple.com/us/app/crew-support/id1616109108" target="_blank" rel="noopener"><img src="images/app-store-badge.svg" alt="Download on the App Store" width="132" height="44"></a>
-    </div>
-  </div>
-  <div class="hero-badge">
-    <div class="badge-num">20+</div>
-    <div class="badge-txt">Crew in range</div>
-  </div>
-</section>
-
-<div class="metrics">
-  <div class="metric"><div class="metric-num">100%</div><div class="metric-lbl">Private Network</div></div>
-  <div class="metric"><div class="metric-num">0</div><div class="metric-lbl">Public Broadcasts</div></div>
-  <div class="metric"><div class="metric-num">Live</div><div class="metric-lbl">Availability Sync</div></div>
-  <div class="metric"><div class="metric-num">Beta</div><div class="metric-lbl">Invite Only</div></div>
+<section class="hero"><div class="hero-bg" aria-hidden="true"></div><div class="wrap hero-grid">
+<div class="rv">
+<p class="label">Now on the App Store</p>
+<h1>The private network for <em>professional crew.</em></h1>
+<p class="lead">Find pilots and flight attendants close to your aircraft, see who is available, and invite the right crew without broadcasting a single request.</p>
+<div class="row"><a class="appbtn" data-appstore href="#"><svg viewBox="0 0 384 512" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span><small>Download on the</small>App Store</span></a><span data-play></span></div>
+<div class="hero-meta"><span>Every member reviewed</span><span>Distance, never position</span><span>Free for crew</span></div>
 </div>
-
-<div class="photo-strip">
-  <div class="photo-cell">
-    <img src="https://images.unsplash.com/photo-1474302770737-173ee21bab63?w=800&q=80" alt="Private jet exterior">
-    <div class="photo-cell-inner">
-      <div class="photo-tag">Operators</div>
-      <div class="photo-title">Fill gaps before<br>they become problems</div>
-    </div>
-  </div>
-  <div class="photo-cell">
-    <img src="images/Pilot.webp" alt="Gulfstream pilot in cockpit">
-    <div class="photo-cell-inner">
-      <div class="photo-tag">Pilots</div>
-      <div class="photo-title">Matched by proximity,<br>not who posted first</div>
-    </div>
-  </div>
-  <div class="photo-cell">
-    <img src="images/cabincrew.webp" alt="Private jet red carpet service">
-    <div class="photo-cell-inner">
-      <div class="photo-tag">Cabin Crew</div>
-      <div class="photo-title">Available and in range.<br>No public profile needed</div>
-    </div>
-  </div>
+<div class="glass board rv" id="board">
+<div class="board-top"><div class="board-title"><span class="live" aria-hidden="true"></span>Trips on the network</div><span class="tag">Illustrative sample</span></div>
+<div class="board-scroll"><table aria-label="Sample trips being crewed">
+<thead><tr><th scope="col">Time</th><th scope="col">From</th><th scope="col">To</th><th scope="col">Aircraft</th><th scope="col">Crew</th></tr></thead>
+<tbody></tbody></table></div>
+<div class="board-foot"><span>Matched by CrewSync Proximity Network</span><a href="#crewsync">See how matching works</a></div>
 </div>
+</div></section>
 
-<div class="grow">
-  <div class="grow-left">
-    <div class="section-eye">Your network, amplified</div>
-    <h2>Don't replace your network.<br><em>See it clearly.</em></h2>
-    <p class="grow-body">The crew you trust didn't go anywhere. Crew Support doesn't ask you to start over — it gives you a <strong>layer of visibility you never had before.</strong></p>
-    <div class="pull-quote">
-      <p>Now you can see <em>who's nearby, who's available,</em> and who's ready — before you spend time making calls to find out.</p>
-    </div>
-    <p class="grow-body">Your existing relationships stay intact. What changes is your ability to see the full picture of where your network stands, in real time, before you ever have to ask.</p>
-  </div>
-  <div class="grow-right">
-    <div class="section-eye">What you gain</div>
-    <div class="capability-list">
-      <div class="cap-item">
-        <div class="cap-icon">◎</div>
-        <div>
-          <div class="cap-title">See who's in range before you reach out</div>
-          <div class="cap-desc">Know who in your network is geographically positioned and available — without making a single call to find out.</div>
-        </div>
-      </div>
-      <div class="cap-item">
-        <div class="cap-icon">◎</div>
-        <div>
-          <div class="cap-title">Stop wasting time on dead ends</div>
-          <div class="cap-desc">No more working down a list only to discover nobody is nearby. Proximity intelligence shows you the picture first.</div>
-        </div>
-      </div>
-      <div class="cap-item">
-        <div class="cap-icon">◎</div>
-        <div>
-          <div class="cap-title">Grow beyond who you already know</div>
-          <div class="cap-desc">When your network doesn't have coverage, the platform surfaces qualified crew in range — privately, without broadcast.</div>
-        </div>
-      </div>
-      <div class="cap-item">
-        <div class="cap-icon">◎</div>
-        <div>
-          <div class="cap-title">Your relationships stay yours</div>
-          <div class="cap-desc">Crew Support adds intelligence to how you work — it doesn't replace the trust you've already built.</div>
-        </div>
-      </div>
-    </div>
-  </div>
+<div class="marq" aria-label="Aircraft crewed on the network"><div class="marq-track"><span>Gulfstream G650</span><span>G650ER</span><span>G700</span><span>G800</span><span>Global 6500</span><span>Global 7500</span><span>Global 8000</span><span>Falcon 7X</span><span>Falcon 8X</span><span>Falcon 6X</span><span>Challenger 650</span><span>Challenger 3500</span><span>Citation Longitude</span><span>Embraer Praetor 600</span><span>Gulfstream G650</span><span>G650ER</span><span>G700</span><span>G800</span><span>Global 6500</span><span>Global 7500</span><span>Global 8000</span><span>Falcon 7X</span><span>Falcon 8X</span><span>Falcon 6X</span><span>Challenger 650</span><span>Challenger 3500</span><span>Citation Longitude</span><span>Embraer Praetor 600</span></div></div>
+
+<section id="crewsync"><div class="wrap split">
+<div class="rv" style="flex:1 1 400px">
+<p class="label">CrewSync Proximity Network</p>
+<h2>See who's close. <em>Before you call anyone.</em></h2>
+<p class="lead" style="margin-top:22px">Our matching engine finds crew who fit the trip by type rating, experience and availability, then ranks them by relevance or by distance from the trip airport.</p>
+<p class="mut" style="margin-top:18px;max-width:560px">Distance comes from each member's chosen availability airport, their profile location, or their current location if they turn it on. Other members only ever see miles.</p>
+<p style="margin-top:28px"><a class="btn btn-line" href="platform.html">Explore the platform</a></p>
 </div>
-
-<div class="how" id="how">
-  <div class="how-left">
-    <div class="section-eye">How it works</div>
-    <h2>Built around <em>where you are,</em> not only who you know.</h2>
-    <p class="how-body">Crew Support uses proximity intelligence to surface the right crew at the right moment — privately, without exposure risk, and without the scramble of last-minute public postings.</p>
-    <a class="btn-gold" href="#access">Join the network</a>
-  </div>
-  <div class="how-right">
-    <div class="steps">
-      <div class="step"><span class="step-n">01</span><div><div class="step-title">Proximity intelligence</div><div class="step-desc">Crew visibility is tied to your operational radius. Matches surface by location and readiness — not seniority or board rank.</div></div></div>
-      <div class="step"><span class="step-n">02</span><div><div class="step-title">Private coordination layer</div><div class="step-desc">Every request stays between parties. Nothing is broadcast publicly, posted to job boards, or shared outside the network.</div></div></div>
-      <div class="step"><span class="step-n">03</span><div><div class="step-title">Live availability sync</div><div class="step-desc">Real-time status and readiness signals. Fill last-minute gaps before they become operational problems.</div></div></div>
-      <div class="step"><span class="step-n">04</span><div><div class="step-title">The big picture, on demand</div><div class="step-desc">See the full landscape of your network's proximity and availability at a glance — so you always know where you stand before you need to act.</div></div></div>
-    </div>
-  </div>
+<div class="glass inst rv" id="pi" style="flex:1 1 520px">
+<div class="inst-top"><span style="font-weight:600">Proximity preview</span><span class="tag">Illustrative sample, not live data</span></div>
+<div class="lbl">Aircraft based at</div>
+<div class="row" style="gap:8px"><button class="pill" data-ap="KHND" aria-pressed="true">KHND</button><button class="pill" data-ap="KLAS" aria-pressed="false">KLAS</button><button class="pill" data-ap="KTEB" aria-pressed="false">KTEB</button><button class="pill" data-ap="KVNY" aria-pressed="false">KVNY</button></div>
+<div class="row" style="gap:24px;align-items:flex-end">
+<div><div class="lbl">Crew role</div><div class="row" style="gap:8px"><button class="pill" data-dr="all" aria-pressed="true">All crew</button><button class="pill" data-dr="p" aria-pressed="false">Pilots</button><button class="pill" data-dr="f" aria-pressed="false">Flight attendants</button></div></div>
+<div style="flex:1 1 180px"><label for="pi-range" class="lbl" style="display:flex;justify-content:space-between;color:var(--mut)">Search radius <b style="color:var(--gold2)"><span id="pi-r">50</span> mi</b></label><input id="pi-range" type="range" min="10" max="100" step="5" value="50"></div>
 </div>
-
-<div class="roles">
-  <div class="role"><div class="role-name">Operators</div><div class="role-desc">Handle last-minute crew gaps faster — without the scramble or the exposure risk of public postings.</div></div>
-  <div class="role"><div class="role-name">Pilots</div><div class="role-desc">More opportunity matched by proximity and readiness. Not by who posted first or who you already know.</div></div>
-  <div class="role"><div class="role-name">Flight Attendants</div><div class="role-desc">Get matched when you're available and in range. No public profile. No broadcast. Just private matches.</div></div>
-  <div class="role"><div class="role-name">Other Crew</div><div class="role-desc">Any professional crew role is welcome in the Proximity Intelligence network.</div></div>
+<div class="tape"><span class="apt" id="pi-apt">KHND</span><div id="pi-dots"></div></div>
+<div class="tape-ax"><span>0</span><span id="pi-half">25 mi</span><span id="pi-max">50 mi</span></div>
+<div class="row" style="gap:14px;margin:22px 0 8px;align-items:baseline"><span class="count" id="pi-n"></span><span style="color:var(--body)">crew within <span id="pi-r2">50</span> miles of <span id="pi-name"></span></span></div>
+<div id="pi-list"></div>
+<p class="mut" style="font-size:13px;margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line)">Distance only. Crew Support never shows anyone's exact position or direction.</p>
 </div>
+</div></section>
 
-<div class="form-wrap" id="access">
-  <div class="form-left">
-    <img src="https://images.unsplash.com/photo-1583373834259-46cc92173cb7?w=900&q=80" alt="Private jet interior">
-    <div class="form-left-overlay">
-      <div class="form-left-title">Join the first<br><em>release group.</em></div>
-      <div style="margin-bottom:1.5rem;"></div>
-      <div class="trust-items">
-        <div class="trust-item">Operators and professional crew only</div>
-        <div class="trust-item">Not open to the public</div>
-        <div class="trust-item">Invitation-based rollout</div>
-        <div class="trust-item">No spam — private onboarding only</div>
-      </div>
-    </div>
-  </div>
-  <div class="form-right">
-    <div class="form-eye">Early Access Request</div>
-    <div class="sib-form" style="text-align:center;background-color:transparent;">
-      <div id="sib-form-container" class="sib-form-container">
-        <div id="error-message" class="sib-form-message-panel" style="font-family:Helvetica,sans-serif;font-size:16px;text-align:left;color:#661d1d;background-color:#ffeded;border-color:#ff4949;border-radius:3px;max-width:540px;">
-          <div class="sib-form-message-panel__text sib-form-message-panel__text--center">
-            <svg viewBox="0 0 512 512" class="sib-icon sib-notification__icon"><path d="M256 40c118.621 0 216 96.075 216 216 0 119.291-96.61 216-216 216-119.244 0-216-96.562-216-216 0-119.203 96.602-216 216-216m0-32C119.043 8 8 119.083 8 256c0 136.997 111.043 248 248 248s248-111.003 248-248C504 119.083 392.957 8 256 8zm-11.49 120h22.979c6.823 0 12.274 5.682 11.99 12.5l-7 168c-.268 6.428-5.556 11.5-11.99 11.5h-8.979c-6.433 0-11.722-5.073-11.99-11.5l-7-168c-.283-6.818 5.167-12.5 11.99-12.5zM256 340c-15.464 0-28 12.536-28 28s12.536 28 28 28 28-12.536 28-28-12.536-28-28-28z"/></svg>
-            <span class="sib-form-message-panel__inner-text">Your details could not be saved. Please try again.</span>
-          </div>
-        </div>
-        <div id="success-message" class="sib-form-message-panel" style="font-family:Helvetica,sans-serif;font-size:16px;text-align:left;color:#085229;background-color:#e7faf0;border-color:#13ce66;border-radius:3px;max-width:540px;">
-          <div class="sib-form-message-panel__text sib-form-message-panel__text--center">
-            <svg viewBox="0 0 512 512" class="sib-icon sib-notification__icon"><path d="M256 8C119.033 8 8 119.033 8 256s111.033 248 248 248 248-111.033 248-248S392.967 8 256 8zm0 464c-118.664 0-216-96.055-216-216 0-118.663 96.055-216 216-216 118.664 0 216 96.055 216 216 0 118.663-96.055 216-216 216zm141.63-274.961L217.15 376.071c-4.705 4.667-12.303 4.637-16.97-.068l-85.878-86.572c-4.667-4.705-4.637-12.303.068-16.97l8.52-8.451c4.705-4.667 12.303-4.637 16.97.068l68.976 69.533 163.441-162.13c4.705-4.667 12.303-4.637 16.97.068l8.451 8.52c4.668 4.705 4.637 12.303-.068 16.97z"/></svg>
-            <span class="sib-form-message-panel__inner-text">Action required — check your email and click the verification link to confirm your access.</span>
-          </div>
-        </div>
-        <div id="sib-container" class="sib-container--large sib-container--vertical" style="text-align:center;background-color:transparent;border:none;direction:ltr">
-          <form id="sib-form" method="POST" action="https://ea392a55.sibforms.com/serve/MUIFAK9f_F97ODlXRC5wM-mbWEuyjo2QwkMnzGZHmXHWOxj_tXVepmwCBrZXaNQ35Ss6kHt6-wyuB6IglC5BxqbaShZdD5_0b7v9VJysNlyIsxl8kpP6a_oIPT0JhXFrwWKoCjQ5pJESb9FBIYHIY1Rdbm3-0E-b-0NNopJQaIXdvGeHmcAAK_aiYdtIYZ7VetRAJoijtpFKyE0nbg==" data-type="subscription">
-            <div style="padding:8px 0;"><div class="sib-input sib-form-block"><div class="form__entry entry_block"><div class="form__label-row"><div class="entry__field"><input class="input" maxlength="200" type="text" id="FIRSTNAME" name="FIRSTNAME" autocomplete="off" placeholder="First Name" data-required="true" required/></div></div><label class="entry__error entry__error--primary" style="font-family:Helvetica,sans-serif;font-size:16px;text-align:left;color:#661d1d;background-color:#ffeded;border-color:#ff4949;border-radius:3px;"></label></div></div></div>
-            <div style="padding:8px 0;"><div class="sib-input sib-form-block"><div class="form__entry entry_block"><div class="form__label-row"><div class="entry__field"><input class="input" maxlength="200" type="text" id="LASTNAME" name="LASTNAME" autocomplete="off" placeholder="Last Name" data-required="true" required/></div></div><label class="entry__error entry__error--primary" style="font-family:Helvetica,sans-serif;font-size:16px;text-align:left;color:#661d1d;background-color:#ffeded;border-color:#ff4949;border-radius:3px;"></label></div></div></div>
-            <div style="padding:8px 0;"><div class="sib-input sib-form-block"><div class="form__entry entry_block"><div class="form__label-row"><div class="entry__field"><input class="input" type="text" id="EMAIL" name="EMAIL" autocomplete="off" value="" placeholder="Email" data-required="true" required/></div></div><label class="entry__error entry__error--primary" style="font-family:Helvetica,sans-serif;font-size:16px;text-align:left;color:#661d1d;background-color:#ffeded;border-color:#ff4949;border-radius:3px;"></label></div></div></div>
-            <div style="padding:8px 0;"><div class="sib-sms-field sib-form-block"><div class="form__entry entry_block"><div class="form__label-row"><div class="sib-sms-input-wrapper" style="direction:ltr"><div class="sib-sms-input" data-placeholder="Mobile Number" data-required="true" data-country-code="US" data-value="" data-attributename="SMS"><div class="entry__field"><select class="input" name="SMS__COUNTRY_CODE" style="max-width:90px;flex-shrink:0;"><option value="+1" selected>+1 US</option><option value="+44">+44 GB</option><option value="+61">+61 AU</option><option value="+33">+33 FR</option><option value="+49">+49 DE</option><option value="+52">+52 MX</option><option value="+55">+55 BR</option><option value="+81">+81 JP</option><option value="+86">+86 CN</option><option value="+91">+91 IN</option></select></div><div class="entry__field" style="width:100%"><input type="tel" class="input" id="SMS" name="SMS" autocomplete="off" placeholder="Mobile Number" data-required="true" required/></div></div></div></div><label class="entry__error entry__error--primary" style="font-family:Helvetica,sans-serif;font-size:16px;text-align:left;color:#661d1d;background-color:#ffeded;border-color:#ff4949;border-radius:3px;"></label></div></div></div>
-            <div style="padding:8px 0;"><div class="sib-input sib-form-block"><div class="form__entry entry_block"><div class="form__label-row"><div class="entry__field"><input class="input" maxlength="200" type="text" id="COMPANY_OPERATION" name="COMPANY_OPERATION" autocomplete="off" placeholder="Company / operation (Optional)"/></div></div><label class="entry__error entry__error--primary" style="font-family:Helvetica,sans-serif;font-size:16px;text-align:left;color:#661d1d;background-color:#ffeded;border-color:#ff4949;border-radius:3px;"></label></div></div></div>
-            <div style="padding:8px 0;"><div class="sib-select sib-form-block" data-required="true"><div class="form__entry entry_block"><div class="form__label-row"><label class="entry__label" style="font-weight:700;text-align:left;font-family:Helvetica,sans-serif;font-size:16px;color:#f2ece2;" for="ROLE" data-required="*">I am a...</label><div class="entry__field"><select class="input" id="ROLE" name="ROLE" data-required="true"><option value="" disabled selected hidden>Select one</option><option value="1">Operator</option><option value="2">Pilot</option><option value="3">Flight Attendant</option><option value="4">Other Crew</option></select></div></div><label class="entry__error entry__error--primary" style="font-family:Helvetica,sans-serif;font-size:16px;text-align:left;color:#661d1d;background-color:#ffeded;border-color:#ff4949;border-radius:3px;"></label></div></div></div>
-            <div style="padding:8px 0;"><div class="sib-form-block" style="text-align:center"><button class="sib-form-block__button sib-form-block__button-with-loader" style="font-family:'Barlow',sans-serif;font-size:11px;font-weight:500;letter-spacing:0.16em;text-align:center;color:#06080b;background-color:#c9a24a;border-width:0px;border-radius:0;" form="sib-form" type="submit"><svg class="icon clickable__icon progress-indicator__icon sib-hide-loader-icon" viewBox="0 0 512 512"><path d="M460.116 373.846l-20.823-12.022c-5.541-3.199-7.54-10.159-4.663-15.874 30.137-59.886 28.343-131.652-5.386-189.946-33.641-58.394-94.896-95.833-161.827-99.676C261.028 55.961 256 50.751 256 44.352V20.309c0-6.904 5.808-12.337 12.703-11.982 83.556 4.306 160.163 50.864 202.11 123.677 42.063 72.696 44.079 162.316 6.031 236.832-3.14 6.148-10.75 8.461-16.728 5.01z"/></svg>REQUEST ACCESS</button></div></div>
-            <div style="padding:8px 0;"><div class="sib-form-block" style="font-family:Helvetica,sans-serif;font-size:12px;text-align:center;color:rgba(242,236,226,0.3);background-color:transparent;"><div class="sib-text-form-block"><p>No spam. Private onboarding only. Used strictly for Crew Support access and updates.</p></div></div></div>
-            <div style="padding:8px 0;"><div class="g-recaptcha-v3" data-sitekey="6Lc7wGIsAAAAAOn_l1gUuOpOYpLHm-WHRlojQsrm" style="display:none"></div></div>
-            <input type="text" name="email_address_check" value="" class="input--hidden">
-            <input type="hidden" name="locale" value="en">
-          </form>
-        </div>
-      </div>
-    </div>
-  </div>
+<section style="padding-top:40px"><div class="wrap">
+<div class="head rv"><p class="label">Who it's for</p><h2>Both sides of <em>the cockpit door.</em></h2></div>
+<div class="aud">
+<article class="panel rv"><div class="ph" style="background-image:url(images/hero.webp)"></div>
+<p class="label" style="margin-bottom:14px">For owners &amp; operators</p>
+<h3>Crew the trip in minutes. Quietly.</h3>
+<ul><li>Create a trip with the aircraft, airports, dates and seats you need</li><li>Invite crew from your matches or from your own network</li><li>Offer one seat to several people, then confirm the one you want</li><li>Agree day rates directly and keep updates in the trip chat</li></ul>
+<div><a class="appbtn" data-appstore href="#"><svg viewBox="0 0 384 512" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span><small>Download on the</small>App Store</span></a></div></article>
+<article class="panel rv"><div class="ph" style="background-image:url(images/Pilot.webp)"></div>
+<p class="label" style="margin-bottom:14px">For pilots &amp; flight attendants</p>
+<h3>Get found by the right operators.</h3>
+<ul><li>A professional profile with ratings, hours, training, languages and passports</li><li>Set your availability by date and airport</li><li>Accept or decline invitations and manage upcoming trips</li><li>Recommendations from members you've flown with. Free, always.</li></ul>
+<div><a class="appbtn" data-appstore href="#"><svg viewBox="0 0 384 512" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span><small>Download on the</small>App Store</span></a></div></article>
 </div>
+<p class="mut rv" style="margin-top:26px;font-size:15px">Private chefs, sommeliers and other service professionals: vendor profiles are coming soon. <a href="contact.html">Tell us you're interested.</a></p>
+</div></section>
 
-<footer>
-  <div class="footer-logo">CrewSupport</div>
-  <a class="store-badge footer-badge" href="https://apps.apple.com/us/app/crew-support/id1616109108" target="_blank" rel="noopener"><img src="images/app-store-badge.svg" alt="Download on the App Store" width="120" height="40"></a>
-  <ul class="footer-links">
-    <li><a href="contact/index.html">Contact</a></li>
-    <li><a href="/legal/legal/disclaimer/">Disclaimer</a></li>
-    <li><a href="/legal/legal/privacy/">Privacy</a></li>
-    <li><a href="/legal/legal/terms/">Terms</a></li>
-  </ul>
-</footer>
+<section style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
+<div class="head rv"><p class="label">How it works</p><h2>From filed trip to <em>wheels up.</em></h2></div>
+<div class="fp"><div class="fp-line"></div><div class="fp-prog"></div><svg class="fp-plane" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 15.5v-1.7L13.5 9V3.8a1.5 1.5 0 0 0-3 0V9L3 13.8v1.7l7.5-2.3v5.1l-2 1.5V21l3.5-1 3.5 1v-1.2l-2-1.5v-5.1z" transform="rotate(90 12 12)"/></svg><div class="fp-steps"><div class="wpt rv"><div class="code">WPT 01</div><h3>Create the trip</h3><p>Aircraft, airports, dates and the seats you need to fill.</p></div><div class="wpt rv"><div class="code">WPT 02</div><h3>See your matches</h3><p>CrewSync ranks crew by type ratings, experience, availability and distance.</p></div><div class="wpt rv"><div class="code">WPT 03</div><h3>Invite, discreetly</h3><p>Invite from your matches or your own network. Nothing is broadcast.</p></div><div class="wpt rv"><div class="code">WPT 04</div><h3>Wheels up</h3><p>Confirm your crew, agree day rates and keep the trip chat in one place.</p></div></div></div>
+</div></section>
 
-<script>
-  window.REQUIRED_CODE_ERROR_MESSAGE='Please choose a country code';
-  window.LOCALE='en';
-  window.EMAIL_INVALID_MESSAGE=window.SMS_INVALID_MESSAGE="The information provided is invalid. Please review the field format and try again.";
-  window.REQUIRED_ERROR_MESSAGE="This field cannot be left blank. ";
-  window.GENERIC_INVALID_MESSAGE="The information provided is invalid. Please review the field format and try again.";
-  window.INVALID_NUMBER="The information provided is invalid. Please review the field format and try again.";
-  window.INVALID_DATE="Please enter a valid date";
-  window.REQUIRED_MULTISELECT_MESSAGE='Please select at least 1 option';
-  window.translation={common:{selectedList:'{quantity} list selected',selectedLists:'{quantity} lists selected',selectedOption:'{quantity} selected',selectedOptions:'{quantity} selected'}};
-  var AUTOHIDE=Boolean(1);
-</script>
-<script defer src="https://sibforms.com/forms/end-form/build/main.js"></script>
-<script src="https://www.google.com/recaptcha/api.js?render=6Lc7wGIsAAAAAOn_l1gUuOpOYpLHm-WHRlojQsrm&hl=en" async defer></script>
+<section><div class="wrap">
+<p class="statement rv">Discretion isn't a feature. <em>It's the product.</em></p>
+<div class="grid" style="margin-top:64px">
+<div class="card rv"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18"/><path d="M3 8v8M21 8v8"/><circle cx="9" cy="12" r="1.6"/></svg></span><h3>Distance, never position</h3><p>Members see approximate miles from an airport. No map pins and no direction.</p></div>
+<div class="card rv"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><h3>Contact details stay private</h3><p>Your email address and phone number are never shown to other members.</p></div>
+<div class="card rv"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 4-5.5 7-5.5s5.8 1.9 7 5.5"/><path d="M16.5 4.5l1.5 1.5 3-3"/></svg></span><h3>A reviewed network</h3><p>Every account is reviewed before it can search, message or be found.</p></div>
+<div class="card rv"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.3-6-11a6 6 0 0 1 12 0c0 5.7-6 11-6 11z"/><path d="M4 4l16 16"/></svg></span><h3>Location is optional</h3><p>Not live tracking. Turn location off anytime and use your availability airport instead.</p></div>
+<div class="card rv"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></span><h3>Report or block</h3><p>Report or block any member from inside the app.</p></div>
+<div class="card rv"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 13h5M10 17h5"/></svg></span><h3>Credentials are yours to check</h3><p>We confirm members are real people. Operators verify licenses, medicals and insurance before booking.</p></div>
+</div>
+</div></section>
 
+<section style="padding-top:0"><div class="wrap">
+<div class="row rv" style="justify-content:space-between;margin-bottom:44px"><div><p class="label">Tutorials</p><h2>Learn it in <em>minutes.</em></h2></div><a class="btn btn-line" href="tutorials.html">All tutorials</a></div>
+<div class="vids" id="videos-featured"></div>
+</div></section>
+
+<section style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap split" style="align-items:flex-start">
+<div class="rv" style="flex:1 1 320px"><p class="label">Updates</p><h2>Latest from <em>the flight deck.</em></h2><p style="margin-top:26px"><a href="updates.html">All updates &rarr;</a></p></div>
+<div style="flex:2 1 560px;display:grid;gap:18px" id="updates-latest"></div>
+</div></section>
+
+<section class="cta"><div class="wrap rv">
+<h2 style="max-width:16ch;margin:0 auto">Your next crew is <em>closer than you think.</em></h2>
+<p class="lead" style="margin:24px auto 40px">Download Crew Support, build your profile, and we'll review your account before it goes live.</p>
+<div class="row"><a class="appbtn" data-appstore href="#"><svg viewBox="0 0 384 512" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span><small>Download on the</small>App Store</span></a><span data-play></span></div>
+</div></section>
+<div class="modal" id="vmodal" role="dialog" aria-modal="true" aria-labelledby="vtitle"><div class="modal-box">
+<div class="modal-bar"><h3 id="vtitle"></h3><button id="vclose" class="btn btn-line" type="button">Close</button></div>
+<iframe id="vframe" title="Tutorial video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen src="about:blank"></iframe>
+</div></div>
+</main>
+<footer class="ftr"><div class="wrap">
+<div class="ftr-top">
+<div class="news">
+<a class="logo" href="index.html" aria-label="Crew Support home"><img src="images/logo.png" alt="Crew Support" width="58" height="58"></a>
+<p class="mut" style="margin:22px 0 18px;font-size:15px">Launch news, new features and new tutorials, straight to your inbox.</p>
+<a class="btn btn-line" href="updates.html#subscribe">Get updates</a>
+</div>
+<div class="ftr-cols">
+<div><h4>Platform</h4><ul><li><a href="platform.html">How it works</a></li><li><a href="tutorials.html">Tutorials</a></li><li><a href="faq.html">FAQ</a></li><li><a href="#" data-appstore>App Store</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="updates.html">Updates</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="legal/legal/terms/">Terms of Use</a></li><li><a href="legal/legal/privacy/">Privacy Policy</a></li><li><a href="legal/legal/disclaimer/">Disclaimer</a></li></ul></div>
+</div>
+</div>
+<div class="ftr-bot"><span>&copy; <span data-year>2026</span> Crew Support LLC. All rights reserved.</span><span>Crew Support is a technology platform. It does not employ crew or operate aircraft.</span></div>
+</div></footer>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
 </body>
 </html>

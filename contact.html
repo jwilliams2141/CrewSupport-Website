@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Crew Support</title>
+<meta name="claude:search" content="A contact page for Crew Support with a message form (name, email, role, topic, message), an email address and links to the FAQ and tutorials.">
+<meta name="description" content="Contact Crew Support about app support, account review, partnerships or press.">
+<meta property="og:title" content="Contact | Crew Support">
+<meta property="og:description" content="Contact Crew Support about app support, account review, partnerships or press.">
+<meta property="og:image" content="https://crewsupport.net/images/hero.webp">
+<meta name="theme-color" content="#07080A">
+<link rel="icon" href="images/logo.png">
+<link rel="apple-touch-icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header class="hdr"><div class="wrap">
+<a class="logo" href="index.html" aria-label="Crew Support home"><img src="images/logo.png" alt="Crew Support" width="58" height="58"></a>
+<nav class="nav" aria-label="Main"><a href="index.html">Home</a><a href="platform.html">Platform</a><a href="tutorials.html">Tutorials</a><a href="faq.html">FAQ</a><a href="updates.html">Updates</a><a href="contact.html" aria-current="page">Contact</a></nav>
+<a class="btn btn-gold" data-appstore href="#">Download the app</a>
+<button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+<main>
+
+<section class="page-hero"><div class="wrap rv">
+<p class="label">Contact</p>
+<h1>Talk to <em>a real person.</em></h1>
+<p class="lead">Questions about your account, partnering with us, or the platform. Every message is read by our team.</p>
+</div></section>
+<section style="padding-top:64px"><div class="wrap split" style="align-items:flex-start">
+<div class="glass rv" style="flex:2 1 560px;padding:36px">
+<form class="js-contact" style="display:grid;gap:20px">
+<div class="grid" style="gap:20px">
+<label for="c-first">First name<input id="c-first" name="FIRSTNAME" required autocomplete="given-name"></label>
+<label for="c-last">Last name<input id="c-last" name="LASTNAME" required autocomplete="family-name"></label>
+<label for="c-email">Email<input id="c-email" name="EMAIL" type="email" required autocomplete="email"></label>
+<label for="c-co">Company <span class="mut">(optional)</span><input id="c-co" name="COMPANY" autocomplete="organization"></label>
+<label for="c-cc">Phone code <span class="mut">(optional)</span><select id="c-cc" name="SMS__COUNTRY_CODE"><option value="+1" selected>+1 US/CA</option><option value="+44">+44 GB</option><option value="+61">+61 AU</option><option value="+33">+33 FR</option><option value="+49">+49 DE</option><option value="+41">+41 CH</option><option value="+971">+971 AE</option><option value="+52">+52 MX</option><option value="+55">+55 BR</option><option value="+81">+81 JP</option><option value="+86">+86 CN</option><option value="+91">+91 IN</option></select></label>
+<label for="c-sms">Phone <span class="mut">(optional)</span><input id="c-sms" name="SMS" type="tel" autocomplete="tel-national"></label>
+<label for="c-role">I am a<select id="c-role" name="ROLE" required><option value="">Select one</option><option value="1">Operator</option><option value="2">Pilot</option><option value="3">Flight attendant</option><option value="4">Other crew</option></select></label>
+<label for="c-topic">Topic<select id="c-topic" name="ABOUT" required><option value="">Select one</option><option value="1">General question</option><option value="2">Help with my account</option><option value="3">Something isn't working</option><option value="4">Business enquiry</option><option value="5">Other</option></select></label>
+</div>
+<label for="c-msg">Message<textarea id="c-msg" name="MESSAGE" required></textarea></label>
+<label for="c-opt" style="display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--body)"><input id="c-opt" type="checkbox" name="OPT_IN" value="1" required style="width:20px;min-height:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--gold)">I agree that Crew Support may use these details to respond to my message, as described in the <a href="legal/legal/privacy/">Privacy Policy</a>.</label>
+<input type="text" name="email_address_check" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" value="">
+<input type="hidden" name="locale" value="en">
+<div class="row" style="justify-content:space-between"><span class="mut small">We'll reply by email.</span><button class="btn btn-gold" type="submit">Send message</button></div>
+<p class="form-msg" role="status" style="color:var(--gold2);margin:0"></p>
+</form>
+</div>
+<div class="rv" style="flex:1 1 300px;display:grid;gap:18px">
+<div class="card" data-email-wrap><h3 style="margin-top:0">Email</h3><p data-email></p></div>
+<div class="card"><h3 style="margin-top:0">Quick answers</h3><p>Most questions are covered in the <a href="faq.html">FAQ</a>, the <a href="tutorials.html">tutorials</a> and the in-app Help Center.</p></div>
+<div class="card"><h3 style="margin-top:0">Get the app</h3><p style="margin-bottom:18px">On iPhone now. Android coming soon.</p><a class="appbtn" data-appstore href="#"><svg viewBox="0 0 384 512" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span><small>Download on the</small>App Store</span></a></div>
+</div>
+</div></section>
+</main>
+<footer class="ftr"><div class="wrap">
+<div class="ftr-top">
+<div class="news">
+<a class="logo" href="index.html" aria-label="Crew Support home"><img src="images/logo.png" alt="Crew Support" width="58" height="58"></a>
+<p class="mut" style="margin:22px 0 18px;font-size:15px">Launch news, new features and new tutorials, straight to your inbox.</p>
+<a class="btn btn-line" href="updates.html#subscribe">Get updates</a>
+</div>
+<div class="ftr-cols">
+<div><h4>Platform</h4><ul><li><a href="platform.html">How it works</a></li><li><a href="tutorials.html">Tutorials</a></li><li><a href="faq.html">FAQ</a></li><li><a href="#" data-appstore>App Store</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="updates.html">Updates</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="legal/legal/terms/">Terms of Use</a></li><li><a href="legal/legal/privacy/">Privacy Policy</a></li><li><a href="legal/legal/disclaimer/">Disclaimer</a></li></ul></div>
+</div>
+</div>
+<div class="ftr-bot"><span>&copy; <span data-year>2026</span> Crew Support LLC. All rights reserved.</span><span>Crew Support is a technology platform. It does not employ crew or operate aircraft.</span></div>
+</div></footer>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+/*
+  CREW SUPPORT — SITE SETTINGS
+  This is the only file you need to edit for day-to-day updates.
+  After editing, commit and push to GitHub; the site updates in about a minute.
+*/
+window.CS = {
+
+  // ---- App store links ----
+  appStore: 'https://apps.apple.com/us/app/crew-support/id1616109108',
+  googlePlay: '',            // paste the Google Play link here when Android goes live
+
+  // ---- Contact ----
+  supportEmail: 'support@crewsupport.net',          // e.g. 'support@crewsupport.net' (shown on the Contact page)
+
+  // Contact form: paste the form endpoint from Formspree (https://formspree.io)
+  // or your Brevo form's action URL. Leave empty and the form shows a setup notice.
+  contactAction: 'https://ea392a55.sibforms.com/serve/MUIFAGA3zLrQ6hxOTZFthuy4nISzzyhbdyA2gCO7LClAqkhSW0WozD8G0JbHpvT77nLFSw6ZA8rpUcekSWRuWuMK5daseZasf9QfRlfyEyzqMeQjptY7d3DWwQe2zkxxXTIOIX1BCHbEyaSuKxPpEc_2y0CW-TCqFSzEkVPfENdNk8f5NQDN-m5WVjJ-aKZxAqDI12qflizWr9LYKQ==',   // your Brevo contact form
+
+  // Newsletter signup (footer on every page): your Brevo form's action URL.
+  // In Brevo: Contacts > Forms > your form > Share > "Embed" and copy the
+  // URL inside action="..." (it looks like https://xxxx.sibforms.com/serve/...).
+  newsletterAction: 'https://ea392a55.sibforms.com/serve/MUIFAK9f_F97ODlXRC5wM-mbWEuyjo2QwkMnzGZHmXHWOxj_tXVepmwCBrZXaNQ35Ss6kHt6-wyuB6IglC5BxqbaShZdD5_0b7v9VJysNlyIsxl8kpP6a_oIPT0JhXFrwWKoCjQ5pJESb9FBIYHIY1Rdbm3-0E-b-0NNopJQaIXdvGeHmcAAK_aiYdtIYZ7VetRAJoijtpFKyE0nbg==',   // your Brevo signup list
+
+  // ---- Tutorial videos ----
+  // Upload each video to YouTube (Unlisted is fine) and paste its ID:
+  // for https://www.youtube.com/watch?v=AbC123xyz the ID is 'AbC123xyz'.
+  // Videos with no ID show as "Coming soon".
+  // topic: 'start' | 'operators' | 'crew'
+  videos: [
+    { id: '', topic: 'start',     title: 'Download Crew Support and create your account', blurb: 'Sign in with Apple, Google, email or phone, choose your role and submit your profile for review.' },
+    { id: '', topic: 'start',     title: 'How account review works', blurb: 'What happens before your account can search, message or be found.' },
+    { id: '', topic: 'start',     title: 'Location, distance and privacy', blurb: 'Availability airport, profile location or current location, and what other members see.' },
+    { id: '', topic: 'operators', title: 'Create a trip', blurb: 'Set the aircraft, airports, dates and the seats you need to fill.' },
+    { id: '', topic: 'operators', title: 'Invite crew from your matches', blurb: 'Sort by relevance, distance or availability, and invite from matches or your own network.' },
+    { id: '', topic: 'operators', title: 'Offer a seat and confirm your crew', blurb: 'Offer one seat to several people, agree the day rate and confirm who you want.' },
+    { id: '', topic: 'crew',      title: 'Build your crew profile', blurb: 'Ratings, flight hours, training, languages and passport status.' },
+    { id: '', topic: 'crew',      title: 'Set your availability', blurb: 'Choose your dates and airports so the right operators can find you.' },
+    { id: '', topic: 'crew',      title: 'Accept invitations and recommend crew', blurb: 'Respond to trip invitations and recommend members you have worked with.' }
+  ],
+
+  // ---- Announcements (Updates page + home page) ----
+  // Newest first. date format: 'YYYY-MM-DD'
+  updates: [
+    { date: '2026-12-22', title: 'Crew Support is now on the App Store',
+      body: 'The iPhone app is live. Download it, create your profile, and we will review your account personally before it is switched on.' },
+    { date: '2026-12-22', title: 'Android is coming soon',
+      body: 'The Android app is in final review for Google Play. Subscribe on this page and we will tell you the day it is live.' }
+  ]
+};
