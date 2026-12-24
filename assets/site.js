@@ -61,8 +61,9 @@ const ulat = $('#updates-latest'); if (ulat) ulat.innerHTML = ups.slice(0, 2).ma
 const vids = CS.videos || [];
 const topics = { start: 'Getting started', operators: 'For operators', crew: 'For crew' };
 const vidHTML = (v, i) => {
-  const ready = !!v.id;
-  const thumb = ready ? `<img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" loading="lazy">` : '';
+  const ready = !!(v.id || v.src);
+  const pic = v.poster || (v.id ? `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg` : '');
+  const thumb = pic ? `<img src="${esc(pic)}" alt="" loading="lazy">` : '';
   return `<article class="vid${ready ? '' : ' wait'}">
     <button class="vid-thumb" type="button" data-vid="${i}" ${ready ? '' : 'disabled'} aria-label="${ready ? 'Play: ' + esc(v.title) : esc(v.title) + ' (coming soon)'}">
       ${thumb}<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
@@ -84,12 +85,14 @@ const vfeat = $('#videos-featured'); if (vfeat) vfeat.innerHTML = vids.slice(0, 
 const modal = $('#vmodal');
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-vid]'); if (!b || !modal) return;
-  const v = vids[+b.dataset.vid]; if (!v?.id) return;
+  const v = vids[+b.dataset.vid]; if (!v?.id && !v?.src) return;
   $('#vtitle').textContent = v.title;
-  $('#vframe').src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?autoplay=1&rel=0`;
+  const fr = $('#vframe'), vd = $('#vvideo');
+  if (v.src) { fr.hidden = true; vd.hidden = false; vd.poster = v.poster || ''; vd.src = v.src; vd.play().catch(() => {}); }
+  else { vd.hidden = true; fr.hidden = false; fr.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?autoplay=1&rel=0`; }
   modal.classList.add('open'); $('#vclose').focus();
 });
-const closeModal = () => { if (!modal) return; modal.classList.remove('open'); $('#vframe').src = 'about:blank'; };
+const closeModal = () => { if (!modal) return; modal.classList.remove('open'); $('#vframe').src = 'about:blank'; const vd = $('#vvideo'); if (vd) { vd.pause(); vd.removeAttribute('src'); vd.load(); } };
 $('#vclose')?.addEventListener('click', closeModal);
 modal?.addEventListener('click', e => { if (e.target === modal) closeModal(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
