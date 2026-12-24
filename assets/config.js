@@ -24,10 +24,12 @@ window.CS = {
   // ---- Tutorial videos ----
   // Upload each video to YouTube (Unlisted is fine) and paste its ID:
   // for https://www.youtube.com/watch?v=AbC123xyz the ID is 'AbC123xyz'.
-  // Videos with no ID show as "Coming soon".
+  // Or host a video on the site itself: put the .mp4 in the videos/ folder and use
+  // src: 'videos/name.mp4' (plus poster: 'videos/name.jpg' for the thumbnail).
+  // Videos with no ID and no src show as "Coming soon".
   // topic: 'start' | 'operators' | 'crew'
   videos: [
-    { id: '', topic: 'start',     title: 'Download Crew Support and create your account', blurb: 'Sign in with Apple, Google, email or phone, choose your role and submit your profile for review.' },
+    { id: '', src: 'videos/create-account.mp4', poster: 'videos/create-account.jpg', topic: 'start', title: 'Download Crew Support and create your account', blurb: 'Sign in with Apple, Google, email or phone, choose your role and submit your profile for review.' },
     { id: '', topic: 'start',     title: 'How account review works', blurb: 'What happens before your account can search, message or be found.' },
     { id: '', topic: 'start',     title: 'Location, distance and privacy', blurb: 'Availability airport, profile location or current location, and what other members see.' },
     { id: '', topic: 'operators', title: 'Create a trip', blurb: 'Set the aircraft, airports, dates and the seats you need to fill.' },

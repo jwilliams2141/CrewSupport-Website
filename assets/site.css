@@ -213,9 +213,10 @@ select option{background:#111}
 /* modal */
 .modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.86);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:24px}
 .modal.open{display:flex}
-.modal-box{width:min(1040px,100%)}
+.modal-box{width:min(1040px,100%,calc((100vh - 150px) * 16 / 9))}
 .modal-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:14px}
-.modal iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:16px;background:#000}
+.modal iframe,.modal video{width:100%;aspect-ratio:16/9;border:0;border-radius:16px;background:#000;display:block}
+.modal [hidden]{display:none}
 
 /* scroll reveal (only when script runs) */
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
