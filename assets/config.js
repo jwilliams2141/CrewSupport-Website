@@ -34,8 +34,9 @@ window.CS = {
     { id: '', topic: 'start',     title: 'Connections and favorites', blurb: 'Send and accept friend requests, favorite the people you trust, and see how connections and favorites differ.' },
     { id: '', topic: 'operators', title: 'Create a trip for multiple roles', blurb: 'Fill a second in command and a flight attendant on the same trip, and send requests for each role.' },
     { id: '', topic: 'operators', title: 'Invite crew from your network', blurb: 'Invite your connections and favorites straight to a trip.' },
+    { id: '', topic: 'operators', title: 'Offer one seat to multiple contractors', blurb: 'Send the same seat to several crew members, then confirm the one you want.' },
+    { id: '', topic: 'operators', title: 'Offer multiple seats for an augmented crew', blurb: 'Add extra seats for a long-range trip and fill each one.' },
     { id: '', topic: 'operators', title: 'Add crew to an existing trip', blurb: 'Open a trip you have already created and add another crew member.' },
-    { id: '', topic: 'operators', title: 'Offer a seat and confirm your crew', blurb: 'Offer one seat to several people, agree the day rate and confirm who you want.' },
     { id: '', topic: 'crew',      title: 'Build your crew profile', blurb: 'Ratings, flight hours, training, languages and passport status.' },
     { id: '', topic: 'crew',      title: 'Set your availability', blurb: 'Choose your dates and airports so the right operators can find you.' },
     { id: '', topic: 'crew',      title: 'Accept, decline or negotiate trip requests', blurb: 'Respond to trip requests, propose a new day rate, and recommend members you have worked with.' }
