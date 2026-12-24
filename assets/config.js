@@ -30,10 +30,11 @@ window.CS = {
   // topic: 'start' | 'operators' | 'crew'
   videos: [
     { id: '', src: 'videos/create-account.mp4', poster: 'videos/create-account.jpg', topic: 'start', title: 'Download Crew Support and create your account', blurb: 'Sign in with Apple, Google, email or phone, choose your role and submit your profile for review.' },
-    { id: '', topic: 'start',     title: 'How account review works', blurb: 'What happens before your account can search, message or be found.' },
     { id: '', src: 'videos/location-privacy.mp4', poster: 'videos/location-privacy.jpg', topic: 'start', title: 'Location, distance and privacy', blurb: 'How distance shows up when you create a trip or search crew, and what other members can see.' },
-    { id: '', topic: 'operators', title: 'Create a trip', blurb: 'Set the aircraft, airports, dates and the seats you need to fill.' },
-    { id: '', topic: 'operators', title: 'Invite crew from your matches', blurb: 'Sort by relevance, distance or availability, and invite from matches or your own network.' },
+    { id: '', topic: 'start',     title: 'Connections and favorites', blurb: 'Send and accept friend requests, favorite the people you trust, and see how connections and favorites differ.' },
+    { id: '', topic: 'operators', title: 'Create a trip for multiple roles', blurb: 'Fill a second in command and a flight attendant on the same trip, and send requests for each role.' },
+    { id: '', topic: 'operators', title: 'Invite crew from your network', blurb: 'Invite your connections and favorites straight to a trip.' },
+    { id: '', topic: 'operators', title: 'Add crew to an existing trip', blurb: 'Open a trip you have already created and add another crew member.' },
     { id: '', topic: 'operators', title: 'Offer a seat and confirm your crew', blurb: 'Offer one seat to several people, agree the day rate and confirm who you want.' },
     { id: '', topic: 'crew',      title: 'Build your crew profile', blurb: 'Ratings, flight hours, training, languages and passport status.' },
     { id: '', topic: 'crew',      title: 'Set your availability', blurb: 'Choose your dates and airports so the right operators can find you.' },
