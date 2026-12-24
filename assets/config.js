@@ -31,7 +31,7 @@ window.CS = {
   videos: [
     { id: '', src: 'videos/create-account.mp4', poster: 'videos/create-account.jpg', topic: 'start', title: 'Download Crew Support and create your account', blurb: 'Sign in with Apple, Google, email or phone, choose your role and submit your profile for review.' },
     { id: '', topic: 'start',     title: 'How account review works', blurb: 'What happens before your account can search, message or be found.' },
-    { id: '', topic: 'start',     title: 'Location, distance and privacy', blurb: 'Availability airport, profile location or current location, and what other members see.' },
+    { id: '', src: 'videos/location-privacy.mp4', poster: 'videos/location-privacy.jpg', topic: 'start', title: 'Location, distance and privacy', blurb: 'How distance shows up when you create a trip or search crew, and what other members can see.' },
     { id: '', topic: 'operators', title: 'Create a trip', blurb: 'Set the aircraft, airports, dates and the seats you need to fill.' },
     { id: '', topic: 'operators', title: 'Invite crew from your matches', blurb: 'Sort by relevance, distance or availability, and invite from matches or your own network.' },
     { id: '', topic: 'operators', title: 'Offer a seat and confirm your crew', blurb: 'Offer one seat to several people, agree the day rate and confirm who you want.' },
