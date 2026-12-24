@@ -227,3 +227,10 @@ select option{background:#111}
 .chooser{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px;color:var(--body);font-size:15px}
 .chooser span{margin-right:4px}
 .chooser .btn{min-height:44px;padding:10px 20px}
+
+/* operator discretion block */
+.discreet{padding:40px;border-color:rgba(186,149,77,.4);background:linear-gradient(180deg,rgba(186,149,77,.09),rgba(255,255,255,.015))}
+.disc-head{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.disc-head .ico{width:56px;height:56px}.disc-head .ico svg{width:26px;height:26px}
+.disc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px;margin-top:32px;padding-top:28px;border-top:1px solid var(--line)}
+.disc-grid h3{font-size:19px;margin-bottom:8px}.disc-grid p{color:var(--body);font-size:15px;margin:0}
