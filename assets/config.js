@@ -33,7 +33,7 @@ window.CS = {
     { id: '', src: 'videos/location-privacy.mp4', poster: 'videos/location-privacy.jpg', topic: 'start', title: 'Location, distance and privacy', blurb: 'How distance shows up when you create a trip or search crew, and what other members can see.' },
     { id: '', src: 'videos/connections-favorites.mp4', poster: 'videos/connections-favorites.jpg', topic: 'start', title: 'Connections and favorites', blurb: 'Send and accept friend requests, add favorites, and search only your favorites by distance and availability.' },
     { id: '', topic: 'operators', title: 'Create a trip for multiple roles', blurb: 'Fill a second in command and a flight attendant on the same trip, and send requests for each role.' },
-    { id: '', topic: 'operators', title: 'Invite crew from your network', blurb: 'Invite your connections and favorites straight to a trip.' },
+    { id: '', src: 'videos/invite-network.mp4', poster: 'videos/invite-network.jpg', topic: 'operators', title: 'Invite crew from your network', blurb: 'Crew a trip from your own connections only, filtered by the type rating you need.' },
     { id: '', topic: 'operators', title: 'Offer one seat to multiple contractors', blurb: 'Send the same seat to several crew members, then confirm the one you want.' },
     { id: '', topic: 'operators', title: 'Offer multiple seats for an augmented crew', blurb: 'Add extra seats for a long-range trip and fill each one.' },
     { id: '', topic: 'operators', title: 'Add crew to an existing trip', blurb: 'Open a trip you have already created and add another crew member.' },
