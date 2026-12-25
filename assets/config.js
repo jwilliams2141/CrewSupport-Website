@@ -38,7 +38,7 @@ window.CS = {
     { id: '', src: 'videos/augmented-crew.mp4', poster: 'videos/augmented-crew.jpg', topic: 'operators', title: 'Offer multiple seats for an augmented crew', blurb: 'Open a second seat for the same role on a long-range trip, and track each seat on one trip card.' },
     { id: '', src: 'videos/add-crew.mp4', poster: 'videos/add-crew.jpg', topic: 'operators', title: 'Add crew to an existing trip', blurb: 'Add from your network or the whole database, keep every role on one trip card, and message everyone at once.' },
     { id: '', topic: 'crew',      title: 'Build your crew profile', blurb: 'Ratings, flight hours, training, languages and passport status.' },
-    { id: '', topic: 'crew',      title: 'Set your availability', blurb: 'Choose your dates and airports so the right operators can find you.' },
+    { id: '', src: 'videos/availability.mp4', poster: 'videos/availability.jpg', topic: 'crew', title: 'Manage your availability', blurb: 'Edit or add availability windows, choose your nearest airport, and show your calendar to operators.' },
     { id: '', topic: 'crew',      title: 'Accept, decline or negotiate trip requests', blurb: 'Respond to trip requests, propose a new day rate, and recommend members you have worked with.' }
   ],
 
