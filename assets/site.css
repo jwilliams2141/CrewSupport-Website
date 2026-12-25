@@ -234,3 +234,15 @@ select option{background:#111}
 .disc-head .ico{width:56px;height:56px}.disc-head .ico svg{width:26px;height:26px}
 .disc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px;margin-top:32px;padding-top:28px;border-top:1px solid var(--line)}
 .disc-grid h3{font-size:19px;margin-bottom:8px}.disc-grid p{color:var(--body);font-size:15px;margin:0}
+
+/* launch film (home, How it works) */
+.film-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:64px;align-items:center;margin-bottom:88px}
+.film-copy .lead{margin-top:20px}
+.film{position:relative;width:100%;max-width:340px;aspect-ratio:9/16;border-radius:28px;overflow:hidden;border:1px solid rgba(186,149,77,.4);background:#000;box-shadow:0 30px 90px -30px rgba(186,149,77,.45)}
+.film video{width:100%;height:100%;display:block;object-fit:cover}
+.film-play{position:absolute;inset:0;width:100%;border:0;padding:0;background:none;cursor:pointer;color:#0A0A0A}
+.film-play span{position:absolute;left:50%;bottom:36px;width:68px;height:68px;margin-left:-34px;border-radius:50%;background:linear-gradient(180deg,#CBAA66,#BA954D);display:flex;align-items:center;justify-content:center;padding-left:3px;box-shadow:0 10px 30px -8px rgba(186,149,77,.7);transition:transform .25s}
+.film-play:hover span{transform:scale(1.08)}
+.film-play:focus-visible{outline-offset:-6px;border-radius:28px}
+.film-play[hidden]{display:none}
+@media(max-width:820px){.film-row{grid-template-columns:minmax(0,1fr);gap:40px;margin-bottom:64px}.film{margin:0 auto;max-width:320px}}
