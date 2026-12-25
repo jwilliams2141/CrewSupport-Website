@@ -83,6 +83,13 @@ if (vgrid) {
 }
 const vfeat = $('#videos-featured'); if (vfeat) vfeat.innerHTML = vids.slice(0, 3).map((v, i) => vidHTML(v, i)).join('');
 $$('[data-videos]').forEach(el => { const t = el.dataset.videos.split(','); const list = vids.map((v, i) => [v, i]).filter(([v]) => t.includes(v.topic)); list.sort((x, y) => (!!y[0].id || !!y[0].src) - (!!x[0].id || !!x[0].src)); el.innerHTML = list.map(([v, i]) => vidHTML(v, i)).join(''); });
+/* launch film: poster until tapped, then plays with sound and the normal controls */
+$$('[data-film]').forEach(f => {
+  const v = $('video', f), b = $('.film-play', f);
+  b.addEventListener('click', () => { b.hidden = true; v.controls = true; v.play().catch(() => {}); v.focus(); });
+  v.addEventListener('ended', () => { v.controls = false; v.load(); b.hidden = false; });
+});
+
 const modal = $('#vmodal');
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-vid]'); if (!b || !modal) return;
