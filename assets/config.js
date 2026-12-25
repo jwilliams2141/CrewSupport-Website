@@ -35,8 +35,8 @@ window.CS = {
     { id: '', topic: 'operators', title: 'Create a trip for multiple roles', blurb: 'Fill a second in command and a flight attendant on the same trip, and send requests for each role.' },
     { id: '', src: 'videos/invite-network.mp4', poster: 'videos/invite-network.jpg', topic: 'operators', title: 'Invite crew from your network', blurb: 'Crew a trip from your own connections only, filtered by the type rating you need.' },
     { id: '', topic: 'operators', title: 'Offer one seat to multiple contractors', blurb: 'Send the same seat to several crew members, then confirm the one you want.' },
-    { id: '', topic: 'operators', title: 'Offer multiple seats for an augmented crew', blurb: 'Add extra seats for a long-range trip and fill each one.' },
-    { id: '', topic: 'operators', title: 'Add crew to an existing trip', blurb: 'Open a trip you have already created and add another crew member.' },
+    { id: '', src: 'videos/augmented-crew.mp4', poster: 'videos/augmented-crew.jpg', topic: 'operators', title: 'Offer multiple seats for an augmented crew', blurb: 'Open a second seat for the same role on a long-range trip, and track each seat on one trip card.' },
+    { id: '', src: 'videos/add-crew.mp4', poster: 'videos/add-crew.jpg', topic: 'operators', title: 'Add crew to an existing trip', blurb: 'Add from your network or the whole database, keep every role on one trip card, and message everyone at once.' },
     { id: '', topic: 'crew',      title: 'Build your crew profile', blurb: 'Ratings, flight hours, training, languages and passport status.' },
     { id: '', topic: 'crew',      title: 'Set your availability', blurb: 'Choose your dates and airports so the right operators can find you.' },
     { id: '', topic: 'crew',      title: 'Accept, decline or negotiate trip requests', blurb: 'Respond to trip requests, propose a new day rate, and recommend members you have worked with.' }
