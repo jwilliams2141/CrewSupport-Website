@@ -37,7 +37,7 @@ window.CS = {
     { id: '', topic: 'operators', title: 'Offer one seat to multiple contractors', blurb: 'Send the same seat to several crew members, then confirm the one you want.' },
     { id: '', src: 'videos/augmented-crew.mp4', poster: 'videos/augmented-crew.jpg', topic: 'operators', title: 'Offer multiple seats for an augmented crew', blurb: 'Open a second seat for the same role on a long-range trip, and track each seat on one trip card.' },
     { id: '', src: 'videos/add-crew.mp4', poster: 'videos/add-crew.jpg', topic: 'operators', title: 'Add crew to an existing trip', blurb: 'Add from your network or the whole database, keep every role on one trip card, and message everyone at once.' },
-    { id: '', topic: 'crew',      title: 'Build your crew profile', blurb: 'Ratings, flight hours, training, languages and passport status.' },
+    { id: '', src: 'videos/crew-profile.mp4', poster: 'videos/crew-profile.jpg', topic: 'crew', title: 'Build your crew profile', blurb: 'Type ratings, flight time, training, languages and preferences. Your minimum rate stays private.' },
     { id: '', src: 'videos/availability.mp4', poster: 'videos/availability.jpg', topic: 'crew', title: 'Manage your availability', blurb: 'Edit or add availability windows, choose your nearest airport, and show your calendar to operators.' },
     { id: '', src: 'videos/respond-requests.mp4', poster: 'videos/respond-requests.jpg', topic: 'crew', title: 'Accept, decline or negotiate trip requests', blurb: 'Open a request, check the operator, and accept, decline or propose a new day rate.' }
   ],
